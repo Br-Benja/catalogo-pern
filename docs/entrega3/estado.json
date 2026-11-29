@@ -1,0 +1,14 @@
+{
+  "URL": "https://catalogo-pern.onrender.com",
+  "EST_INV01": "<span class=\"ok\">Liberada</span> (revisó Juan Diego)",
+  "EST_HU05": "<span class=\"ok\">Liberada · u4-j5</span> (revisaron Juan Diego y Leonardo)",
+  "CUMPLE_HU05": "<span class=\"ok\">Cumple</span>",
+  "IMG_ADMIN": "publica_admin.jpg",
+  "IMG_USUARIO": "publica_usuario.jpg",
+  "IMG_RENDER": "render_live.jpg",
+  "IMG_PUBLICA": "publica_visitante.jpg",
+  "IMG_PUBLICA_ADMIN": "publica_alta.jpg",
+  "IMG_TABLERO": "tablero_final.jpg",
+  "CAP_TABLERO": "Tablero del equipo: columna “Liberada” con 6 tarjetas (HU01 a HU05 e INV01), cada una con su PR integrado.",
+  "VIDEO_URL": "Enlace del video: (se agrega al subirlo a YouTube / Drive)"
+}

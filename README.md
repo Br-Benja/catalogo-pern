@@ -2,7 +2,7 @@
 
 PostgreSQL (Neon) + Express + React (Vite) + Node.js, con login, roles y permisos.
 
-**Aplicación publicada:** _se agrega al terminar el primer despliegue en Render_
+**Aplicación publicada:** https://catalogo-pern.onrender.com
 
 ## Estado
 | Jornada | Historia | Estado |
@@ -11,8 +11,8 @@ PostgreSQL (Neon) + Express + React (Vite) + Node.js, con login, roles y permiso
 | 2 | HU02 · Dar de alta | Liberada (`u4-j2`) |
 | 3 | HU03 · Editar | Liberada (`u4-j3`) |
 | 4 | HU04 · Eliminar | Liberada (`u4-j4`) |
-| 5 | HU05 · Usar el catálogo publicado | En revisión |
-| — | INV01 · Acceso por roles (login) | En revisión |
+| 5 | HU05 · Usar el catálogo publicado | Liberada (`u4-j5`) |
+| — | INV01 · Acceso por roles (login) | Liberada (`u4-j5`) |
 
 ## Roles y permisos
 | Acción | Visitante (sin sesión) | `usuario` | `admin` |

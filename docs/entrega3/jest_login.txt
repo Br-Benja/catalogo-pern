@@ -1,0 +1,36 @@
+PASS tests/permisos.test.js (5.763 s)
+  INV01 · matriz de permisos
+    √ GET /api/products es público (visitante → 200) (98 ms)
+    √ GET /api/products es público (usuario → 200) (38 ms)
+    √ GET /api/products es público (admin → 200) (31 ms)
+    √ POST /api/products sin sesión → 401 y no toca la base (89 ms)
+    √ PUT /api/products/1 sin sesión → 401 y no toca la base (32 ms)
+    √ DELETE /api/products/1 sin sesión → 401 y no toca la base (30 ms)
+    √ POST /api/products con rol usuario → 403 y no toca la base (46 ms)
+    √ PUT /api/products/1 con rol usuario → 403 y no toca la base (27 ms)
+    √ DELETE /api/products/1 con rol usuario → 403 y no toca la base (30 ms)
+    √ POST /api/products con rol admin → 201 (44 ms)
+    √ PUT /api/products/1 con rol admin → 200 (32 ms)
+    √ DELETE /api/products/1 con rol admin → 200 (33 ms)
+    √ sin sesión y con datos inválidos responde 401 (la identidad se revisa antes que los datos) (30 ms)
+PASS tests/auth.test.js (9.891 s)
+  INV01 · POST /api/auth/login
+    √ credenciales correctas: 200, datos del usuario y cookie httpOnly (201 ms)
+    √ nunca devuelve el hash de la contraseña (51 ms)
+    √ el correo se busca en minúsculas con consulta parametrizada (46 ms)
+    √ contraseña incorrecta: 401 sin cookie (46 ms)
+    √ correo no registrado: mismo 401 y mismo mensaje (no revela qué correos existen) (822 ms)
+    √ datos inválidos: 400 y no consulta la base (41 ms)
+  INV01 · sesión
+    √ GET /api/auth/me sin cookie: 401 (30 ms)
+    √ GET /api/auth/me con sesión: 200 con el usuario (36 ms)
+    √ token alterado: 401 (32 ms)
+    √ token vencido: 401 (33 ms)
+    √ POST /api/auth/logout borra la cookie (31 ms)
+  INV01 · límite de intentos (OWASP)
+    √ después de 10 intentos en 15 minutos responde 429 (3324 ms)
+Test Suites: 2 passed, 2 total
+Tests:       25 passed, 25 total
+Snapshots:   0 total
+Time:        11.672 s, estimated 14 s
+Ran all test suites matching /tests\\auth.test.js|tests\\permisos.test.js/i.

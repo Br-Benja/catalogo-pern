@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Entrega 3 · Publicación y login</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: letter; margin: 0; }
+  :root{
+    --cafe:#843C0C; --verde:#538135; --oro:#E6A800; --azul:#2E74B5; --rojo:#C00000;
+    --tinta:#1a1a1a; --gris:#595959; --borde:#262626;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:#fff; color:var(--tinta);
+    font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size:11pt; }
+  .page{ width:8.5in; height:11in; position:relative; overflow:hidden; page-break-after:always; break-after:page; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  /* Marco doble */
+  .page::before{ content:""; position:absolute; inset:0.38in; border:3px solid var(--borde); }
+  .page::after { content:""; position:absolute; inset:0.43in; border:1px solid var(--borde); }
+  .wm{ position:absolute; left:50%; top:50%; width:5.4in; transform:translate(-50%,-46%); opacity:1; z-index:0; }
+  .logo-l{ position:absolute; top:0.75in; left:0.75in; width:1.55in; z-index:2; }
+  .logo-r{ position:absolute; top:0.62in; right:0.75in; width:0.78in; z-index:2; }
+  .foot{ position:absolute; bottom:0.6in; right:0.85in; font-family:Montserrat, Arial, sans-serif; font-weight:700; font-size:9.5pt; z-index:2; }
+  .pnum{ position:absolute; bottom:0.6in; left:0.85in; font-family:Montserrat, Arial, sans-serif; font-size:9pt; color:var(--gris); z-index:2; }
+  .content{ position:absolute; top:1.75in; left:0.95in; right:0.95in; bottom:1.0in; z-index:1; }
+
+  /* Portada */
+  .cover{ text-align:center; font-family:Montserrat, Arial, sans-serif; }
+  .cover .t1{ color:var(--cafe); font-weight:800; font-size:20.5pt; margin:0; letter-spacing:.2px; }
+  .cover .t2{ color:var(--verde); font-weight:800; font-size:14.5pt; margin:4px 0 0; }
+  .cover .t3{ color:var(--verde); font-weight:700; font-size:10pt; margin:6px 0 0; }
+  .cover .big{ font-weight:800; font-size:17pt; margin:0; }
+  .cover .lbl{ font-weight:800; font-size:12.5pt; margin:0; }
+  .cover .val{ font-weight:800; font-size:12.5pt; margin:12px 0 0; }
+  .cover .blk{ margin-top:20px; }
+
+  /* Separador */
+  .sep{ position:absolute; top:46%; left:0; right:0; text-align:center; z-index:2;
+    font-family:Montserrat, Arial, sans-serif; font-weight:800; font-size:46pt; letter-spacing:3px;
+    color:transparent; -webkit-text-stroke:1.6px var(--oro); transform:translateY(-50%); }
+  .sep small{ display:block; font-size:15pt; letter-spacing:1px; -webkit-text-stroke:0; color:var(--azul); margin-top:10px; }
+
+  /* Cuerpo */
+  h1{ color:var(--oro); font-size:15pt; font-weight:700; margin:0 0 12px; text-transform:uppercase; }
+  h2{ color:var(--azul); font-size:12.5pt; font-weight:700; margin:16px 0 8px; text-transform:uppercase; }
+  h3{ font-size:11pt; font-weight:700; margin:12px 0 6px; }
+  p{ margin:0 0 8px; line-height:1.38; text-align:justify; }
+  .it{ font-style:italic; }
+  ul,ol{ margin:0 0 8px; padding-left:20px; line-height:1.38; }
+  li{ margin-bottom:3px; }
+  .box{ border:1px solid #222; background:#fff; padding:7px 10px; text-align:center; color:var(--rojo); font-family:"Latin Modern Math","Cambria Math",Georgia,serif; margin:4px 0 10px; }
+  table{ width:100%; border-collapse:collapse; font-size:9.6pt; margin:4px 0 10px; background:#fff; }
+  th{ background:var(--azul); color:#fff; text-align:left; padding:5px 7px; font-weight:700; }
+  td{ border:1px solid #bfbfbf; padding:5px 7px; vertical-align:top; line-height:1.3; }
+  tr:nth-child(even) td{ background:#f3f7fb; }
+  .ok{ color:var(--verde); font-weight:700; }
+  pre{ background:#fbfbfb; border:1px solid #222; border-left:4px solid var(--azul); padding:7px 9px; margin:4px 0 10px;
+    font-family:Consolas, "Courier New", monospace; font-size:8.3pt; line-height:1.36; white-space:pre-wrap; }
+  pre .c{ color:#6a8759; font-style:italic; } pre .k{ color:#0033b3; font-weight:700; } pre .s{ color:#a31515; }
+  .file{ font-family:Consolas, monospace; font-size:8.6pt; color:var(--gris); margin:8px 0 0; }
+  .term{ background:#1e1e1e; color:#d4d4d4; border:1px solid #000; border-left:4px solid var(--oro); }
+  .term .g{ color:#4ec9b0; } .term .y{ color:#dcdcaa; }
+  .shot{ border:2px dashed var(--azul); background:rgba(46,116,181,.05); height:2.0in; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:var(--azul); font-size:9.8pt; font-weight:700; padding:10px; margin:4px 0 6px; }
+  .shot span{ display:block; font-weight:400; color:var(--gris); font-size:8.8pt; margin-top:4px; }
+  .fig{ display:block; width:100%; border:1px solid #222; object-fit:cover; object-position:top; margin:4px 0 4px; background:#fff; }
+  .figs{ display:flex; gap:12px; } .figs > div{ flex:1; }
+  .cap{ font-size:9pt; font-style:italic; text-align:center; color:var(--gris); margin:0 0 10px; }
+
+  /* Diagrama de flujo */
+  .flow{ display:grid; grid-template-columns: 1fr 1fr; gap:7px 14px; margin:6px 0 10px; }
+  .step{ border:1px solid #222; background:#fff; padding:6px 8px 6px 34px; position:relative; font-size:9.4pt; line-height:1.3; min-height:52px; }
+  .step b{ color:var(--azul); }
+  .step .n{ position:absolute; left:7px; top:7px; width:20px; height:20px; border-radius:50%; background:var(--oro); color:#fff; font-weight:700; font-size:9pt; text-align:center; line-height:20px; }
+  .lane{ display:flex; gap:6px; margin:4px 0 12px; align-items:stretch; }
+  .lane div{ flex:1; border:1px solid #222; text-align:center; padding:6px 4px; font-size:9pt; font-weight:700; background:#fff; }
+  .lane .a{ flex:0 0 18px; border:0; background:none; color:var(--oro); font-size:14pt; padding:2px 0; }
+  .lane small{ display:block; font-weight:400; color:var(--gris); font-size:8pt; }
+  .card{ border:1px solid #222; background:#fff; margin:4px 0 10px; }
+  .card .hd{ background:var(--verde); color:#fff; padding:6px 10px; font-weight:700; display:flex; justify-content:space-between; }
+  .card .bd{ padding:8px 10px; font-size:9.6pt; }
+  .pill{ display:inline-block; border-radius:10px; padding:1px 8px; font-size:8.6pt; font-weight:700; background:#fff; color:var(--verde); }
+  .chk li{ list-style:none; margin-left:-18px; }
+
+  /* Recortes de capturas de Postman: región x 360-1410 px de una captura de 1456x819 */
+  .crop{ position:relative; overflow:hidden; border:1px solid #222; margin:4px 0 4px; background:#1e1e1e; }
+  .crop img{ position:absolute; width:138.667%; left:-34.286%; }
+  .crop-tall{ aspect-ratio:1050/565; } .crop-tall img{ top:-15.04%; }
+  .crop-short{ aspect-ratio:1050/515; } .crop-short img{ top:-16.50%; }
+  .content ol li, .content ul li{ font-size:10.5pt; }
+</style>
+</head>
+<body>
+<!-- ============ PORTADA ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:34px">
+      <p class="big" style="text-align:center">ENTREGA 3 · JORNADA 5 E INV01</p>
+      <p class="lbl" style="text-align:center;margin-top:10px">APLICACIÓN PUBLICADA Y LOGIN CON ROLES</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:10.5pt;margin-top:8px">Instrucciones reproducibles, investigación e implementación de login · Catálogo PERN</p>
+    </div>
+    <div class="blk"><p class="lbl" style="text-align:center">ASIGNATURA:</p><p class="val" style="text-align:center">INGENIERÍA DE SOFTWARE</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">GRUPO: A</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">ESPECIALIDAD:</p><p class="val" style="text-align:center">INGENIERIA EN SISTEMAS COMPUTACIONALES</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">DOCENTE:</p><p class="val" style="text-align:center">JOSÉ GUILLERMO FIERRO MENDOZA</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">INTEGRANTES:</p>
+      <p class="val" style="text-align:center;margin-top:10px">BAUTISTA ROJAS VICTOR BENJAMIN</p>
+      <p class="val" style="text-align:center;margin-top:5px">HERRERA OETTINGHAUS ANDRÉS</p>
+      <p class="val" style="text-align:center;margin-top:5px">OLVERA ÁLVAREZ LEONARDO MANUEL</p>
+      <p class="val" style="text-align:center;margin-top:5px">TAMAYO DE LA CRUZ JUAN DIEGO</p></div>
+  </div>
+
+  
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="sep">ENTREGA 3<small>Publicación · Instrucciones · Login, roles y permisos</small></div>
+
+  
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+<!-- ============ 1. ALCANCE ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>1. Alcance de la entrega</h1>
+    <p>La entrega 3 cierra el proyecto: el catálogo con CRUD completo (<code>u4-j4</code>) se protege con <b>inicio de sesión, roles y permisos</b> y se <b>publica en Render</b> para usarse desde cualquier computadora. Además se documentan instrucciones para reproducir todo desde cero.</p>
+    <table>
+      <tr><th style="width:15%">Historia</th><th>Entregable</th><th style="width:12%">PR</th><th style="width:18%">Estado</th></tr>
+      <tr><td><b>INV01</b></td><td>Investigación aplicada <b>e implementación</b> de login: flujo, matriz de permisos, comprobación de identidad y rol en Express, pruebas 401 / 403 / autorizado</td><td>#11</td><td><span class="ok">Liberada</span> (revisó Juan Diego)</td></tr>
+      <tr><td><b>HU05</b></td><td>Catálogo publicado en Render con acceso controlado e instrucciones reproducibles</td><td>#12</td><td><span class="ok">Liberada · u4-j5</span> (revisaron Juan Diego y Leonardo)</td></tr>
+    </table>
+    <h2>Aplicación publicada</h2>
+    <div class="box" style="color:var(--azul);font-family:Consolas,monospace;font-size:12pt">https://catalogo-pern.onrender.com</div>
+    <table>
+      <tr><th style="width:28%">Perfil</th><th>Qué puede hacer</th></tr>
+      <tr><td>Visitante (sin sesión)</td><td>Ver el catálogo y el detalle de cada producto</td></tr>
+      <tr><td>Cuenta <code>usuario</code></td><td>Lo mismo que el visitante; la API le responde 403 si intenta escribir</td></tr>
+      <tr><td>Cuenta <code>admin</code></td><td>Dar de alta, editar y eliminar productos</td></tr>
+    </table>
+    <p>Las credenciales de las cuentas de prueba <b>no aparecen en este documento ni en el repositorio</b>: se entregan al docente por un medio privado. Así se cumple el “acceso controlado” que pide la práctica aunque la URL sea pública.</p>
+    <h2>Resumen de cambios</h2>
+    <table>
+      <tr><th style="width:40%">Archivo</th><th>Propósito</th></tr>
+      <tr><td><code>backend/db/users.sql</code>, <code>seed-users.js</code></td><td>Tabla de usuarios con rol y hash bcrypt; crea las cuentas leyendo <code>.env</code></td></tr>
+      <tr><td><code>backend/src/middleware/auth.js</code></td><td><code>requireAuth</code> (401) y <code>requireRole</code> (403)</td></tr>
+      <tr><td><code>backend/src/routes/authRoutes.js</code></td><td>login, logout y me, con límite de intentos</td></tr>
+      <tr><td><code>frontend/src/pages/LoginPage.jsx</code>, <code>useAuthStore.js</code></td><td>Formulario de acceso y sesión en Zustand</td></tr>
+      <tr><td><code>render.yaml</code>, <code>package.json</code> (raíz)</td><td>Despliegue en Render como un solo servicio</td></tr>
+      <tr><td><code>README.md</code></td><td>Instrucciones reproducibles paso a paso</td></tr>
+    </table>
+  </div>
+
+  <div class="pnum">3</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+<!-- ============ 2. INVESTIGACIÓN ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>2. Investigación aplicada sobre login</h1>
+    <p>Antes de programar se compararon las formas comunes de mantener una sesión en una app PERN (referencias: proyecto PERN de Fazt y la <i>Authentication Cheat Sheet</i> de OWASP).</p>
+    <table>
+      <tr><th style="width:24%">Opción</th><th>Ventaja</th><th>Riesgo</th><th style="width:13%">Decisión</th></tr>
+      <tr><td>JWT en <code>localStorage</code></td><td>Simple; muy usado en tutoriales</td><td>Cualquier script inyectado (XSS) puede leer y robar el token</td><td>Descartada</td></tr>
+      <tr><td>Sesión en servidor (<code>express-session</code>)</td><td>Se puede revocar al instante</td><td>Requiere guardar sesiones en una tabla o en Redis</td><td>Descartada</td></tr>
+      <tr><td><b>JWT en cookie <code>httpOnly</code></b></td><td>JavaScript no puede leerla; la API no guarda estado; cabe en el plan gratuito</td><td>CSRF: se mitiga con <code>SameSite=Strict</code> y mismo origen</td><td class="ok">Elegida</td></tr>
+    </table>
+    <h2>Recomendaciones de OWASP aplicadas</h2>
+    <table>
+      <tr><th style="width:40%">Recomendación</th><th>Cómo se aplicó</th></tr>
+      <tr><td>Guardar contraseñas con un hash lento y con sal</td><td>bcrypt con costo 12; la columna guarda solo <code>password_hash</code></td></tr>
+      <tr><td>Mensajes genéricos al fallar el login</td><td>“Correo o contraseña incorrectos” en ambos casos; si el correo no existe se compara contra un hash de relleno para que tarde lo mismo</td></tr>
+      <tr><td>Proteger contra fuerza bruta</td><td><code>express-rate-limit</code>: 10 intentos por IP cada 15 minutos → 429</td></tr>
+      <tr><td>Cookies de sesión seguras</td><td><code>HttpOnly</code>, <code>SameSite=Strict</code>, <code>Secure</code> en producción, expiración de 2 horas</td></tr>
+      <tr><td>Validar la entrada</td><td>DTO de login con Zod: correo válido en minúsculas, contraseña de 1 a 128 caracteres</td></tr>
+      <tr><td>No exponer secretos</td><td><code>JWT_SECRET</code>, contraseñas y <code>DATABASE_URL</code> solo en <code>.env</code> (ignorado por Git) y en el panel de Render</td></tr>
+      <tr><td>Autorizar en el servidor</td><td>Ocultar botones en React es solo comodidad: la API decide con 401 y 403</td></tr>
+    </table>
+
+  </div>
+
+  <div class="pnum">4</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+<!-- ============ 3. FLUJO ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>3. Flujo de inicio de sesión</h1>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><b>Formulario.</b> El usuario escribe correo y contraseña en <code>/login</code>; React los envía con <code>POST /api/auth/login</code>.</div>
+      <div class="step"><span class="n">2</span><b>Validación y límite.</b> <code>express-rate-limit</code> cuenta el intento y Zod valida el DTO (400 si no es válido).</div>
+      <div class="step"><span class="n">3</span><b>Búsqueda.</b> Se consulta <code>users</code> por correo con una consulta parametrizada.</div>
+      <div class="step"><span class="n">4</span><b>Verificación.</b> <code>bcrypt.compare</code> compara la contraseña con el hash. Si falla → 401 genérico.</div>
+      <div class="step"><span class="n">5</span><b>Token.</b> Se firma un JWT con <code>sub</code>, nombre, correo y <b>rol</b>, válido 2 horas.</div>
+      <div class="step"><span class="n">6</span><b>Cookie.</b> El JWT viaja en <code>Set-Cookie: token=…; HttpOnly; SameSite=Strict</code>. El cuerpo solo trae los datos públicos del usuario.</div>
+      <div class="step"><span class="n">7</span><b>Peticiones siguientes.</b> El navegador envía la cookie sola; <code>requireAuth</code> verifica firma y expiración.</div>
+      <div class="step"><span class="n">8</span><b>Permiso.</b> <code>requireRole("admin")</code> revisa el rol del token antes de llegar al controlador.</div>
+    </div>
+    <h2>¿Dónde se comprueban identidad y rol en Express?</h2>
+    <p>En la cadena de middlewares de cada ruta de escritura, <b>antes</b> de validar los datos: una petición sin permiso nunca llega a la base.</p>
+<pre>router.get(<span class="s">"/"</span>, getProducts);                                         <span class="c">// público</span>
+router.post(<span class="s">"/"</span>,     requireAuth, requireRole(<span class="s">"admin"</span>), validate(...), createProduct);
+router.put(<span class="s">"/:id"</span>,   requireAuth, requireRole(<span class="s">"admin"</span>), validate(...), updateProduct);
+router.delete(<span class="s">"/:id"</span>, requireAuth, requireRole(<span class="s">"admin"</span>), validate(...), deleteProduct);
+<span class="c">//                    ↑ 401 identidad   ↑ 403 permiso     ↑ 400 datos</span></pre>
+    <table>
+      <tr><th style="width:22%">Código</th><th>Significado</th><th style="width:34%">Quién lo responde</th></tr>
+      <tr><td><b>401</b> Unauthorized</td><td>No sabemos quién eres: sin cookie, token alterado o vencido</td><td><code>requireAuth</code></td></tr>
+      <tr><td><b>403</b> Forbidden</td><td>Sabemos quién eres, pero tu rol no puede hacer esto</td><td><code>requireRole("admin")</code></td></tr>
+          </table>
+    <h2>Matriz de permisos</h2>
+    <table>
+      <tr><th style="width:34%">Acción</th><th>Visitante</th><th><code>usuario</code></th><th><code>admin</code></th></tr>
+      <tr><td>Ver catálogo / producto (GET)</td><td class="ok">✔ 200</td><td class="ok">✔ 200</td><td class="ok">✔ 200</td></tr>
+      <tr><td>Dar de alta (POST)</td><td style="color:var(--rojo)">✘ 401</td><td style="color:var(--rojo)">✘ 403</td><td class="ok">✔ 201</td></tr>
+      <tr><td>Editar (PUT)</td><td style="color:var(--rojo)">✘ 401</td><td style="color:var(--rojo)">✘ 403</td><td class="ok">✔ 200</td></tr>
+      <tr><td>Eliminar (DELETE)</td><td style="color:var(--rojo)">✘ 401</td><td style="color:var(--rojo)">✘ 403</td><td class="ok">✔ 200</td></tr>
+    </table>
+  </div>
+
+  <div class="pnum">5</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+<!-- ============ 4. IMPLEMENTACIÓN ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>4. Cómo se logró integrar el login, los roles y los permisos</h1>
+    <h2>4.1 Base de datos</h2>
+<pre><span class="k">CREATE TABLE</span> users (
+  id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL <span class="k">UNIQUE</span>,
+  password_hash VARCHAR(100) NOT NULL,                  <span class="c">-- bcrypt, nunca texto plano</span>
+  role VARCHAR(20) NOT NULL DEFAULT <span class="s">'usuario'</span> <span class="k">CHECK</span> (role IN (<span class="s">'admin'</span>, <span class="s">'usuario'</span>)));</pre>
+    <p><code>db/seed-users.js</code> crea las dos cuentas con los datos de <code>.env</code>; exige contraseñas de 12 o más caracteres y solo guarda su hash.</p>
+    <h2>4.2 Middleware de identidad y de permiso</h2>
+    <p class="file">backend/src/middleware/auth.js</p>
+<pre><span class="k">export const</span> requireAuth = (req, res, next) =&gt; {
+  <span class="k">const</span> token = req.cookies?.token;
+  <span class="k">if</span> (!token) <span class="k">return</span> res.status(<span class="s">401</span>).json({ message: <span class="s">"Inicia sesión para continuar"</span> });
+  <span class="k">try</span> {
+    <span class="k">const</span> p = jwt.verify(token, JWT_SECRET, { algorithms: [<span class="s">"HS256"</span>] });  <span class="c">// firma + expiración</span>
+    req.user = { id: Number(p.sub), name: p.name, email: p.email, role: p.role };
+    next();
+  } <span class="k">catch</span> { <span class="k">return</span> res.status(<span class="s">401</span>).json({ message: <span class="s">"Tu sesión expiró o no es válida"</span> }); }
+};
+<span class="k">export const</span> requireRole = (...roles) =&gt; (req, res, next) =&gt;
+  roles.includes(req.user?.role) ? next()
+    : res.status(<span class="s">403</span>).json({ message: <span class="s">"No tienes permiso para esta acción"</span> });</pre>
+    <h2>4.3 Login</h2>
+    <p class="file">backend/src/controllers/authController.js (extracto)</p>
+<pre><span class="k">const</span> [user] = <span class="k">await</span> sql`SELECT id, name, email, password_hash, role FROM users WHERE email = ${email}`;
+<span class="k">const</span> ok = <span class="k">await</span> bcrypt.compare(password, user?.password_hash ?? DUMMY_HASH);
+<span class="k">if</span> (!user || !ok) <span class="k">return</span> res.status(<span class="s">401</span>).json({ message: <span class="s">"Correo o contraseña incorrectos"</span> });
+<span class="k">const</span> token = jwt.sign({ sub: String(user.id), name, email, role }, JWT_SECRET, { expiresIn: <span class="s">"2h"</span> });
+res.cookie(<span class="s">"token"</span>, token, { httpOnly: <span class="k">true</span>, sameSite: <span class="s">"strict"</span>, secure: isProd, maxAge: <span class="s">7200000</span> });</pre>
+    <h2>4.4 React</h2>
+    <p><code>useAuthStore</code> (Zustand) guarda solo los datos públicos del usuario y al abrir la app consulta <code>GET /api/auth/me</code>. <code>useIsAdmin()</code> muestra u oculta <b>Agregar</b>, <b>Editar</b> y <b>Eliminar</b>; aunque alguien los forzara, la API respondería 401 o 403.</p>
+  </div>
+
+  <div class="pnum">6</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+<!-- ============ 5. EVIDENCIA LOGIN ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>5. Evidencia del login y los roles</h1>
+    <div class="figs">
+      <div><img class="fig" style="height:2.25in;object-fit:contain" src="assets/login_visitante.jpg" alt="">
+        <p class="cap"><b>Visitante:</b> ve el catálogo sin botones de alta, edición ni baja.</p></div>
+      <div><img class="fig" style="height:2.25in;object-fit:contain" src="assets/login_error.jpg" alt="">
+        <p class="cap"><b>Login fallido:</b> mensaje genérico, no dice si falló el correo o la contraseña.</p></div>
+    </div>
+    <div class="figs">
+      <div><img class="fig" style="height:2.25in;object-fit:contain" src="assets/publica_admin.jpg" alt="">
+        <p class="cap"><b>Admin:</b> insignia “admin” y botones Agregar, Editar y Eliminar.</p></div>
+      <div><img class="fig" style="height:2.25in;object-fit:contain" src="assets/publica_usuario.jpg" alt="">
+        <p class="cap"><b>Usuario:</b> sesión iniciada con rol “usuario”, sin acciones de escritura.</p></div>
+    </div>
+  </div>
+
+  <div class="pnum">7</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+<!-- ============ 6. PRUEBAS ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>6. Pruebas automatizadas de login y permisos</h1>
+    <p>Además de las 37 pruebas del CRUD (que ahora envían una sesión de administrador), se agregaron 25 pruebas. Las tres que pide la práctica están en <code>permisos.test.js</code>: <b>sin sesión → 401</b>, <b>usuario sin permiso → 403</b> y <b>administrador autorizado → 201/200</b>, para POST, PUT y DELETE.</p>
+<pre class="term"><span class="g">PASS</span> tests/permisos.test.js
+  INV01 · matriz de permisos
+    <span class="g">√</span> GET /api/products es público (visitante → 200)
+    <span class="g">√</span> POST /api/products sin sesión → 401 y no toca la base
+    <span class="g">√</span> PUT /api/products/1 sin sesión → 401 y no toca la base
+    <span class="g">√</span> DELETE /api/products/1 sin sesión → 401 y no toca la base
+    <span class="g">√</span> POST /api/products con rol usuario → 403 y no toca la base
+    <span class="g">√</span> PUT /api/products/1 con rol usuario → 403 y no toca la base
+    <span class="g">√</span> DELETE /api/products/1 con rol usuario → 403 y no toca la base
+    <span class="g">√</span> POST /api/products con rol admin → 201
+    <span class="g">√</span> PUT /api/products/1 con rol admin → 200
+    <span class="g">√</span> DELETE /api/products/1 con rol admin → 200   <span class="y">… 13 de 13</span>
+<span class="g">PASS</span> tests/auth.test.js
+  INV01 · POST /api/auth/login
+    <span class="g">√</span> credenciales correctas: 200, datos del usuario y cookie httpOnly
+    <span class="g">√</span> nunca devuelve el hash de la contraseña
+    <span class="g">√</span> correo no registrado: mismo 401 y mismo mensaje
+  INV01 · sesión
+    <span class="g">√</span> token alterado: 401
+    <span class="g">√</span> token vencido: 401
+  INV01 · límite de intentos (OWASP)
+    <span class="g">√</span> después de 10 intentos en 15 minutos responde 429   <span class="y">… 12 de 12</span>
+
+<span class="y">Test Suites:</span> 6 passed, 6 total
+<span class="y">Tests:</span>       62 passed, 62 total</pre>
+    <p>Las pruebas firman tokens con un secreto exclusivo de pruebas (<code>tests/setup.js</code>), así que no necesitan las contraseñas reales ni la base de datos. La salida completa está en <code>docs/entrega3/jest_login.txt</code>.</p>
+  </div>
+
+  <div class="pnum">8</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+<!-- ============ 7. PUBLICACIÓN ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>7. Aplicación publicada en Render (HU05)</h1>
+    <div class="box">Como <b>integrante del equipo</b>, quiero abrir el catálogo desde otra computadora para comprobar la entrega.</div>
+    <div class="lane">
+      <div>Navegador<small>cualquier equipo</small></div><div class="a">→</div>
+      <div>Render<small>Express (HTTPS)</small></div><div class="a">→</div>
+      <div>/api/*<small>API REST</small></div><div class="a">+</div>
+      <div>/*<small>React compilado</small></div><div class="a">→</div>
+      <div>Neon<small>PostgreSQL</small></div>
+    </div>
+    <p>En producción Express sirve la API y también la compilación de React (<code>frontend/dist</code>). Al ser <b>un solo origen</b>, la cookie de sesión funciona con <code>SameSite=Strict</code> y no hace falta CORS.</p>
+    <p class="file">render.yaml</p>
+<pre>services:
+  - type: web
+    name: catalogo-pern
+    runtime: node
+    plan: free
+    buildCommand: npm run build      <span class="c"># instala backend y frontend, compila React</span>
+    startCommand: npm start          <span class="c"># Express con NODE_ENV=production</span>
+    healthCheckPath: /api/products
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: DATABASE_URL, sync: false }       <span class="c"># se escribe en el panel (secreta)</span>
+      - { key: JWT_SECRET, generateValue: true } <span class="c"># Render la genera</span></pre>
+    <table>
+      <tr><th style="width:44%">Criterio de aceptación</th><th>Evidencia</th><th style="width:12%">Estado</th></tr>
+      <tr><td>La URL abre en otro equipo y el catálogo carga datos de PostgreSQL</td><td>Capturas de la URL pública (siguiente página)</td><td><span class="ok">Cumple</span></td></tr>
+      <tr><td>CRUD con acceso controlado; sin login solo consulta</td><td>Admin en la URL pública; visitante sin botones; API 401/403</td><td><span class="ok">Cumple</span></td></tr>
+    </table>
+  </div>
+
+  <div class="pnum">9</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h2 style="margin-top:0">Evidencia de la versión publicada</h2>
+    <img class="fig" style="height:auto;width:80%;margin:4px auto" src="assets/render_live.jpg" alt="">
+    <p class="cap">Panel de Render: servicio <b>catalogo-pern</b> en estado <b>Live</b>.</p>
+    <div class="figs">
+      <div><img class="fig" style="height:auto" src="assets/publica_visitante.jpg" alt="">
+        <p class="cap">URL pública sin sesión: el catálogo carga los productos de Neon.</p></div>
+      <div><img class="fig" style="height:auto" src="assets/publica_alta.jpg" alt="">
+        <p class="cap">La misma URL con sesión de administrador: CRUD disponible.</p></div>
+    </div>
+  </div>
+
+  <div class="pnum">10</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+<!-- ============ 8. INSTRUCCIONES ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>8. Instrucciones reproducibles</h1>
+    <p>El <code>README.md</code> del repositorio tiene la versión completa. Resumen:</p>
+    <table>
+      <tr><th style="width:6%">#</th><th style="width:30%">Paso</th><th>Comando o acción</th></tr>
+      <tr><td>1</td><td>Clonar e instalar</td><td><code>git clone https://github.com/Br-Benja/catalogo-pern.git</code>; <code>npm install</code> en <code>backend/</code> y <code>frontend/</code></td></tr>
+      <tr><td>2</td><td>Variables de entorno</td><td><code>cp backend/.env.example backend/.env</code> y llenar <code>DATABASE_URL</code>, <code>JWT_SECRET</code>, <code>ADMIN_*</code>, <code>USER_*</code></td></tr>
+      <tr><td>3</td><td>Preparar PostgreSQL</td><td>Desde <code>backend/</code>: <code>node db/run-sql.js db/schema.sql</code>, <code>db/users.sql</code>, <code>db/seed.sql</code> y <code>node db/seed-users.js</code></td></tr>
+      <tr><td>4</td><td>Ejecutar en local</td><td><code>npm run dev</code> en <code>backend/</code> (3000) y en <code>frontend/</code> (5173)</td></tr>
+      <tr><td>5</td><td>Pruebas</td><td><code>cd backend &amp;&amp; npm test</code> → 62 pruebas</td></tr>
+      <tr><td>6</td><td>Publicar</td><td>Render → <b>New → Blueprint</b> → repositorio → pegar <code>DATABASE_URL</code> → <b>Apply</b></td></tr>
+      <tr><td>7</td><td>Comprobar</td><td>Abrir la URL de Render desde otro equipo; iniciar sesión como admin</td></tr>
+    </table>
+    <h2>Variables de entorno</h2>
+    <table>
+      <tr><th style="width:26%">Variable</th><th>Uso</th><th style="width:22%">Dónde vive</th></tr>
+      <tr><td><code>DATABASE_URL</code></td><td>Conexión a Neon</td><td><code>.env</code> · panel Render</td></tr>
+      <tr><td><code>JWT_SECRET</code></td><td>Firma de los tokens</td><td><code>.env</code> · generada por Render</td></tr>
+      <tr><td><code>ADMIN_*</code>, <code>USER_*</code></td><td>Cuentas que crea <code>seed-users.js</code></td><td>Solo <code>.env</code> local</td></tr>
+      <tr><td><code>NODE_ENV</code></td><td><code>production</code>: cookies Secure y React servido por Express</td><td><code>render.yaml</code></td></tr>
+    </table>
+    <h2>Problemas frecuentes</h2>
+    <table>
+      <tr><th style="width:40%">Síntoma</th><th>Solución</th></tr>
+      <tr><td>La primera visita tarda ~50 s</td><td>El plan gratuito de Render duerme el servicio tras 15 min sin uso</td></tr>
+      <tr><td>Login responde 429</td><td>Se superaron 10 intentos en 15 min; esperar</td></tr>
+      <tr><td>En local no se mantiene la sesión</td><td>Abrir la app en :5173 para que el proxy de Vite envíe la cookie</td></tr>
+    </table>
+  </div>
+
+  <div class="pnum">11</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+<!-- ============ 9. VIDEO ============ -->
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>9. Video argumentativo</h1>
+    <p>El video explica con nuestras palabras cómo funciona la aplicación, cómo está organizada y cómo se integraron el login, los roles y los permisos.</p>
+    <div class="box" style="color:var(--azul);font-family:Consolas,monospace">Enlace del video: (se agrega al subirlo a YouTube / Drive)</div>
+    <table>
+      <tr><th style="width:15%">Tiempo</th><th style="width:28%">Integrante</th><th>Contenido</th></tr>
+      <tr><td>0:00–0:45</td><td>Olvera Álvarez L. M.</td><td>Presentación, problema que resuelve el catálogo y stack PERN</td></tr>
+      <tr><td>0:45–2:00</td><td>Herrera Oettinghaus A.</td><td>Estructura: rutas → middlewares → controladores → Neon; DTO con Zod</td></tr>
+      <tr><td>2:00–3:30</td><td>Bautista Rojas V. B.</td><td>Demo en la URL pública: visitante, login admin, alta, edición y baja</td></tr>
+      <tr><td>3:30–5:00</td><td>Bautista Rojas V. B.</td><td>Login y roles: cookie httpOnly, bcrypt, 401 vs 403, pruebas automatizadas</td></tr>
+      <tr><td>5:00–5:45</td><td>Tamayo de la Cruz J. D.</td><td>Proceso: tablero, PR revisados, etiquetas u4-j1 a u4-j5; conclusión</td></tr>
+    </table>
+    <p>El guion completo, con lo que se dice y lo que se muestra en pantalla en cada parte, se entrega en <b>Guion_Video_Entrega3.pdf</b>.</p>
+
+    <h1 style="margin-top:18px">10. Liberación</h1>
+    <table>
+      <tr><th style="width:12%">Historia</th><th style="width:31%">Rama</th><th style="width:9%">PR</th><th style="width:10%">Issue</th><th style="width:12%">Etiqueta</th><th>Estado</th></tr>
+      <tr><td>INV01</td><td><code>feature/INV01-login</code></td><td>#11</td><td>#7</td><td>—</td><td><span class="ok">Liberada</span> (revisó Juan Diego)</td></tr>
+      <tr><td>HU05</td><td><code>feature/HU05-publicar</code></td><td>#12</td><td>#6</td><td><code>u4-j5</code></td><td><span class="ok">Liberada · u4-j5</span> (revisaron Juan Diego y Leonardo)</td></tr>
+    </table>
+  </div>
+
+  <div class="pnum">12</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h2 style="margin-top:0">Tablero final</h2>
+    <img class="fig" style="height:auto;width:72%;margin:4px auto" src="assets/tablero_final.jpg" alt="">
+    <p class="cap">Tablero del equipo: columna “Liberada” con 6 tarjetas (HU01 a HU05 e INV01), cada una con su PR integrado.</p>
+    <h2>Etiquetas de liberación</h2>
+    <table>
+      <tr><th style="width:18%">Etiqueta</th><th>Contenido</th></tr>
+      <tr><td><code>u4-j1</code></td><td>HU01 · Consultar catálogo</td></tr>
+      <tr><td><code>u4-j2</code></td><td>HU02 · Dar de alta</td></tr>
+      <tr><td><code>u4-j3</code></td><td>HU03 · Editar</td></tr>
+      <tr><td><code>u4-j4</code></td><td>HU04 · Eliminar</td></tr>
+      <tr><td><code>u4-j5</code></td><td>HU05 · Catálogo publicado + INV01 · Login con roles y permisos</td></tr>
+    </table>
+  </div>
+
+  <div class="pnum">13</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+</body>
+</html>
