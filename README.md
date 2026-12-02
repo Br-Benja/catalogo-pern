@@ -4,6 +4,8 @@ PostgreSQL (Neon) + Express + React (Vite) + Node.js, con login, roles y permiso
 
 **Aplicación publicada:** https://catalogo-pern.onrender.com
 
+**Video de la aplicación:** https://youtu.be/kdWLCa7WeaI
+
 ## Estado
 | Jornada | Historia | Estado |
 |---|---|---|
