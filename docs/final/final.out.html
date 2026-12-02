@@ -1,0 +1,539 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Proyecto final · Catálogo PERN</title>
+<style>
+  @page { size: letter; margin: 0; }
+  :root{
+    --cafe:#843C0C; --verde:#538135; --oro:#E6A800; --azul:#2E74B5; --rojo:#C00000;
+    --tinta:#1a1a1a; --gris:#595959; --borde:#262626;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:#fff; color:var(--tinta);
+    font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size:11pt; }
+  .page{ width:8.5in; height:11in; position:relative; overflow:hidden; page-break-after:always; break-after:page; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  /* Marco doble */
+  .page::before{ content:""; position:absolute; inset:0.38in; border:3px solid var(--borde); }
+  .page::after { content:""; position:absolute; inset:0.43in; border:1px solid var(--borde); }
+  .wm{ position:absolute; left:50%; top:50%; width:5.4in; transform:translate(-50%,-46%); opacity:1; z-index:0; }
+  .logo-l{ position:absolute; top:0.75in; left:0.75in; width:1.55in; z-index:2; }
+  .logo-r{ position:absolute; top:0.62in; right:0.75in; width:0.78in; z-index:2; }
+  .foot{ position:absolute; bottom:0.6in; right:0.85in; font-family:Montserrat, Arial, sans-serif; font-weight:700; font-size:9.5pt; z-index:2; }
+  .pnum{ position:absolute; bottom:0.6in; left:0.85in; font-family:Montserrat, Arial, sans-serif; font-size:9pt; color:var(--gris); z-index:2; }
+  .content{ position:absolute; top:1.75in; left:0.95in; right:0.95in; bottom:1.0in; z-index:1; }
+
+  /* Portada */
+  .cover{ text-align:center; font-family:Montserrat, Arial, sans-serif; }
+  .cover .t1{ color:var(--cafe); font-weight:800; font-size:20.5pt; margin:0; letter-spacing:.2px; }
+  .cover .t2{ color:var(--verde); font-weight:800; font-size:14.5pt; margin:4px 0 0; }
+  .cover .t3{ color:var(--verde); font-weight:700; font-size:10pt; margin:6px 0 0; }
+  .cover .big{ font-weight:800; font-size:17pt; margin:0; }
+  .cover .lbl{ font-weight:800; font-size:12.5pt; margin:0; }
+  .cover .val{ font-weight:800; font-size:12.5pt; margin:12px 0 0; }
+  .cover .blk{ margin-top:20px; }
+
+  /* Separador */
+  .sep{ position:absolute; top:46%; left:0; right:0; text-align:center; z-index:2;
+    font-family:Montserrat, Arial, sans-serif; font-weight:800; font-size:46pt; letter-spacing:3px;
+    color:transparent; -webkit-text-stroke:1.6px var(--oro); transform:translateY(-50%); }
+  .sep small{ display:block; font-size:15pt; letter-spacing:1px; -webkit-text-stroke:0; color:var(--azul); margin-top:10px; }
+
+  /* Cuerpo */
+  h1{ color:var(--oro); font-size:15pt; font-weight:700; margin:0 0 12px; text-transform:uppercase; }
+  h2{ color:var(--azul); font-size:12.5pt; font-weight:700; margin:16px 0 8px; text-transform:uppercase; }
+  h3{ font-size:11pt; font-weight:700; margin:12px 0 6px; }
+  p{ margin:0 0 8px; line-height:1.38; text-align:justify; }
+  .it{ font-style:italic; }
+  ul,ol{ margin:0 0 8px; padding-left:20px; line-height:1.38; }
+  li{ margin-bottom:3px; }
+  .box{ border:1px solid #222; background:#fff; padding:7px 10px; text-align:center; color:var(--rojo); font-family:"Latin Modern Math","Cambria Math",Georgia,serif; margin:4px 0 10px; }
+  table{ width:100%; border-collapse:collapse; font-size:9.6pt; margin:4px 0 10px; background:#fff; }
+  th{ background:var(--azul); color:#fff; text-align:left; padding:5px 7px; font-weight:700; }
+  td{ border:1px solid #bfbfbf; padding:5px 7px; vertical-align:top; line-height:1.3; }
+  tr:nth-child(even) td{ background:#f3f7fb; }
+  .ok{ color:var(--verde); font-weight:700; }
+  pre{ background:#fbfbfb; border:1px solid #222; border-left:4px solid var(--azul); padding:7px 9px; margin:4px 0 10px;
+    font-family:Consolas, "Courier New", monospace; font-size:8.3pt; line-height:1.36; white-space:pre-wrap; }
+  pre .c{ color:#6a8759; font-style:italic; } pre .k{ color:#0033b3; font-weight:700; } pre .s{ color:#a31515; }
+  .file{ font-family:Consolas, monospace; font-size:8.6pt; color:var(--gris); margin:8px 0 0; }
+  .term{ background:#1e1e1e; color:#d4d4d4; border:1px solid #000; border-left:4px solid var(--oro); }
+  .term .g{ color:#4ec9b0; } .term .y{ color:#dcdcaa; }
+  .shot{ border:2px dashed var(--azul); background:rgba(46,116,181,.05); height:2.0in; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:var(--azul); font-size:9.8pt; font-weight:700; padding:10px; margin:4px 0 6px; }
+  .shot span{ display:block; font-weight:400; color:var(--gris); font-size:8.8pt; margin-top:4px; }
+  .fig{ display:block; width:100%; border:1px solid #222; object-fit:cover; object-position:top; margin:4px 0 4px; background:#fff; }
+  .figs{ display:flex; gap:12px; } .figs > div{ flex:1; }
+  .cap{ font-size:9pt; font-style:italic; text-align:center; color:var(--gris); margin:0 0 10px; }
+
+  /* Diagrama de flujo */
+  .flow{ display:grid; grid-template-columns: 1fr 1fr; gap:7px 14px; margin:6px 0 10px; }
+  .step{ border:1px solid #222; background:#fff; padding:6px 8px 6px 34px; position:relative; font-size:9.4pt; line-height:1.3; min-height:52px; }
+  .step b{ color:var(--azul); }
+  .step .n{ position:absolute; left:7px; top:7px; width:20px; height:20px; border-radius:50%; background:var(--oro); color:#fff; font-weight:700; font-size:9pt; text-align:center; line-height:20px; }
+  .lane{ display:flex; gap:6px; margin:4px 0 12px; align-items:stretch; }
+  .lane div{ flex:1; border:1px solid #222; text-align:center; padding:6px 4px; font-size:9pt; font-weight:700; background:#fff; }
+  .lane .a{ flex:0 0 18px; border:0; background:none; color:var(--oro); font-size:14pt; padding:2px 0; }
+  .lane small{ display:block; font-weight:400; color:var(--gris); font-size:8pt; }
+  .card{ border:1px solid #222; background:#fff; margin:4px 0 10px; }
+  .card .hd{ background:var(--verde); color:#fff; padding:6px 10px; font-weight:700; display:flex; justify-content:space-between; }
+  .card .bd{ padding:8px 10px; font-size:9.6pt; }
+  .pill{ display:inline-block; border-radius:10px; padding:1px 8px; font-size:8.6pt; font-weight:700; background:#fff; color:var(--verde); }
+  .chk li{ list-style:none; margin-left:-18px; }
+
+  .content{ overflow:hidden; }
+  .content > *:first-child{ margin-top:0 !important; }
+  h1{ font-size:15pt; } h2{ font-size:12.5pt; } h3{ font-size:11pt; color:var(--cafe); margin:10px 0 5px; }
+  p, li{ font-size:10.5pt; }
+  .fig{ display:block; max-width:100%; border:1px solid #222; margin:4px auto; background:#fff; }
+  .figs{ display:flex; gap:10px; } .figs > div{ flex:1; }
+  .note{ border:1px solid #2E74B5; border-left:5px solid #2E74B5; background:#f2f7fc; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .warn{ border:1px solid #c00000; border-left:5px solid #c00000; background:#fff5f5; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .tip{ border:1px solid #538135; border-left:5px solid #538135; background:#f3f9ee; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .note p,.warn p,.tip p{ margin:0 0 4px; font-size:10pt; }
+  .q{ border:1px solid #bfbfbf; background:#fff; margin:0 0 6px; padding:5px 9px; }
+  .q b.p{ color:var(--azul); display:block; font-size:10.5pt; margin-bottom:2px; }
+  .q span{ font-size:10pt; line-height:1.35; display:block; text-align:justify; }
+  .tree{ font-family:Consolas,"Courier New",monospace; font-size:8.6pt; line-height:1.32; background:#fbfbfb; border:1px solid #222; padding:7px 9px; white-space:pre; margin:4px 0 8px; }
+  pre{ font-size:8.2pt; }
+  table{ font-size:9.4pt; }
+  .tag{ display:inline-block; border-radius:9px; padding:0 7px; font-size:8.6pt; font-weight:700; color:#fff; }
+  .who{ background:#eef4fb; border-left:4px solid var(--azul); padding:4px 10px; margin:0 0 8px; font-size:10.5pt; }
+  .toc li{ font-size:10.5pt; margin-bottom:2px; }
+</style></head><body>
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="">
+  <img class="logo-r" src="assets/logo_itc.png" alt="">
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:34px">
+      <p class="big" style="text-align:center">PROYECTO FINAL · UNIDAD 4</p>
+      <p class="lbl" style="text-align:center;margin-top:10px">CATÁLOGO DE PRODUCTOS CON PERN</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:10.5pt;margin-top:8px">PostgreSQL · Express · React · Node.js · Login con roles y permisos · Publicado en Render</p>
+    </div>
+    <div class="blk"><p class="lbl" style="text-align:center">ASIGNATURA:</p><p class="val" style="text-align:center">INGENIERÍA DE SOFTWARE</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">GRUPO: A</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">ESPECIALIDAD:</p><p class="val" style="text-align:center">INGENIERIA EN SISTEMAS COMPUTACIONALES</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">DOCENTE:</p><p class="val" style="text-align:center">JOSÉ GUILLERMO FIERRO MENDOZA</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">INTEGRANTES:</p>
+      <p class="val" style="text-align:center;margin-top:10px">BAUTISTA ROJAS VICTOR BENJAMIN</p>
+      <p class="val" style="text-align:center;margin-top:5px">HERRERA OETTINGHAUS ANDRÉS</p>
+      <p class="val" style="text-align:center;margin-top:5px">OLVERA ÁLVAREZ LEONARDO MANUEL</p>
+      <p class="val" style="text-align:center;margin-top:5px">TAMAYO DE LA CRUZ JUAN DIEGO</p></div>
+  </div>
+</section>
+
+<div id="flujo">
+
+<h1>Entregables del proyecto</h1>
+<table>
+  <tr><th style="width:30%">Entregable</th><th>Dónde</th></tr>
+  <tr><td><b>Aplicación publicada</b></td><td><a href="https://catalogo-pern.onrender.com">https://catalogo-pern.onrender.com</a></td></tr>
+  <tr><td><b>Repositorio</b> (código, README, pruebas)</td><td><a href="https://github.com/Br-Benja/catalogo-pern">https://github.com/Br-Benja/catalogo-pern</a></td></tr>
+  <tr><td><b>Tablero</b> (GitHub Projects)</td><td><a href="https://github.com/users/Br-Benja/projects/1">https://github.com/users/Br-Benja/projects/1</a></td></tr>
+  <tr><td><b>Video argumentativo</b></td><td><a href="https://youtu.be/kdWLCa7WeaI">https://youtu.be/kdWLCa7WeaI</a></td></tr>
+  <tr><td><b>Instrucciones reproducibles</b></td><td><code>README.md</code> del repositorio (resumen en la sección 8)</td></tr>
+  <tr><td><b>Investigación e implementación de login (INV01)</b></td><td>Sección 6 de este documento</td></tr>
+  <tr><td><b>Evidencia por historia</b></td><td>Secciones 4 a 7 (capturas de React, Postman, pruebas y tablero)</td></tr>
+  <tr><td>Etiquetas de liberación</td><td><code>u4-j1</code>, <code>u4-j2</code>, <code>u4-j3</code>, <code>u4-j4</code>, <code>u4-j5</code></td></tr>
+</table>
+<p>Las contraseñas de las cuentas de prueba (administrador y usuario de consulta) no aparecen en este documento ni en el repositorio; se entregan al docente por un medio privado.</p>
+<h2>Contenido</h2>
+<ol class="toc">
+  <li>Resumen del proyecto</li>
+  <li>Cumplimiento de la práctica</li>
+  <li>Arquitectura y estructura</li>
+  <li>HU01 · Consultar el catálogo</li>
+  <li>HU02, HU03 y HU04 · Alta, edición y baja con validación</li>
+  <li>INV01 · Investigación e implementación de login, roles y permisos</li>
+  <li>HU05 · Aplicación publicada en Render</li>
+  <li>Instrucciones reproducibles</li>
+  <li>Pruebas: automatizadas y de la API en Postman</li>
+  <li>Proceso de trabajo: tablero, pull requests y liberaciones</li>
+  <li>Video argumentativo</li>
+  <li>Conclusiones y trabajo futuro</li>
+</ol>
+
+<div class="salto"></div>
+<h1>1. Resumen del proyecto</h1>
+<p>Construimos una aplicación web de <b>catálogo de productos</b> (nombre, precio e imagen) con el stack <b>PERN</b>: PostgreSQL en Neon, una API REST con Express y Node.js, y una interfaz en React con Vite. Cualquier visitante puede consultar el catálogo; solo un <b>administrador</b> con sesión iniciada puede <b>dar de alta, editar y eliminar</b> productos. La aplicación está <b>publicada en Render</b> y se puede usar desde cualquier computadora o celular.</p>
+<p>El trabajo se organizó en <b>historias de usuario</b> con criterios de aceptación, un tablero de GitHub Projects, una rama y un pull request por historia, <b>revisión cruzada</b> de otro integrante y una <b>etiqueta</b> por jornada liberada.</p>
+<table>
+  <tr><th style="width:36%">Indicador</th><th>Resultado</th></tr>
+  <tr><td>Historias liberadas</td><td>6 de 6 (HU01–HU05 e INV01)</td></tr>
+  <tr><td>Pruebas automatizadas</td><td>62, todas pasan (Jest + Supertest)</td></tr>
+  <tr><td>Pruebas de la API en Postman</td><td>15 casos contra la app publicada, todos con el resultado esperado</td></tr>
+  <tr><td>Pull requests revisados</td><td>6 (#1, #8, #9, #10, #11, #12)</td></tr>
+  <tr><td>Roles</td><td>Visitante (consulta), usuario (consulta), administrador (CRUD)</td></tr>
+</table>
+<figure><figure style="margin:4px 0 8px"><img class="fig" style="width:80%" src="assets/publica_admin.jpg"><p class="cap">Aplicación publicada con sesión de administrador.</p></figure></figure>
+
+<div class="salto"></div>
+<h1>2. Cumplimiento de la práctica</h1>
+<table>
+  <tr><th style="width:42%">Requisito</th><th>Cómo se cumplió</th><th style="width:11%">Estado</th></tr>
+  <tr><td>Stack PERN; PostgreSQL en Neon</td><td>Neon + Express + React (Vite) + Node</td><td class="ok">Cumple</td></tr>
+  <tr><td>Rutas delegan en controladores</td><td><code>routes/</code> solo encadena middlewares; lógica en <code>controllers/</code></td><td class="ok">Cumple</td></tr>
+  <tr><td><code>.env.example</code> versionado; <code>.env</code> ignorado</td><td><code>.gitignore</code>; secretos solo en <code>.env</code> y en Render</td><td class="ok">Cumple</td></tr>
+  <tr><td>cors, helmet, morgan</td><td>Configurados en <code>app.js</code></td><td class="ok">Cumple</td></tr>
+  <tr><td>Vite, React Router, Tailwind, DaisyUI, Axios, Zustand</td><td>Todos en <code>frontend/</code></td><td class="ok">Cumple</td></tr>
+  <tr><td>Consultas parametrizadas</td><td><code>sql`...`</code> de Neon; verificado en pruebas</td><td class="ok">Cumple</td></tr>
+  <tr><td>Formato de respuesta acordado</td><td><code>{ success, data }</code> / <code>{ success:false, message, errors }</code></td><td class="ok">Cumple</td></tr>
+  <tr><td>Validación con Zod y DTO</td><td><code>dto/productDto.js</code> + <code>middleware/validate.js</code></td><td class="ok">Cumple</td></tr>
+  <tr><td>Pruebas con Jest y Supertest</td><td>62 pruebas</td><td class="ok">Cumple</td></tr>
+  <tr><td>HU01: 200 con datos y estado vacío</td><td>Sección 4</td><td class="ok">Cumple</td></tr>
+  <tr><td>HU02: 201 y 400 sin crear registro</td><td>Sección 5</td><td class="ok">Cumple</td></tr>
+  <tr><td>HU03: 200, 404 y conservar último dato</td><td>Sección 5</td><td class="ok">Cumple</td></tr>
+  <tr><td>HU04: cancelar, 200 y 404</td><td>Sección 5</td><td class="ok">Cumple</td></tr>
+  <tr><td>HU05: URL abre en otro equipo; acceso controlado</td><td>Sección 7</td><td class="ok">Cumple</td></tr>
+  <tr><td>INV01: flujo, matriz, dónde se valida, pruebas 401/403/admin</td><td>Sección 6 (investigado <b>e implementado</b>)</td><td class="ok">Cumple</td></tr>
+  <tr><td>Tablero, PR con revisión, etiquetas por jornada</td><td>Sección 10</td><td class="ok">Cumple</td></tr>
+  <tr><td>README con arranque, variables, base y pruebas</td><td>Sección 8</td><td class="ok">Cumple</td></tr>
+  <tr><td>Video argumentativo</td><td>Sección 11</td><td class="ok">Cumple</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>3. Arquitectura y estructura</h1>
+<div class="lane">
+  <div>Navegador<small>usuario</small></div><div class="a">→</div>
+  <div>React<small>Vite · Zustand</small></div><div class="a">→</div>
+  <div>Axios<small>HTTP /api</small></div><div class="a">→</div>
+  <div>Express<small>middlewares · controladores</small></div><div class="a">→</div>
+  <div>PostgreSQL<small>Neon</small></div>
+</div>
+<ul>
+  <li><b>Desarrollo:</b> React en <code>localhost:5173</code> y Express en <code>localhost:3000</code>; el proxy de Vite reenvía <code>/api</code>, así ambos comparten origen y la cookie de sesión funciona.</li>
+  <li><b>Producción (Render):</b> un solo servicio; Express sirve la API en <code>/api</code> y la compilación de React en el resto de las rutas, con HTTPS.</li>
+</ul>
+<h2>Cadena de una petición de escritura</h2>
+<pre>router.post(<span class="s">"/"</span>, requireAuth, requireRole(<span class="s">"admin"</span>), validate(productInputSchema), createProduct);
+<span class="c">//              ↑ 401 identidad   ↑ 403 permiso          ↑ 400 datos              ↑ SQL parametrizado</span></pre>
+<h2>Estructura del repositorio</h2>
+<div class="tree">catalogo-pern/
+├── render.yaml · package.json (raíz) · README.md
+├── backend/
+│   ├── db/        schema.sql · users.sql · seed.sql · empty.sql · run-sql.js · seed-users.js
+│   ├── src/
+│   │   ├── app.js · server.js
+│   │   ├── config/      db.js (Neon) · auth.js (JWT y cookie)
+│   │   ├── dto/         productDto.js · authDto.js (Zod)
+│   │   ├── middleware/  validate.js (400) · auth.js (401 / 403)
+│   │   ├── routes/      productRoutes.js · authRoutes.js
+│   │   └── controllers/ productController.js · authController.js
+│   └── tests/     6 archivos · 62 pruebas
+└── frontend/src/
+    ├── pages/       HomePage · ProductPage · LoginPage
+    ├── components/  Navbar · ProductCard · ProductForm · AddProductModal · ConfirmDeleteModal
+    ├── store/       useProductStore · useAuthStore (Zustand)
+    └── lib/api.js   (Axios)</div>
+<h2>Base de datos</h2>
+<pre><span class="k">CREATE TABLE</span> products ( id SERIAL PRIMARY KEY,
+  name  VARCHAR(255)  NOT NULL <span class="k">CHECK</span> (length(trim(name)) &gt; 0),
+  price NUMERIC(10,2) NOT NULL <span class="k">CHECK</span> (price &gt; 0),          <span class="c">-- exacto, no FLOAT</span>
+  image VARCHAR(500)  NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP );
+<span class="k">CREATE TABLE</span> users ( id SERIAL PRIMARY KEY, name VARCHAR(100), email VARCHAR(255) <span class="k">UNIQUE</span>,
+  password_hash VARCHAR(100),                                 <span class="c">-- bcrypt</span>
+  role VARCHAR(20) <span class="k">CHECK</span> (role IN ('admin','usuario')), created_at TIMESTAMP );</pre>
+
+<div class="salto"></div>
+<h1>4. HU01 · Consultar el catálogo</h1>
+<div class="box">Como <b>visitante</b>, quiero ver los productos disponibles para conocer su nombre, precio e imagen.</div>
+<table>
+  <tr><th style="width:62%">Criterio de aceptación</th><th style="width:22%">Evidencia</th><th>Estado</th></tr>
+  <tr><td>Con dos productos en PostgreSQL, la API responde 200 y React muestra ambos</td><td>React · Postman · prueba</td><td class="ok">Cumple</td></tr>
+  <tr><td>Con la tabla vacía, 200 con <code>data: []</code> y la vista muestra estado vacío</td><td>React · prueba</td><td class="ok">Cumple</td></tr>
+</table>
+<p><b>Implementación:</b> <code>GET /api/products</code> ejecuta <code>SELECT … ORDER BY created_at DESC</code> y responde <code>{ success: true, data }</code>. En React, <code>HomePage</code> llama <code>fetchProducts()</code> de Zustand y muestra spinner, error, estado vacío o la cuadrícula. <b>PR #1</b>, revisó Andrés Herrera Oettinghaus · <code>u4-j1</code>.</p>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/fig1_react_catalogo.jpg"><p class="cap">Catálogo con los productos de Neon.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/fig2_react_vacio.jpg"><p class="cap">Estado vacío con la tabla sin registros.</p></figure></div>
+</div>
+
+<div class="salto"></div>
+<h1>5. HU02, HU03 y HU04 · CRUD completo con validación</h1>
+<table>
+  <tr><th style="width:12%">Historia</th><th>Criterios de aceptación</th><th style="width:22%">PR · revisor · etiqueta</th></tr>
+  <tr><td><b>HU02</b> Alta</td><td>Alta válida 201, aparece y persiste al recargar. Precio inválido 400 y no crea registro.</td><td>#8 · Andrés · <code>u4-j2</code></td></tr>
+  <tr><td><b>HU03</b> Editar</td><td>Edición válida 200 y persiste. ID inexistente 404. Si falla, muestra el error y conserva el último dato confirmado.</td><td>#9 · Andrés · <code>u4-j3</code></td></tr>
+  <tr><td><b>HU04</b> Eliminar</td><td>Cancelar conserva. Confirmar 200 y desaparece (también al recargar). ID que ya no existe 404.</td><td>#10 · Andrés · <code>u4-j4</code></td></tr>
+</table>
+<h2>Validación con Zod (DTO de entrada)</h2>
+<table>
+  <tr><th style="width:18%">Campo</th><th>Regla</th></tr>
+  <tr><td><code>name</code></td><td>Texto sin espacios al inicio y al final, de 1 a 255 caracteres</td></tr>
+  <tr><td><code>price</code></td><td>Número (o texto numérico) mayor que 0, cabe en NUMERIC(10,2)</td></tr>
+  <tr><td><code>image</code></td><td>URL que empieza con http:// o https://, máximo 500 caracteres</td></tr>
+  <tr><td>otros</td><td><code>.strict()</code>: cualquier campo extra (por ejemplo <code>id</code> o <code>role</code>) responde 400</td></tr>
+</table>
+<p>El parámetro <code>:id</code> también se valida (entero positivo): <code>/abc</code> responde 400 sin consultar la base. <code>RETURNING</code> permite responder 404 cuando el producto no existe. El último dato confirmado se conserva porque Zustand guarda por separado lo confirmado (<code>currentProduct</code>) y lo que se edita (<code>editForm</code>); solo un 200 actualiza lo confirmado.</p>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/hu02_react_errores.jpg"><p class="cap">HU02 · Errores de validación por campo.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/hu02_react_alta.jpg"><p class="cap">HU02 · Alta registrada y persistente.</p></figure></div>
+</div>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/hu03_react_editado.jpg"><p class="cap">HU03 · Edición válida.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/hu03_react_error.jpg"><p class="cap">HU03 · Edición fallida conserva el último dato.</p></figure></div>
+</div>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/hu04_react_confirmar.jpg"><p class="cap">HU04 · Confirmación antes de eliminar.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/hu04_react_eliminado.jpg"><p class="cap">HU04 · Producto eliminado.</p></figure></div>
+</div>
+
+<div class="salto"></div>
+<h1>6. INV01 · Investigación e implementación de login, roles y permisos</h1>
+<h2>6.1 Investigación: cómo mantener la sesión</h2>
+<table>
+  <tr><th style="width:24%">Opción</th><th>Ventaja</th><th>Riesgo</th><th style="width:12%">Decisión</th></tr>
+  <tr><td>JWT en localStorage</td><td>Simple</td><td>Un script inyectado (XSS) puede robar el token</td><td>Descartada</td></tr>
+  <tr><td>Sesión en servidor</td><td>Revocable al instante</td><td>Requiere tabla de sesiones o Redis</td><td>Descartada</td></tr>
+  <tr><td><b>JWT en cookie httpOnly</b></td><td>JavaScript no la lee; API sin estado</td><td>CSRF, mitigado con SameSite=Strict y mismo origen</td><td class="ok">Elegida</td></tr>
+</table>
+<p>Seguimos la <i>Authentication Cheat Sheet</i> de OWASP: contraseñas con bcrypt (costo 12), mensaje genérico al fallar, límite de 10 intentos cada 15 minutos (429), cookies <code>HttpOnly</code> + <code>SameSite=Strict</code> + <code>Secure</code> con expiración de 2 horas, validación de la entrada con Zod, secretos fuera del código y autorización en el servidor.</p>
+<h2>6.2 Matriz de permisos</h2>
+<table>
+  <tr><th style="width:34%">Acción</th><th>Visitante</th><th>usuario</th><th>admin</th></tr>
+  <tr><td>Ver catálogo / producto (GET)</td><td class="ok">200</td><td class="ok">200</td><td class="ok">200</td></tr>
+  <tr><td>Dar de alta (POST)</td><td style="color:var(--rojo)">401</td><td style="color:var(--rojo)">403</td><td class="ok">201</td></tr>
+  <tr><td>Editar (PUT)</td><td style="color:var(--rojo)">401</td><td style="color:var(--rojo)">403</td><td class="ok">200</td></tr>
+  <tr><td>Eliminar (DELETE)</td><td style="color:var(--rojo)">401</td><td style="color:var(--rojo)">403</td><td class="ok">200</td></tr>
+</table>
+<h2>6.3 Flujo de inicio de sesión</h2>
+<ol>
+  <li>React envía <code>POST /api/auth/login</code> con correo y contraseña.</li>
+  <li><code>express-rate-limit</code> cuenta el intento; Zod valida el DTO (400 si no es válido).</li>
+  <li>Se busca el usuario por correo con una consulta parametrizada.</li>
+  <li><code>bcrypt.compare</code> verifica la contraseña; si el correo no existe se compara contra un hash de relleno para que tarde igual. Si falla: 401 “Correo o contraseña incorrectos”.</li>
+  <li>Se firma un JWT (HS256) con id, nombre, correo y rol, válido 2 horas.</li>
+  <li>Se envía en <code>Set-Cookie: token=…; HttpOnly; SameSite=Strict; Secure</code>; el cuerpo solo trae datos públicos.</li>
+  <li>En cada petición siguiente el navegador envía la cookie; <code>requireAuth</code> verifica firma y expiración y <code>requireRole</code> revisa el rol.</li>
+</ol>
+<h2>6.4 Cómo se integró: dónde se valida identidad y rol</h2>
+<pre><span class="k">export const</span> requireAuth = (req, res, next) =&gt; {          <span class="c">// identidad → 401</span>
+  <span class="k">const</span> token = req.cookies?.token;
+  <span class="k">if</span> (!token) <span class="k">return</span> res.status(<span class="s">401</span>).json({ message: <span class="s">"Inicia sesión para continuar"</span> });
+  <span class="k">try</span> { <span class="k">const</span> p = jwt.verify(token, JWT_SECRET, { algorithms: [<span class="s">"HS256"</span>] });
+        req.user = { id: Number(p.sub), name: p.name, email: p.email, role: p.role }; next(); }
+  <span class="k">catch</span> { <span class="k">return</span> res.status(<span class="s">401</span>).json({ message: <span class="s">"Tu sesión expiró o no es válida"</span> }); }
+};
+<span class="k">export const</span> requireRole = (...roles) =&gt; (req, res, next) =&gt;     <span class="c">// permiso → 403</span>
+  roles.includes(req.user?.role) ? next() : res.status(<span class="s">403</span>).json({ message: <span class="s">"No tienes permiso para esta acción"</span> });</pre>
+<table>
+  <tr><th style="width:32%">Pieza</th><th>Qué aporta</th></tr>
+  <tr><td><code>db/users.sql</code>, <code>seed-users.js</code></td><td>Tabla de usuarios con rol; cuentas creadas con hash bcrypt a partir de <code>.env</code></td></tr>
+  <tr><td><code>routes/authRoutes.js</code></td><td><code>POST /login</code> (con límite), <code>POST /logout</code>, <code>GET /me</code></td></tr>
+  <tr><td><code>routes/productRoutes.js</code></td><td><code>requireAuth</code> y <code>requireRole("admin")</code> en POST, PUT y DELETE; GET público</td></tr>
+  <tr><td><code>store/useAuthStore.js</code></td><td>React guarda solo nombre, correo y rol (consulta <code>/me</code> al abrir); nunca el token</td></tr>
+  <tr><td><code>useIsAdmin()</code></td><td>Muestra Agregar, Editar y Eliminar solo al admin; la API igual responde 401/403 si alguien fuerza los botones</td></tr>
+</table>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/login_error.jpg"><p class="cap">Login fallido: mensaje genérico.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/publica_usuario.jpg"><p class="cap">Rol usuario: solo consulta.</p></figure></div>
+</div>
+<h2>6.5 Pruebas propuestas en la práctica (implementadas)</h2>
+<table>
+  <tr><th style="width:40%">Caso</th><th>Automatizada</th><th>Postman (app publicada)</th></tr>
+  <tr><td>Sin sesión → 401</td><td class="ok">POST, PUT y DELETE</td><td class="ok">POST /api/products → 401</td></tr>
+  <tr><td>Usuario sin permiso → 403</td><td class="ok">POST, PUT y DELETE</td><td class="ok">POST /api/products → 403</td></tr>
+  <tr><td>Administrador autorizado</td><td class="ok">201 · 200 · 200</td><td class="ok">201 · 200 · 200</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>7. HU05 · Aplicación publicada en Render</h1>
+<div class="box">Como <b>integrante del equipo</b>, quiero abrir el catálogo desde otra computadora para comprobar la entrega.</div>
+<table>
+  <tr><th style="width:56%">Criterio de aceptación</th><th>Evidencia</th><th style="width:11%">Estado</th></tr>
+  <tr><td>La URL abre en otro equipo y el catálogo carga datos de PostgreSQL</td><td>Capturas de la URL pública; Postman 200</td><td class="ok">Cumple</td></tr>
+  <tr><td>CRUD con acceso controlado; sin login solo consulta</td><td>Visitante sin botones; API 401/403; admin con CRUD</td><td class="ok">Cumple</td></tr>
+</table>
+<pre>services:
+  - type: web
+    name: catalogo-pern
+    runtime: node
+    plan: free
+    buildCommand: npm run build       <span class="c"># instala y compila React</span>
+    startCommand: npm start           <span class="c"># Express con NODE_ENV=production</span>
+    healthCheckPath: /api/products
+    envVars:
+      - { key: DATABASE_URL, sync: false }        <span class="c"># secreta, capturada en el panel</span>
+      - { key: JWT_SECRET, generateValue: true }  <span class="c"># generada por Render</span></pre>
+<p><b>PR #11 (INV01)</b> revisó Juan Diego Tamayo de la Cruz; <b>PR #12 (HU05)</b> revisaron Juan Diego Tamayo de la Cruz y Leonardo Olvera Álvarez · <code>u4-j5</code>.</p>
+<figure style="margin:4px 0 8px"><img class="fig" style="width:70%" src="assets/render_live.jpg"><p class="cap">Servicio catalogo-pern en estado Live.</p></figure>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/publica_visitante.jpg"><p class="cap">URL pública sin sesión: solo consulta.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/publica_alta.jpg"><p class="cap">URL pública como admin: alta real guardada en Neon.</p></figure></div>
+</div>
+
+<div class="salto"></div>
+<h1>8. Instrucciones reproducibles</h1>
+<p>Versión completa en el <code>README.md</code> del repositorio.</p>
+<h2>8.1 Requisitos</h2>
+<p>Node.js 20 o superior, Git y una base PostgreSQL en Neon (plan gratuito).</p>
+<h2>8.2 Pasos</h2>
+<pre class="term"><span class="c"># 1. Clonar e instalar</span>
+git clone https://github.com/Br-Benja/catalogo-pern.git
+cd catalogo-pern/backend &amp;&amp; npm install
+cd ../frontend &amp;&amp; npm install
+
+<span class="c"># 2. Variables de entorno</span>
+cd ../backend &amp;&amp; cp .env.example .env      <span class="y"># llenar DATABASE_URL, JWT_SECRET, ADMIN_*, USER_*</span>
+
+<span class="c"># 3. Base de datos</span>
+node db/run-sql.js db/schema.sql
+node db/run-sql.js db/users.sql
+node db/run-sql.js db/seed.sql
+node db/seed-users.js
+
+<span class="c"># 4. Ejecutar</span>
+npm run dev                           <span class="y"># API en http://localhost:3000</span>
+cd ../frontend &amp;&amp; npm run dev         <span class="y"># React en http://localhost:5173</span>
+
+<span class="c"># 5. Pruebas</span>
+cd ../backend &amp;&amp; npm test             <span class="y"># 62 passed</span></pre>
+<h2>8.3 Variables de entorno</h2>
+<table>
+  <tr><th style="width:28%">Variable</th><th>Uso</th></tr>
+  <tr><td><code>DATABASE_URL</code></td><td>Cadena de conexión de Neon</td></tr>
+  <tr><td><code>JWT_SECRET</code></td><td>Clave para firmar los tokens (larga y aleatoria)</td></tr>
+  <tr><td><code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD</code></td><td>Cuenta de administrador que crea <code>seed-users.js</code></td></tr>
+  <tr><td><code>USER_EMAIL</code>, <code>USER_PASSWORD</code></td><td>Cuenta de solo consulta</td></tr>
+  <tr><td><code>PORT</code>, <code>CLIENT_URL</code></td><td>Puerto de la API (3000) y origen de React (5173)</td></tr>
+</table>
+<h2>8.4 Publicar</h2>
+<ol>
+  <li>Render → <b>New → Blueprint</b> → repositorio <code>catalogo-pern</code>, rama <code>main</code>.</li>
+  <li>Render lee <code>render.yaml</code>; pegar <code>DATABASE_URL</code> (la de Neon).</li>
+  <li><b>Deploy</b>. Al quedar en <b>Live</b>, abrir la URL.</li>
+</ol>
+<div class="note"><p>Plan gratuito: el servicio se duerme tras 15 minutos sin uso; la primera visita tarda unos 50 segundos.</p></div>
+
+<div class="salto"></div>
+<h1>9. Pruebas</h1>
+<h2>9.1 Automatizadas (Jest + Supertest)</h2>
+<p>Las pruebas envían peticiones HTTP reales a la app de Express; la conexión a Neon se reemplaza por un doble de prueba para controlar qué devuelve la base y verificar que el SQL va parametrizado.</p>
+<table>
+  <tr><th style="width:28%">Archivo</th><th style="width:7%">#</th><th>Qué comprueba</th></tr>
+  <tr><td><code>products.get.test.js</code></td><td>3</td><td>200 con datos, 200 con [] y 500</td></tr>
+  <tr><td><code>products.post.test.js</code></td><td>15</td><td>201, nombre recortado, SQL parametrizado, precio inválido (5 casos), nombre en blanco, URL inválida, faltantes, campo extra, JSON mal formado, 500</td></tr>
+  <tr><td><code>products.put.test.js</code></td><td>13</td><td>GET por id 200/404, id inválido (4 casos), PUT 200, UPDATE parametrizado, 404, 400, incompleto, 500</td></tr>
+  <tr><td><code>products.delete.test.js</code></td><td>6</td><td>200, DELETE parametrizado, 404, borrar dos veces, id inválido, 500</td></tr>
+  <tr><td><code>auth.test.js</code></td><td>12</td><td>login, cookie HttpOnly, sin hash, 401 genérico, 400, /me, token alterado y vencido, logout, 429</td></tr>
+  <tr><td><code>permisos.test.js</code></td><td>13</td><td>Matriz completa: GET público, 401, 403 y admin 201/200/200</td></tr>
+</table>
+<pre class="term"><span class="y">Test Suites:</span> <span class="g">6 passed</span>, 6 total
+<span class="y">Tests:</span>       <span class="g">62 passed</span>, 62 total</pre>
+<h2>9.2 Pruebas de la API en Postman (app publicada)</h2>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:36%">Petición</th><th style="width:14%">Sesión</th><th>Resultado</th></tr>
+  <tr><td>1</td><td>GET /api/products</td><td>—</td><td class="ok">200</td></tr>
+  <tr><td>2</td><td>GET /api/products/abc</td><td>—</td><td class="ok">400</td></tr>
+  <tr><td>3</td><td>GET /api/products/9999</td><td>—</td><td class="ok">404</td></tr>
+  <tr><td>4</td><td>POST /api/products</td><td>—</td><td class="ok">401</td></tr>
+  <tr><td>5</td><td>POST /api/auth/login (contraseña mala)</td><td>—</td><td class="ok">401</td></tr>
+  <tr><td>6</td><td>POST /api/auth/login</td><td>usuario</td><td class="ok">200</td></tr>
+  <tr><td>7</td><td>POST /api/products</td><td>usuario</td><td class="ok">403</td></tr>
+  <tr><td>8</td><td>POST /api/auth/login</td><td>admin</td><td class="ok">200</td></tr>
+  <tr><td>9</td><td>POST /api/products</td><td>admin</td><td class="ok">201</td></tr>
+  <tr><td>10</td><td>PUT /api/products/7</td><td>admin</td><td class="ok">200</td></tr>
+  <tr><td>11</td><td>PUT /api/products/7 (datos inválidos)</td><td>admin</td><td class="ok">400</td></tr>
+  <tr><td>12</td><td>DELETE /api/products/7</td><td>admin</td><td class="ok">200</td></tr>
+  <tr><td>13</td><td>DELETE /api/products/7 (otra vez)</td><td>admin</td><td class="ok">404</td></tr>
+  <tr><td>14</td><td>POST /api/auth/logout</td><td>admin</td><td class="ok">200</td></tr>
+  <tr><td>15</td><td>GET /api/auth/me</td><td>cerrada</td><td class="ok">401</td></tr>
+</table>
+<div class="figs" style="align-items:flex-start">
+  <div><figure style="margin:4px 0 8px"><img class="fig" style="height:2.6in;width:100%;object-fit:cover;object-position:top" src="assets/api_post_401.jpg"><p class="cap">4 · Sin sesión → 401.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" style="height:2.6in;width:100%;object-fit:cover;object-position:top" src="assets/api_post_403.jpg"><p class="cap">7 · Usuario → 403.</p></figure></div>
+</div>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" style="height:2.6in;width:100%;object-fit:cover;object-position:top" src="assets/api_post_201.jpg"><p class="cap">9 · Admin crea → 201.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" style="height:2.6in;width:100%;object-fit:cover;object-position:top" src="assets/api_put_400.jpg"><p class="cap">11 · Datos inválidos → 400 con cada error.</p></figure></div>
+</div>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" style="height:2.6in;width:100%;object-fit:cover;object-position:top" src="assets/api_put_200.jpg"><p class="cap">10 · Admin edita → 200.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" style="height:2.6in;width:100%;object-fit:cover;object-position:top" src="assets/api_delete_404.jpg"><p class="cap">13 · Borrar dos veces → 404.</p></figure></div>
+</div>
+
+<div class="salto"></div>
+<h1>10. Proceso de trabajo</h1>
+<p>Cada historia siguió el mismo flujo en el tablero <b>Pendiente → Lista para iniciar → En desarrollo → En revisión → Liberada</b>: rama <code>feature/…</code>, commits por historia, pull request con criterios y “Closes #n”, revisión y aprobación de otro integrante, integración en <code>main</code> y etiqueta de la jornada.</p>
+<table>
+  <tr><th style="width:12%">Historia</th><th style="width:8%">Issue</th><th style="width:8%">PR</th><th>Revisó</th><th style="width:13%">Etiqueta</th></tr>
+  <tr><td>HU01</td><td>#2</td><td>#1</td><td>Herrera Oettinghaus Andrés</td><td><code>u4-j1</code></td></tr>
+  <tr><td>HU02</td><td>#3</td><td>#8</td><td>Herrera Oettinghaus Andrés</td><td><code>u4-j2</code></td></tr>
+  <tr><td>HU03</td><td>#4</td><td>#9</td><td>Herrera Oettinghaus Andrés</td><td><code>u4-j3</code></td></tr>
+  <tr><td>HU04</td><td>#5</td><td>#10</td><td>Herrera Oettinghaus Andrés</td><td><code>u4-j4</code></td></tr>
+  <tr><td>INV01</td><td>#7</td><td>#11</td><td>Tamayo de la Cruz Juan Diego</td><td><code>u4-j5</code></td></tr>
+  <tr><td>HU05</td><td>#6</td><td>#12</td><td>Tamayo de la Cruz Juan Diego y Olvera Álvarez Leonardo</td><td><code>u4-j5</code></td></tr>
+</table>
+<p>HU03 dependía de HU02 y HU04 de HU03 (y HU05 de INV01), por eso sus ramas se apilaron: cada PR apuntaba a la rama anterior y mostraba solo los cambios de su historia; al integrar el anterior se cambió a <code>main</code>.</p>
+<figure><figure style="margin:4px 0 8px"><img class="fig" style="width:62%" src="assets/tablero_final.jpg"><p class="cap">Tablero final: las 6 historias en Liberada.</p></figure></figure>
+
+<div class="salto"></div>
+<h1>11. Video argumentativo</h1>
+<div class="box" style="color:var(--azul);font-family:Consolas,monospace;font-size:12pt"><a href="https://youtu.be/kdWLCa7WeaI" style="color:inherit">https://youtu.be/kdWLCa7WeaI</a></div>
+<table>
+  <tr><th style="width:15%">Tiempo</th><th style="width:30%">Integrante</th><th>Contenido</th></tr>
+  <tr><td>0:00–0:45</td><td>Olvera Álvarez Leonardo Manuel</td><td>Presentación, problema y stack PERN</td></tr>
+  <tr><td>0:45–2:00</td><td>Herrera Oettinghaus Andrés</td><td>Estructura: rutas, middlewares, controladores, Neon y DTO con Zod</td></tr>
+  <tr><td>2:00–3:30</td><td>Bautista Rojas Victor Benjamin</td><td>Demostración en la URL publicada</td></tr>
+  <tr><td>3:30–5:00</td><td>Bautista Rojas Victor Benjamin</td><td>Login, roles y permisos; pruebas automatizadas</td></tr>
+  <tr><td>5:00–5:45</td><td>Tamayo de la Cruz Juan Diego</td><td>Proceso de trabajo y conclusión</td></tr>
+</table>
+
+<h1 style="margin-top:16px">12. Conclusiones y trabajo futuro</h1>
+<p>El proyecto cumple todos los criterios de la práctica: el catálogo consulta, da de alta, edita y elimina productos en PostgreSQL; la API valida cada entrada antes de tocar la base y distingue claramente 400, 401, 403, 404 y 500; el acceso está controlado por roles con una sesión segura; y la aplicación está publicada y documentada para que cualquiera pueda reproducirla. Las 62 pruebas automatizadas y los 15 casos en Postman respaldan cada criterio.</p>
+<p>Además del resultado técnico, el proceso (historias con criterios, tablero, ramas, pull requests revisados y etiquetas) nos permitió avanzar por incrementos pequeños, detectar errores antes de integrarlos y volver a cualquier versión liberada.</p>
+<h2>Trabajo futuro</h2>
+<ul>
+  <li>Búsqueda, filtros y paginación del catálogo.</li>
+  <li>Subir imágenes al servidor en lugar de usar URL.</li>
+  <li>Registro de usuarios con confirmación por correo y recuperación de contraseña.</li>
+  <li>Pruebas del frontend (React Testing Library) y ejecución automática en cada PR con GitHub Actions.</li>
+</ul>
+</div>
+
+<script>
+window.addEventListener("load", function(){
+  const src = document.getElementById('flujo');
+  const blocks = Array.from(src.children);
+  src.remove();
+  let n = document.querySelectorAll('section.page').length;
+  let page, box;
+  const nueva = () => {
+    n++;
+    page = document.createElement('section'); page.className='page';
+    page.innerHTML = "\n  <img class=\"wm\" src=\"assets/marca_agua.png\" alt=\"\">\n  <img class=\"logo-l\" src=\"assets/logo_tecnm.png\" alt=\"\">\n  <img class=\"logo-r\" src=\"assets/logo_itc.png\" alt=\"\">\n  <div class=\"foot\">AGOSTO-DICIEMBRE 2026.</div>" + '<div class="pnum">'+n+'</div><div class="content"></div>';
+    document.body.appendChild(page);
+    box = page.querySelector('.content');
+  };
+  const desborda = () => box.scrollHeight > box.clientHeight + 1;
+  nueva();
+  for (const b of blocks) {
+    if (b.classList && b.classList.contains('salto')) { if (box.children.length) nueva(); continue; }
+    box.appendChild(b);
+    if (desborda()) {
+      box.removeChild(b);
+      // si la página terminó en un título, el título se va con el bloque
+      const arrastre = [];
+      while (box.lastElementChild && /^H[1-3]$/.test(box.lastElementChild.tagName)) arrastre.unshift(box.removeChild(box.lastElementChild));
+      if (box.children.length || arrastre.length) nueva();
+      arrastre.forEach(a => box.appendChild(a));
+      box.appendChild(b);
+      // tabla demasiado larga: se parte por filas
+      if (desborda() && b.tagName === 'TABLE') {
+        const head = b.querySelector('tr');
+        const rows = Array.from(b.querySelectorAll('tr')).slice(1);
+        rows.forEach(r => r.remove());
+        let t = b;
+        for (const r of rows) {
+          t.appendChild(r);
+          if (desborda()) { t.removeChild(r); nueva(); t = b.cloneNode(false); t.appendChild(head.cloneNode(true)); t.appendChild(r); box.appendChild(t); }
+        }
+      }
+    }
+  }
+  document.body.setAttribute('data-listo','1');
+});
+</script>
+</body></html>
