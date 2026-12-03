@@ -11,11 +11,18 @@ export default function ProductCard({ product }) {
 
   return (
     <article className="card bg-base-100 shadow-md">
-      <figure className="h-48 bg-base-300">
-        <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
-      </figure>
+      {/* Cualquier visitante puede abrir el detalle del producto */}
+      <Link to={`/product/${product.id}`}>
+        <figure className="h-48 bg-base-300">
+          <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
+        </figure>
+      </Link>
       <div className="card-body">
-        <h2 className="card-title">{product.name}</h2>
+        <h2 className="card-title">
+          <Link to={`/product/${product.id}`} className="link-hover">
+            {product.name}
+          </Link>
+        </h2>
         <p className="text-lg font-semibold text-primary">{mxn.format(Number(product.price))}</p>
         {/* Los botones solo se muestran al administrador; la API además lo exige (401/403) */}
         {isAdmin && (

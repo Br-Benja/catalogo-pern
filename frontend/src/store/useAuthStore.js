@@ -40,3 +40,15 @@ export const useAuthStore = create((set) => ({
 }));
 
 export const useIsAdmin = () => useAuthStore((s) => s.user?.role === "admin");
+
+// Si la API responde 401 cuando React creía tener sesión (p. ej. el token venció a las 2 h),
+// se olvida al usuario para que la interfaz deje de mostrar las acciones de administrador.
+api.interceptors.response.use(
+  (res) => res,
+  (err) => {
+    if (err?.response?.status === 401 && useAuthStore.getState().user) {
+      useAuthStore.setState({ user: null });
+    }
+    return Promise.reject(err);
+  }
+);
