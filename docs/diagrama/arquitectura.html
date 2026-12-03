@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Diagrama de arquitectura · Catálogo PERN</title>
+<style>
+  @page { size: 17in 11in; margin: 0; }
+  :root{ --ink:#1E1B4B; --violet:#4F46E5; --teal:#0D9488; --amber:#D97706; --red:#DC2626; --green:#16A34A; --muted:#6B7280; --line:#C7D2FE; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; width:1632px; height:1056px; background:#fff; font-family:Calibri, Arial, sans-serif; color:#1F2937; position:relative; }
+  h1{ margin:0; position:absolute; top:26px; left:40px; font-size:34px; color:var(--ink); }
+  .sub{ position:absolute; top:70px; left:42px; font-size:16px; color:var(--muted); }
+  .col{ position:absolute; border-radius:14px; padding:14px; }
+  .col > .h{ font-size:20px; font-weight:700; margin-bottom:4px; display:flex; align-items:center; gap:8px; }
+  .col > .s{ font-size:13px; color:var(--muted); margin-bottom:10px; }
+  .box{ background:#fff; border:1px solid #E0E7FF; border-radius:10px; padding:8px 10px; margin-bottom:8px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .box b{ display:block; font-size:14.5px; color:var(--ink); margin-bottom:2px; }
+  .box span{ font-size:12.5px; line-height:1.35; display:block; }
+  code{ font-family:Consolas, monospace; font-size:12px; background:#EEF2FF; padding:0 4px; border-radius:4px; }
+  .dot{ width:12px; height:12px; border-radius:50%; display:inline-block; }
+  .chain{ display:flex; gap:6px; margin-bottom:8px; }
+  .chain .step{ flex:1; border-radius:8px; color:#fff; padding:6px 6px; font-size:12px; text-align:center; line-height:1.25; }
+  .chain .step b{ display:block; font-size:13px; }
+  .arrow{ position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:12.5px; color:var(--ink); }
+  .arrow .ln{ font-size:30px; color:var(--violet); line-height:1; }
+  .arrow small{ color:var(--muted); font-size:11.5px; }
+  .tbl{ border:1px solid #CBD5E1; border-radius:8px; overflow:hidden; margin-bottom:10px; background:#fff; }
+  .tbl .t{ background:var(--ink); color:#fff; font-weight:700; font-size:14px; padding:5px 9px; }
+  .tbl div.r{ font-size:12px; padding:3px 9px; border-top:1px solid #EEF2FF; font-family:Consolas, monospace; }
+  .band{ position:absolute; left:40px; right:40px; top:912px; height:120px; display:flex; gap:16px; }
+  .band .card{ flex:1; border-radius:12px; border:1px dashed #A5B4FC; background:#F8FAFF; padding:10px 12px; }
+  .band .card b{ display:block; color:var(--ink); font-size:15px; margin-bottom:4px; }
+  .band .card span{ font-size:12.5px; line-height:1.35; display:block; }
+  .legend{ position:absolute; top:30px; right:40px; font-size:12.5px; display:flex; gap:14px; align-items:center; }
+  .legend i{ width:14px; height:14px; border-radius:4px; display:inline-block; margin-right:4px; vertical-align:-2px; }
+</style>
+</head>
+<body>
+<h1>Arquitectura · Catálogo de productos con PERN</h1>
+<div class="sub">PostgreSQL (Neon) · Express + Node.js · React (Vite) · publicado en Render como un solo servicio con HTTPS · <code>https://catalogo-pern.onrender.com</code></div>
+<div class="legend">
+  <span><i style="background:#ECFDF5;border:1px solid var(--teal)"></i>Cliente</span>
+  <span><i style="background:#EEF2FF;border:1px solid var(--violet)"></i>Servidor</span>
+  <span><i style="background:#FFFBEB;border:1px solid var(--amber)"></i>Datos</span>
+</div>
+
+<!-- 1. Navegador -->
+<div class="col" style="left:40px;top:120px;width:200px;height:500px;background:#F8FAFC;border:2px solid #CBD5E1">
+  <div class="h"><span class="dot" style="background:var(--muted)"></span>Navegador</div>
+  <div class="s">Cualquier computadora o celular</div>
+  <div class="box"><b>Visitante</b><span>Solo consulta el catálogo</span></div>
+  <div class="box"><b>usuario</b><span>Inicia sesión; solo consulta</span></div>
+  <div class="box"><b>admin</b><span>Inicia sesión; alta, edición y baja</span></div>
+  <div class="box" style="border-color:#FCA5A5"><b>Cookie <code>token</code></b><span>JWT · HttpOnly · SameSite=Strict · Secure · 2 h. JavaScript no la puede leer.</span></div>
+</div>
+
+<div class="arrow" style="left:242px;top:300px;width:60px;height:80px"><div class="ln">⇄</div><small>HTTPS</small></div>
+
+<!-- 2. Frontend -->
+<div class="col" style="left:302px;top:120px;width:360px;height:740px;background:#ECFDF5;border:2px solid var(--teal)">
+  <div class="h"><span class="dot" style="background:var(--teal)"></span>Frontend · React 18 + Vite</div>
+  <div class="s"><code>frontend/src</code> · compilado a <code>frontend/dist</code> · Tailwind + DaisyUI</div>
+  <div class="box"><b>Rutas (React Router) · <code>App.jsx</code></b><span><code>/</code> HomePage · <code>/product/:id</code> ProductPage · <code>/login</code> LoginPage. Al abrir llama <code>fetchMe()</code>.</span></div>
+  <div class="box"><b>Páginas</b><span><b style="display:inline;font-size:12.5px">HomePage</b>: catálogo, estado vacío, botón Agregar (solo admin)<br><b style="display:inline;font-size:12.5px">ProductPage</b>: último dato guardado + formulario de edición<br><b style="display:inline;font-size:12.5px">LoginPage</b>: correo y contraseña</span></div>
+  <div class="box"><b>Componentes</b><span>Navbar (usuario y rol) · ProductCard · ProductForm (alta y edición) · AddProductModal · ConfirmDeleteModal</span></div>
+  <div class="box" style="border-color:var(--teal)"><b>Estado global · Zustand</b><span><code>useProductStore</code>: products, formData/formErrors, currentProduct + editForm (conserva el último dato), toDelete<br><code>useAuthStore</code>: user (nombre y rol, nunca el token) · <code>useIsAdmin()</code></span></div>
+  <div class="box"><b>Cliente HTTP · <code>lib/api.js</code></b><span>Axios con la misma base de origen; <code>parseApiError</code> lee <code>message</code> y <code>errors</code> por campo</span></div>
+  <div class="box" style="background:#F0FDFA"><b>En desarrollo</b><span>Vite en <code>:5173</code>; su <b style="display:inline;font-size:12.5px">proxy</b> reenvía <code>/api</code> a <code>:3000</code> (mismo origen para la cookie)</span></div>
+</div>
+
+<div class="arrow" style="left:664px;top:330px;width:96px;height:140px"><div class="ln">⇄</div>HTTP + JSON<small><code>/api/*</code><br>+ cookie</small></div>
+
+<!-- 3. Backend -->
+<div class="col" style="left:760px;top:120px;width:560px;height:778px;background:#EEF2FF;border:2px solid var(--violet)">
+  <div class="h"><span class="dot" style="background:var(--violet)"></span>Backend · Node.js + Express (Render)</div>
+  <div class="s"><code>backend/src</code> · <code>server.js</code> hace <code>listen</code>; <code>app.js</code> arma la app (Supertest la prueba sin puerto)</div>
+  <div class="box"><b>1 · Middlewares globales · <code>app.js</code></b><span><code>express.json</code> → <code>cookieParser</code> → <code>cors</code> (solo el origen de React) → <code>helmet</code> (encabezados + CSP) → <code>morgan</code> (bitácora)</span></div>
+  <div class="box"><b>2 · Rutas</b><span><code>/api/auth</code> → authRoutes: <code>POST /login</code> · <code>POST /logout</code> · <code>GET /me</code><br><code>/api/products</code> → productRoutes: <code>GET /</code> · <code>GET /:id</code> (públicos) · <code>POST /</code> · <code>PUT /:id</code> · <code>DELETE /:id</code> (solo admin)</span></div>
+  <div style="font-size:14px;font-weight:700;color:var(--ink);margin:4px 0 6px">3 · Cadena de una petición de escritura (POST · PUT · DELETE)</div>
+  <div class="chain">
+    <div class="step" style="background:var(--red)"><b>requireAuth</b>¿quién eres?<br>401</div>
+    <div class="step" style="background:var(--amber)"><b>requireRole("admin")</b>¿tienes permiso?<br>403</div>
+    <div class="step" style="background:var(--teal)"><b>validate (Zod)</b>¿datos válidos?<br>400</div>
+    <div class="step" style="background:var(--violet)"><b>Controlador</b>opera en la base<br>200 · 201 · 404</div>
+  </div>
+  <div class="box"><b>Login · <code>authRoutes</code></b><span><code>express-rate-limit</code> (10 intentos / 15 min → 429) → <code>validate(loginSchema)</code> → <code>authController.login</code>: bcrypt.compare → firma JWT (HS256, 2 h) → <code>Set-Cookie</code></span></div>
+  <div class="box"><b>4 · DTO · <code>dto/</code></b><span>Entrada (Zod): <code>productInputSchema</code> (name, price &gt; 0, image https, <code>.strict()</code>) · <code>idParamSchema</code> · <code>loginSchema</code><br>Salida: <code>toProductDTO</code> (price a número) · <code>toUserDTO</code> (sin hash)</span></div>
+  <div class="box"><b>5 · Controladores · <code>controllers/</code></b><span>productController: getProducts · getProduct · createProduct · updateProduct · deleteProduct (<code>RETURNING</code> → 404)<br>authController: login · logout · me</span></div>
+  <div class="box"><b>6 · Configuración · <code>config/</code></b><span><code>db.js</code>: <code>sql</code> de Neon (consultas parametrizadas) · <code>auth.js</code>: JWT_SECRET, duración y opciones de la cookie</span></div>
+  <div class="box" style="background:#F5F3FF"><b>En producción</b><span>Express también sirve <code>frontend/dist</code> en todas las rutas no-API → una sola URL; <code>trust proxy</code> por el HTTPS de Render</span></div>
+</div>
+
+<div class="arrow" style="left:1322px;top:330px;width:84px;height:140px"><div class="ln">⇄</div>SQL<small>parametrizado<br><code>sql`…${v}`</code> → <code>$1</code></small></div>
+
+<!-- 4. Base de datos -->
+<div class="col" style="left:1406px;top:120px;width:186px;height:520px;background:#FFFBEB;border:2px solid var(--amber)">
+  <div class="h"><span class="dot" style="background:var(--amber)"></span>Neon</div>
+  <div class="s">PostgreSQL en la nube</div>
+  <div class="tbl"><div class="t">products</div>
+    <div class="r">id SERIAL PK</div><div class="r">name VARCHAR(255)</div><div class="r">price NUMERIC(10,2)</div><div class="r">image VARCHAR(500)</div><div class="r">created_at</div></div>
+  <div class="tbl"><div class="t">users</div>
+    <div class="r">id SERIAL PK</div><div class="r">name</div><div class="r">email UNIQUE</div><div class="r">password_hash</div><div class="r">role admin|usuario</div></div>
+  <div style="font-size:12px;line-height:1.35">CHECK: <code>price &gt; 0</code>, nombre no vacío, rol válido (2ª capa)</div>
+</div>
+
+<!-- Banda inferior -->
+<div class="band">
+  <div class="card"><b>Repositorio · GitHub</b><span><code>Br-Benja/catalogo-pern</code> · rama <code>main</code> · una rama y un PR revisado por historia · etiquetas <code>u4-j1</code>…<code>u4-j5</code> · tablero GitHub Projects</span></div>
+  <div class="card"><b>Despliegue · Render</b><span><code>render.yaml</code>: build <code>npm run build</code> (compila React) · start <code>npm start</code> (Express) · health check <code>/api/products</code></span></div>
+  <div class="card"><b>Secretos · variables de entorno</b><span><code>DATABASE_URL</code> · <code>JWT_SECRET</code> · cuentas de prueba. En <code>.env</code> local (ignorado por Git) y en el panel de Render.</span></div>
+  <div class="card"><b>Pruebas · Jest + Supertest</b><span>62 pruebas contra <code>app.js</code>; la base se reemplaza por un doble de prueba. Postman: 15 casos contra la app publicada.</span></div>
+</div>
+</body>
+</html>

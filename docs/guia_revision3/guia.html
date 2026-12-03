@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de revisión de PR</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: letter; margin: 0; }
+  :root{
+    --cafe:#843C0C; --verde:#538135; --oro:#E6A800; --azul:#2E74B5; --rojo:#C00000;
+    --tinta:#1a1a1a; --gris:#595959; --borde:#262626;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:#fff; color:var(--tinta);
+    font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size:11pt; }
+  .page{ width:8.5in; height:11in; position:relative; overflow:hidden; page-break-after:always; break-after:page; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  /* Marco doble */
+  .page::before{ content:""; position:absolute; inset:0.38in; border:3px solid var(--borde); }
+  .page::after { content:""; position:absolute; inset:0.43in; border:1px solid var(--borde); }
+  .wm{ position:absolute; left:50%; top:50%; width:5.4in; transform:translate(-50%,-46%); opacity:1; z-index:0; }
+  .logo-l{ position:absolute; top:0.75in; left:0.75in; width:1.55in; z-index:2; }
+  .logo-r{ position:absolute; top:0.62in; right:0.75in; width:0.78in; z-index:2; }
+  .foot{ position:absolute; bottom:0.6in; right:0.85in; font-family:Montserrat, Arial, sans-serif; font-weight:700; font-size:9.5pt; z-index:2; }
+  .pnum{ position:absolute; bottom:0.6in; left:0.85in; font-family:Montserrat, Arial, sans-serif; font-size:9pt; color:var(--gris); z-index:2; }
+  .content{ position:absolute; top:1.75in; left:0.95in; right:0.95in; bottom:1.0in; z-index:1; }
+
+  /* Portada */
+  .cover{ text-align:center; font-family:Montserrat, Arial, sans-serif; }
+  .cover .t1{ color:var(--cafe); font-weight:800; font-size:20.5pt; margin:0; letter-spacing:.2px; }
+  .cover .t2{ color:var(--verde); font-weight:800; font-size:14.5pt; margin:4px 0 0; }
+  .cover .t3{ color:var(--verde); font-weight:700; font-size:10pt; margin:6px 0 0; }
+  .cover .big{ font-weight:800; font-size:17pt; margin:0; }
+  .cover .lbl{ font-weight:800; font-size:12.5pt; margin:0; }
+  .cover .val{ font-weight:800; font-size:12.5pt; margin:12px 0 0; }
+  .cover .blk{ margin-top:20px; }
+
+  /* Separador */
+  .sep{ position:absolute; top:46%; left:0; right:0; text-align:center; z-index:2;
+    font-family:Montserrat, Arial, sans-serif; font-weight:800; font-size:46pt; letter-spacing:3px;
+    color:transparent; -webkit-text-stroke:1.6px var(--oro); transform:translateY(-50%); }
+  .sep small{ display:block; font-size:15pt; letter-spacing:1px; -webkit-text-stroke:0; color:var(--azul); margin-top:10px; }
+
+  /* Cuerpo */
+  h1{ color:var(--oro); font-size:15pt; font-weight:700; margin:0 0 12px; text-transform:uppercase; }
+  h2{ color:var(--azul); font-size:12.5pt; font-weight:700; margin:16px 0 8px; text-transform:uppercase; }
+  h3{ font-size:11pt; font-weight:700; margin:12px 0 6px; }
+  p{ margin:0 0 8px; line-height:1.38; text-align:justify; }
+  .it{ font-style:italic; }
+  ul,ol{ margin:0 0 8px; padding-left:20px; line-height:1.38; }
+  li{ margin-bottom:3px; }
+  .box{ border:1px solid #222; background:#fff; padding:7px 10px; text-align:center; color:var(--rojo); font-family:"Latin Modern Math","Cambria Math",Georgia,serif; margin:4px 0 10px; }
+  table{ width:100%; border-collapse:collapse; font-size:9.6pt; margin:4px 0 10px; background:#fff; }
+  th{ background:var(--azul); color:#fff; text-align:left; padding:5px 7px; font-weight:700; }
+  td{ border:1px solid #bfbfbf; padding:5px 7px; vertical-align:top; line-height:1.3; }
+  tr:nth-child(even) td{ background:#f3f7fb; }
+  .ok{ color:var(--verde); font-weight:700; }
+  pre{ background:#fbfbfb; border:1px solid #222; border-left:4px solid var(--azul); padding:7px 9px; margin:4px 0 10px;
+    font-family:Consolas, "Courier New", monospace; font-size:8.3pt; line-height:1.36; white-space:pre-wrap; }
+  pre .c{ color:#6a8759; font-style:italic; } pre .k{ color:#0033b3; font-weight:700; } pre .s{ color:#a31515; }
+  .file{ font-family:Consolas, monospace; font-size:8.6pt; color:var(--gris); margin:8px 0 0; }
+  .term{ background:#1e1e1e; color:#d4d4d4; border:1px solid #000; border-left:4px solid var(--oro); }
+  .term .g{ color:#4ec9b0; } .term .y{ color:#dcdcaa; }
+  .shot{ border:2px dashed var(--azul); background:rgba(46,116,181,.05); height:2.0in; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:var(--azul); font-size:9.8pt; font-weight:700; padding:10px; margin:4px 0 6px; }
+  .shot span{ display:block; font-weight:400; color:var(--gris); font-size:8.8pt; margin-top:4px; }
+  .fig{ display:block; width:100%; border:1px solid #222; object-fit:cover; object-position:top; margin:4px 0 4px; background:#fff; }
+  .figs{ display:flex; gap:12px; } .figs > div{ flex:1; }
+  .cap{ font-size:9pt; font-style:italic; text-align:center; color:var(--gris); margin:0 0 10px; }
+
+  /* Diagrama de flujo */
+  .flow{ display:grid; grid-template-columns: 1fr 1fr; gap:7px 14px; margin:6px 0 10px; }
+  .step{ border:1px solid #222; background:#fff; padding:6px 8px 6px 34px; position:relative; font-size:9.4pt; line-height:1.3; min-height:52px; }
+  .step b{ color:var(--azul); }
+  .step .n{ position:absolute; left:7px; top:7px; width:20px; height:20px; border-radius:50%; background:var(--oro); color:#fff; font-weight:700; font-size:9pt; text-align:center; line-height:20px; }
+  .lane{ display:flex; gap:6px; margin:4px 0 12px; align-items:stretch; }
+  .lane div{ flex:1; border:1px solid #222; text-align:center; padding:6px 4px; font-size:9pt; font-weight:700; background:#fff; }
+  .lane .a{ flex:0 0 18px; border:0; background:none; color:var(--oro); font-size:14pt; padding:2px 0; }
+  .lane small{ display:block; font-weight:400; color:var(--gris); font-size:8pt; }
+  .card{ border:1px solid #222; background:#fff; margin:4px 0 10px; }
+  .card .hd{ background:var(--verde); color:#fff; padding:6px 10px; font-weight:700; display:flex; justify-content:space-between; }
+  .card .bd{ padding:8px 10px; font-size:9.6pt; }
+  .pill{ display:inline-block; border-radius:10px; padding:1px 8px; font-size:8.6pt; font-weight:700; background:#fff; color:var(--verde); }
+  .chk li{ list-style:none; margin-left:-18px; }
+
+  /* Recortes de capturas de Postman: región x 360-1410 px de una captura de 1456x819 */
+  .crop{ position:relative; overflow:hidden; border:1px solid #222; margin:4px 0 4px; background:#1e1e1e; }
+  .crop img{ position:absolute; width:138.667%; left:-34.286%; }
+  .crop-tall{ aspect-ratio:1050/565; } .crop-tall img{ top:-15.04%; }
+  .crop-short{ aspect-ratio:1050/515; } .crop-short img{ top:-16.50%; }
+  .content ol li, .content ul li{ font-size:10.5pt; }
+  .ann{ position:relative; margin:6px 0 4px; }
+  .clip{ position:relative; overflow:hidden; border:1px solid #222; background:#0d1117; }
+  .clip img{ position:absolute; left:0; top:0; width:100%; }
+  .mk{ position:absolute; border:3px solid #e01e1e; border-radius:6px; box-shadow:0 0 0 2px rgba(255,255,255,.55); }
+  .num{ position:absolute; width:22px; height:22px; border-radius:50%; background:#e01e1e; color:#fff; font:700 10.5pt Arial, sans-serif; text-align:center; line-height:22px; box-shadow:0 0 0 2px #fff; }
+  .paso{ display:inline-flex; align-items:center; justify-content:center; background:var(--azul); color:#fff; border-radius:50%; width:28px; height:28px; margin-right:8px; font-size:13pt; vertical-align:middle; }
+  .warn{ border:1px solid #c00000; border-left:5px solid #c00000; background:#fff5f5; padding:8px 12px; margin:4px 0 8px; }
+  .warn p{ margin:0 0 6px; }
+</style>
+</head>
+<body>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:70px">
+      <p class="big" style="text-align:center">GUÍA PARA REVISAR Y APROBAR</p>
+      <p class="big" style="text-align:center;margin-top:6px">EL PULL REQUEST #12</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:11pt;margin-top:14px">Catálogo PERN · Entrega 3 · HU05 · Usar el catálogo publicado (Render)</p>
+    </div>
+    <div class="blk" style="margin-top:60px"><p class="lbl" style="text-align:center">PARA:</p><p class="val" style="text-align:center">OLVERA ÁLVAREZ LEONARDO MANUEL</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">ROL:</p><p class="val" style="text-align:center">REVISOR DE HU05 (PUBLICACIÓN)</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">TIEMPO ESTIMADO:</p><p class="val" style="text-align:center">10 MINUTOS</p></div>
+  </div>
+
+  
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>Antes de empezar</h1>
+    <p>La práctica pide que <b>otra persona revise</b> cada historia antes de liberarla. En GitHub eso queda registrado cuando apruebas el <i>pull request</i> (PR) con tu cuenta. A ti te toca <b>un solo PR</b>:</p>
+    <table>
+      <tr><th style="width:12%">PR</th><th>Historia</th><th style="width:46%">Enlace</th></tr>
+      <tr><td><b>#12</b></td><td>HU05 · Usar el catálogo publicado (Render)</td><td><code>github.com/Br-Benja/catalogo-pern/pull/12</code></td></tr>
+    </table>
+    <p><b>Qué trae:</b> Archivos para publicar la app en Render (<code>render.yaml</code> y <code>package.json</code> de la raíz) y el README con instrucciones paso a paso para reproducir el proyecto. Son 3 archivos.</p>
+    <p style="font-size:10pt;color:var(--gris)">Juan Diego revisa el PR #11 (login).</p>
+
+    <h2>Lo que <span style="color:var(--rojo)">NO</span> debes hacer</h2>
+    <div class="warn">
+      <p>✖ <b>No</b> des clic en <b>“Merge pull request”</b>. Benjamin integra los PR para poner la etiqueta <code>u4-j5</code> y publicar en Render.</p>
+      <p>✖ <b>No</b> des clic en <b>“Close pull request”</b> ni borres ramas.</p>
+      <p style="margin:0">✖ <b>No</b> edites archivos desde GitHub. Si ves un error, escríbelo como comentario (<i>Request changes</i>).</p>
+    </div>
+
+    <h2>Resumen de los pasos</h2>
+    <ol>
+      <li><b>Aceptar la invitación</b> al repositorio.</li>
+      <li><b>Iniciar sesión en GitHub</b> con tu cuenta.</li>
+      <li>Abrir la lista de pull requests y entrar al <b>#12</b>.</li>
+      <li>Revisar los cambios en <b>Files changed</b>.</li>
+      <li>(Opcional) Correr las pruebas en tu computadora.</li>
+      <li>Enviar tu revisión con <b>Approve</b>.</li>
+      <li>Confirmar que quedó aprobado y avisar a Benjamin.</li>
+    </ol>
+  </div>
+
+  <div class="pnum">2</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    
+    <h1><span class="paso">!</span> Aceptar la invitación al repositorio</h1>
+    <p>Benjamin ya te invitó como colaborador, pero la invitación sigue <b>pendiente</b>. Sin aceptarla no puedes aprobar.</p>
+    <ol>
+      <li>Busca en tu correo uno de GitHub que diga <b>“Br-Benja invited you to Br-Benja/catalogo-pern”</b> y da clic en <b>View invitation</b>.</li>
+      <li>O, ya con sesión iniciada (paso 0), entra directo a <code>github.com/Br-Benja/catalogo-pern/invitations</code>.</li>
+      <li>Da clic en el botón verde <b>Accept invitation</b>.</li>
+      <li>Si te dice que no hay invitación, pásale tu usuario de GitHub a Benjamin para que te invite de nuevo.</li>
+    </ol>
+    <h1 style="margin-top:12px"><span class="paso">0</span> ¿Dónde inicio sesión?</h1>
+    <p>Entra a <b>github.com</b> en tu navegador (Chrome, Edge, etc.). Si arriba a la derecha ves <b>Sign in</b>, no has iniciado sesión: dale clic.</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/250"><img src="assets/g_signin.jpg" alt=""></div>
+      <i class="mk" style="left:87.4%;top:2%;width:6.4%;height:10.5%"></i><b class="num" style="left:83%;top:2.5%">0</b>
+    </div>
+    <p class="cap">Sin sesión iniciada aparece <b>Sign in</b> arriba a la derecha.</p>
+    <ol>
+      <li>Da clic en <b>Sign in</b> y escribe tu usuario (o tu correo) y tu contraseña.</li>
+      <li>Si GitHub te pide un código, revisa tu correo o tu app de autenticación.</li>
+      <li>Ya entraste cuando arriba a la derecha aparece tu <b>foto de perfil</b> en lugar de <i>Sign in</i>.</li>
+    </ol>
+    
+  </div>
+
+  <div class="pnum">3</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1><span class="paso">1</span> Abrir la lista y entrar al #12</h1>
+    <p>Entra a <code>github.com/Br-Benja/catalogo-pern</code> → pestaña <b>Pull requests</b> → <b>HU05 · Usar el catálogo publicado (#12)</b>.</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/280"><img src="assets/g0_lista.jpg" alt=""></div>
+      <i class="mk" style="left:22%;top:61%;width:76%;height:12.5%"></i><b class="num" style="left:92.5%;top:62.5%">1</b>
+    </div>
+    <p class="cap">Tu PR es el marcado en rojo.</p>
+  </div>
+
+  <div class="pnum">4</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1><span class="paso">2</span> Revisar los cambios</h1>
+    <p>Dentro del PR lee la descripción (qué cambió y los criterios de aceptación) y luego da clic en <b>Files changed</b>.</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/135"><img style="top:-111%" src="assets/g1_pr12.jpg" alt=""></div>
+      <i class="mk" style="left:39.3%;top:61%;width:12%;height:19.5%"></i><b class="num" style="left:51.8%;top:50%">2</b>
+    </div>
+    <p class="cap">PR #12: pestaña <b>Files changed</b> (3 archivos). Arriba dice que se integra en <code>feature/INV01-login</code>: es normal.</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/290"><img style="top:-51.7%" src="assets/g2_pr12.jpg" alt=""></div>
+      <i class="mk" style="left:2.5%;top:65%;width:30%;height:29%"></i><b class="num" style="left:32.8%;top:66%">a</b>
+    </div>
+    <p class="cap">(a) Los 3 archivos del PR. Da clic en cada uno para leerlo.</p>
+    <h2>Qué revisar en el #12</h2>
+    <table>
+      <tr><th style="width:5%">✓</th><th>Pregunta</th><th style="width:33%">Dónde verlo</th></tr>
+      <tr><td>☐</td><td>¿El README explica cómo clonar, configurar <code>.env</code>, preparar la base y arrancar?</td><td><code>README.md</code></td></tr>
+      <tr><td>☐</td><td>¿Se explica cómo publicar en Render paso a paso?</td><td><code>README.md</code> (sección 7)</td></tr>
+      <tr><td>☐</td><td>¿<code>render.yaml</code> deja <code>DATABASE_URL</code> para escribirse a mano (no está en el archivo)?</td><td><code>render.yaml</code></td></tr>
+      <tr><td>☐</td><td>¿<code>npm run build</code> y <code>npm start</code> están definidos en la raíz?</td><td><code>package.json</code></td></tr>
+      <tr><td>☐</td><td>¿No se subió ninguna contraseña ni la cadena de Neon?</td><td>Los 3 archivos</td></tr>
+    </table>
+  </div>
+
+  <div class="pnum">5</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1><span class="paso">3</span> (Opcional) Correr las pruebas</h1>
+<pre class="term"><span class="c"># Descargar el repositorio (solo la primera vez)</span>
+git clone https://github.com/Br-Benja/catalogo-pern.git
+cd catalogo-pern
+git checkout feature/HU05-publicar      <span class="y"># rama del PR #12</span>
+cd backend
+npm install
+npm test</pre>
+    <p>Debe decir <b>Tests: 62 passed, 62 total</b> (6 suites). Necesitas Node.js 20 o superior; las pruebas no usan internet ni la base de datos.</p>
+
+    <h1 style="margin-top:12px"><span class="paso">4</span> Enviar tu revisión con “Approve”</h1>
+    <p>En <b>Files changed</b> da clic en el botón verde <b>Submit review</b> (o <b>Review changes</b>), arriba a la derecha:</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/360"><img style="top:-63.9%" src="assets/g3_review.jpg" alt=""></div>
+      <i class="mk" style="left:34%;top:20.6%;width:47.2%;height:22.2%"></i><b class="num" style="left:30.5%;top:21%">A</b>
+      <i class="mk" style="left:33%;top:65%;width:33.2%;height:8.6%"></i><b class="num" style="left:29.5%;top:65.5%">B</b>
+      <i class="mk" style="left:69.4%;top:85.3%;width:12.4%;height:7.6%"></i><b class="num" style="left:82.6%;top:85.6%">C</b>
+    </div>
+    <p class="cap">Captura tomada con la cuenta del autor; por eso <b>Approve</b> sale en gris. <b>En tu cuenta sí estará activo.</b></p>
+    <ol type="A">
+      <li><b>Escribe un comentario corto</b>. Sugerencia: <i>“Revisado. Cumple HU05: render.yaml listo, la DATABASE_URL no está en el repositorio y el README tiene instrucciones reproducibles.”</i></li>
+      <li><b>Selecciona “Approve”.</b> Si algo está mal, elige <b>Request changes</b> y explica qué.</li>
+      <li><b>Da clic en “Submit review”.</b></li>
+    </ol>
+  </div>
+
+  <div class="pnum">6</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1><span class="paso">5</span> Confirmar que quedó aprobado</h1>
+    <p>En la pestaña <b>Conversation</b> debe aparecer tu nombre con palomita verde y <b>“approved these changes”</b>. Así se ve (ejemplo de una aprobación anterior de Andrés):</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/140"><img style="top:-239%" src="assets/g4_aprobado.jpg" alt=""></div>
+      <i class="mk" style="left:1.5%;top:5%;width:69%;height:85%"></i>
+    </div>
+    <p class="cap">Aprobación registrada. En la tuya aparecerá tu usuario.</p>
+    <p>El PR #12 dice “wants to merge into <code>feature/INV01-login</code>” en lugar de <code>main</code>. <b>Es normal</b>: la publicación depende del login (PR #11, que revisa Juan Diego). Cuando se integre el #11 se cambia a <code>main</code>. Apruébalo igual.</p>
+    <h2>¿Qué pasa después?</h2>
+    <table>
+      <tr><th style="width:28%">Quién</th><th>Qué hace</th></tr>
+      <tr><td>Tú (Leonardo)</td><td>Avisas a Benjamin que ya aprobaste el PR #12.</td></tr>
+      <tr><td>Benjamin</td><td>Cuando estén aprobados el #11 y el #12, los integra en <code>main</code>, etiqueta <code>u4-j5</code> y publica la app en Render.</td></tr>
+      <tr><td>GitHub</td><td>Mueve la tarjeta de tu historia a <b>Liberada</b> en el tablero.</td></tr>
+    </table>
+    <h2>Para el video</h2>
+    <p>A ti te toca la parte <b>1. Presentación y problema (0:00–0:45)</b>: presentas al equipo, el problema que resuelve el catálogo y el stack PERN. Benjamin te pasará el guion (<i>Guion_Video_Entrega3.pdf</i>).</p>
+    <h2>Si algo sale mal</h2>
+    <ul>
+      <li><b>No ves Approve o Submit review:</b> revisa que la foto de arriba a la derecha sea la tuya (paso 0) y que hayas aceptado la invitación.</li>
+      <li><b>Te sale 404:</b> no has iniciado sesión o falta aceptar la invitación.</li>
+      <li><b>Aprobaste algo con un error:</b> deja un comentario; Benjamin no lo integrará hasta corregirlo.</li>
+    </ul>
+  </div>
+
+  <div class="pnum">7</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+</body>
+</html>

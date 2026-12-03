@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tus pasos para publicar</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: letter; margin: 0; }
+  :root{
+    --cafe:#843C0C; --verde:#538135; --oro:#E6A800; --azul:#2E74B5; --rojo:#C00000;
+    --tinta:#1a1a1a; --gris:#595959; --borde:#262626;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:#fff; color:var(--tinta);
+    font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size:11pt; }
+  .page{ width:8.5in; height:11in; position:relative; overflow:hidden; page-break-after:always; break-after:page; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  /* Marco doble */
+  .page::before{ content:""; position:absolute; inset:0.38in; border:3px solid var(--borde); }
+  .page::after { content:""; position:absolute; inset:0.43in; border:1px solid var(--borde); }
+  .wm{ position:absolute; left:50%; top:50%; width:5.4in; transform:translate(-50%,-46%); opacity:1; z-index:0; }
+  .logo-l{ position:absolute; top:0.75in; left:0.75in; width:1.55in; z-index:2; }
+  .logo-r{ position:absolute; top:0.62in; right:0.75in; width:0.78in; z-index:2; }
+  .foot{ position:absolute; bottom:0.6in; right:0.85in; font-family:Montserrat, Arial, sans-serif; font-weight:700; font-size:9.5pt; z-index:2; }
+  .pnum{ position:absolute; bottom:0.6in; left:0.85in; font-family:Montserrat, Arial, sans-serif; font-size:9pt; color:var(--gris); z-index:2; }
+  .content{ position:absolute; top:1.75in; left:0.95in; right:0.95in; bottom:1.0in; z-index:1; }
+
+  /* Portada */
+  .cover{ text-align:center; font-family:Montserrat, Arial, sans-serif; }
+  .cover .t1{ color:var(--cafe); font-weight:800; font-size:20.5pt; margin:0; letter-spacing:.2px; }
+  .cover .t2{ color:var(--verde); font-weight:800; font-size:14.5pt; margin:4px 0 0; }
+  .cover .t3{ color:var(--verde); font-weight:700; font-size:10pt; margin:6px 0 0; }
+  .cover .big{ font-weight:800; font-size:17pt; margin:0; }
+  .cover .lbl{ font-weight:800; font-size:12.5pt; margin:0; }
+  .cover .val{ font-weight:800; font-size:12.5pt; margin:12px 0 0; }
+  .cover .blk{ margin-top:20px; }
+
+  /* Separador */
+  .sep{ position:absolute; top:46%; left:0; right:0; text-align:center; z-index:2;
+    font-family:Montserrat, Arial, sans-serif; font-weight:800; font-size:46pt; letter-spacing:3px;
+    color:transparent; -webkit-text-stroke:1.6px var(--oro); transform:translateY(-50%); }
+  .sep small{ display:block; font-size:15pt; letter-spacing:1px; -webkit-text-stroke:0; color:var(--azul); margin-top:10px; }
+
+  /* Cuerpo */
+  h1{ color:var(--oro); font-size:15pt; font-weight:700; margin:0 0 12px; text-transform:uppercase; }
+  h2{ color:var(--azul); font-size:12.5pt; font-weight:700; margin:16px 0 8px; text-transform:uppercase; }
+  h3{ font-size:11pt; font-weight:700; margin:12px 0 6px; }
+  p{ margin:0 0 8px; line-height:1.38; text-align:justify; }
+  .it{ font-style:italic; }
+  ul,ol{ margin:0 0 8px; padding-left:20px; line-height:1.38; }
+  li{ margin-bottom:3px; }
+  .box{ border:1px solid #222; background:#fff; padding:7px 10px; text-align:center; color:var(--rojo); font-family:"Latin Modern Math","Cambria Math",Georgia,serif; margin:4px 0 10px; }
+  table{ width:100%; border-collapse:collapse; font-size:9.6pt; margin:4px 0 10px; background:#fff; }
+  th{ background:var(--azul); color:#fff; text-align:left; padding:5px 7px; font-weight:700; }
+  td{ border:1px solid #bfbfbf; padding:5px 7px; vertical-align:top; line-height:1.3; }
+  tr:nth-child(even) td{ background:#f3f7fb; }
+  .ok{ color:var(--verde); font-weight:700; }
+  pre{ background:#fbfbfb; border:1px solid #222; border-left:4px solid var(--azul); padding:7px 9px; margin:4px 0 10px;
+    font-family:Consolas, "Courier New", monospace; font-size:8.3pt; line-height:1.36; white-space:pre-wrap; }
+  pre .c{ color:#6a8759; font-style:italic; } pre .k{ color:#0033b3; font-weight:700; } pre .s{ color:#a31515; }
+  .file{ font-family:Consolas, monospace; font-size:8.6pt; color:var(--gris); margin:8px 0 0; }
+  .term{ background:#1e1e1e; color:#d4d4d4; border:1px solid #000; border-left:4px solid var(--oro); }
+  .term .g{ color:#4ec9b0; } .term .y{ color:#dcdcaa; }
+  .shot{ border:2px dashed var(--azul); background:rgba(46,116,181,.05); height:2.0in; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:var(--azul); font-size:9.8pt; font-weight:700; padding:10px; margin:4px 0 6px; }
+  .shot span{ display:block; font-weight:400; color:var(--gris); font-size:8.8pt; margin-top:4px; }
+  .fig{ display:block; width:100%; border:1px solid #222; object-fit:cover; object-position:top; margin:4px 0 4px; background:#fff; }
+  .figs{ display:flex; gap:12px; } .figs > div{ flex:1; }
+  .cap{ font-size:9pt; font-style:italic; text-align:center; color:var(--gris); margin:0 0 10px; }
+
+  /* Diagrama de flujo */
+  .flow{ display:grid; grid-template-columns: 1fr 1fr; gap:7px 14px; margin:6px 0 10px; }
+  .step{ border:1px solid #222; background:#fff; padding:6px 8px 6px 34px; position:relative; font-size:9.4pt; line-height:1.3; min-height:52px; }
+  .step b{ color:var(--azul); }
+  .step .n{ position:absolute; left:7px; top:7px; width:20px; height:20px; border-radius:50%; background:var(--oro); color:#fff; font-weight:700; font-size:9pt; text-align:center; line-height:20px; }
+  .lane{ display:flex; gap:6px; margin:4px 0 12px; align-items:stretch; }
+  .lane div{ flex:1; border:1px solid #222; text-align:center; padding:6px 4px; font-size:9pt; font-weight:700; background:#fff; }
+  .lane .a{ flex:0 0 18px; border:0; background:none; color:var(--oro); font-size:14pt; padding:2px 0; }
+  .lane small{ display:block; font-weight:400; color:var(--gris); font-size:8pt; }
+  .card{ border:1px solid #222; background:#fff; margin:4px 0 10px; }
+  .card .hd{ background:var(--verde); color:#fff; padding:6px 10px; font-weight:700; display:flex; justify-content:space-between; }
+  .card .bd{ padding:8px 10px; font-size:9.6pt; }
+  .pill{ display:inline-block; border-radius:10px; padding:1px 8px; font-size:8.6pt; font-weight:700; background:#fff; color:var(--verde); }
+  .chk li{ list-style:none; margin-left:-18px; }
+
+  /* Recortes de capturas de Postman: región x 360-1410 px de una captura de 1456x819 */
+  .crop{ position:relative; overflow:hidden; border:1px solid #222; margin:4px 0 4px; background:#1e1e1e; }
+  .crop img{ position:absolute; width:138.667%; left:-34.286%; }
+  .crop-tall{ aspect-ratio:1050/565; } .crop-tall img{ top:-15.04%; }
+  .crop-short{ aspect-ratio:1050/515; } .crop-short img{ top:-16.50%; }
+  .content ol li, .content ul li{ font-size:10.5pt; }
+  .ann{ position:relative; margin:6px 0 4px; }
+  .clip{ position:relative; overflow:hidden; border:1px solid #222; background:#0d1117; }
+  .clip img{ position:absolute; left:0; top:0; width:100%; }
+  .mk{ position:absolute; border:3px solid #e01e1e; border-radius:6px; box-shadow:0 0 0 2px rgba(255,255,255,.55); }
+  .num{ position:absolute; width:22px; height:22px; border-radius:50%; background:#e01e1e; color:#fff; font:700 10.5pt Arial, sans-serif; text-align:center; line-height:22px; box-shadow:0 0 0 2px #fff; }
+  .paso{ display:inline-flex; align-items:center; justify-content:center; background:var(--azul); color:#fff; border-radius:50%; width:28px; height:28px; margin-right:8px; font-size:13pt; vertical-align:middle; }
+  .warn{ border:1px solid #c00000; border-left:5px solid #c00000; background:#fff5f5; padding:8px 12px; margin:4px 0 8px; }
+  .warn p{ margin:0 0 6px; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:70px">
+      <p class="big" style="text-align:center">TUS PASOS PARA PUBLICAR</p>
+      <p class="big" style="text-align:center;margin-top:6px">EL CATÁLOGO</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:11pt;margin-top:14px">Dónde iniciar sesión en cada paso · Entrega 3</p>
+    </div>
+    <div class="blk" style="margin-top:60px"><p class="lbl" style="text-align:center">PARA:</p><p class="val" style="text-align:center">BAUTISTA ROJAS VICTOR BENJAMIN</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">TIEMPO ESTIMADO:</p><p class="val" style="text-align:center">5 MINUTOS (MÁS LA ESPERA DEL DESPLIEGUE)</p></div>
+  </div>
+
+  
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1>Resumen: ¿dónde inicio sesión?</h1>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:22%">Sitio</th><th style="width:27%">¿En qué navegador?</th><th>¿Con qué cuenta?</th><th style="width:12%">Estado</th></tr>
+      <tr><td>1</td><td>GitHub</td><td>Navegador de la app de Claude</td><td>Tu cuenta <b>Br-Benja</b></td><td class="ok">Ya está</td></tr>
+      <tr><td>2</td><td><b>Render</b></td><td><b>Navegador de la app de Claude</b></td><td>Botón <b>GitHub</b> (tu cuenta Br-Benja)</td><td style="color:var(--rojo)"><b>Falta</b></td></tr>
+      <tr><td>3</td><td>Render · <code>DATABASE_URL</code></td><td>El mismo, cuando yo te avise</td><td>Pegas la cadena de Neon</td><td>Después</td></tr>
+      <tr><td>4</td><td>App publicada</td><td>El mismo, cuando ya esté en línea</td><td>Cuenta <b>admin</b> de tu <code>backend/.env</code></td><td>Después</td></tr>
+    </table>
+    <div class="warn">
+      <p>¿Por qué tú? Iniciar sesión y escribir contraseñas o la conexión de la base de datos son acciones que <b>no debo hacer por ti</b>: son tus credenciales. Todo lo demás (crear el servicio, configurarlo, revisar que funcione y tomar las capturas) lo hago yo.</p>
+      <p style="margin:0">Nunca compartas por chat, WhatsApp o GitHub tu <code>DATABASE_URL</code> ni las contraseñas del <code>.env</code>.</p>
+    </div>
+
+    <h1 style="margin-top:14px"><span class="paso">1</span> Abrir el navegador de la app de Claude</h1>
+    <p>No es tu Chrome normal: es el panel de navegador <b>dentro de la app de Claude</b>, donde yo puedo trabajar.</p>
+    <ol>
+      <li>En la ventana de Claude presiona <b>Ctrl + Shift + B</b>.</li>
+      <li>Si no aparece, cierra lo que esté abierto en el panel lateral derecho y da clic en el ícono del <b>globo</b> (Browser).</li>
+      <li>Verás una barra de direcciones como la de cualquier navegador.</li>
+    </ol>
+  </div>
+
+  <div class="pnum">2</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1><span class="paso">2</span> Iniciar sesión en Render</h1>
+    <p>En el navegador de la app escribe <code>dashboard.render.com</code> (o usa la pestaña que ya dejé abierta). Verás esta pantalla:</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:795/500"><img src="assets/render_login.jpg" alt=""></div>
+      <i class="mk" style="left:32.4%;top:76.5%;width:11.3%;height:7%"></i><b class="num" style="left:28.6%;top:77%">2</b>
+    </div>
+    <p class="cap">Pantalla de acceso de Render. Usa el botón <b>GitHub</b>.</p>
+    <ol>
+      <li>Da clic en <b>GitHub</b> (debajo de “Or continue with”).</li>
+      <li>GitHub te pregunta <b>“Authorize Render”</b>: revisa que diga tu cuenta <b>Br-Benja</b> y da clic en <b>Authorize</b>.</li>
+      <li>Si es tu primera vez, Render crea tu cuenta y puede pedirte nombre o para qué la usarás: elige lo que quieras (por ejemplo <i>Personal / Student</i>). <b>Plan gratuito</b>: no pide tarjeta.</li>
+      <li>Sabrás que entraste cuando veas el <b>Dashboard</b> de Render (con el botón <b>+ New</b> arriba).</li>
+      <li><b>Avísame</b> en el chat: “ya entré a Render”.</li>
+    </ol>
+    <p>Si Render te pide <b>dar acceso a tus repositorios</b> (“Configure GitHub App” / “Install Render”): elige <b>Only select repositories</b> → <code>catalogo-pern</code> → <b>Install</b>. Así Render solo ve ese repositorio.</p>
+  </div>
+
+  <div class="pnum">3</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="TecNM">
+  <img class="logo-r" src="assets/logo_itc.png" alt="ITC">
+  
+  <div class="content">
+    <h1><span class="paso">3</span> Pegar la conexión de Neon (cuando te avise)</h1>
+    <p>Cuando yo cree el servicio, Render mostrará un campo llamado <b>DATABASE_URL</b> que debe llenarse a mano porque es secreto. Ahí:</p>
+    <ol>
+      <li>Abre en VS Code el archivo <code>backend/.env</code> de tu proyecto.</li>
+      <li>Copia <b>todo lo que va después de</b> <code>DATABASE_URL=</code> (empieza con <code>postgresql://</code> y termina en <code>channel_binding=require</code>).</li>
+      <li>Pégalo en el campo <b>DATABASE_URL</b> de Render. No agregues espacios ni comillas.</li>
+      <li>Avísame: “ya la pegué”. Yo doy clic en <b>Apply / Deploy</b> y vigilo el despliegue (5 a 10 minutos).</li>
+    </ol>
+    <p>Otra forma de obtenerla: <b>console.neon.tech</b> → proyecto <b>catalogo-pern</b> → botón <b>Connect</b> → copiar.</p>
+
+    <h1 style="margin-top:14px"><span class="paso">4</span> Entrar como admin en la app publicada</h1>
+    <p>Cuando la app esté en línea te pasaré su URL (algo como <code>https://catalogo-pern-xxxx.onrender.com</code>). Ábrela en el navegador de la app de Claude y da clic en <b>Iniciar sesión</b>:</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:795/400"><img src="assets/app_login.jpg" alt=""></div>
+      <i class="mk" style="left:34.2%;top:57.5%;width:31.6%;height:7.4%"></i><b class="num" style="left:66.6%;top:57.8%">a</b>
+      <i class="mk" style="left:34.2%;top:71.5%;width:31.6%;height:7.4%"></i><b class="num" style="left:66.6%;top:71.8%">b</b>
+      <i class="mk" style="left:34.2%;top:81.5%;width:31.6%;height:7.4%"></i><b class="num" style="left:66.6%;top:81.8%">c</b>
+    </div>
+    <p class="cap">Página de login (esta captura muestra el aviso de un intento fallido de prueba).</p>
+    <ol type="a">
+      <li><b>Correo:</b> el valor de <code>ADMIN_EMAIL</code> en tu <code>backend/.env</code> (es <code>admin@catalogo.test</code>).</li>
+      <li><b>Contraseña:</b> el valor de <code>ADMIN_PASSWORD</code> en tu <code>backend/.env</code>. Cópialo y pégalo.</li>
+      <li>Da clic en <b>Entrar</b>. Arriba a la derecha aparecerá la insignia <b>admin</b>.</li>
+    </ol>
+    <p>Avísame y yo tomo las capturas del CRUD en la versión publicada. Para la captura del rol <b>usuario</b> te pediré después que salgas y entres con <code>USER_EMAIL</code> y <code>USER_PASSWORD</code>.</p>
+  </div>
+
+  <div class="pnum">4</div>
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+</section>
+
+</body>
+</html>

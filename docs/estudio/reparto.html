@@ -1,0 +1,146 @@
+<section class="page cover-page">
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:44px">
+      <p class="big" style="text-align:center">REPARTO DE LA EXPOSICIÓN</p>
+      <p class="lbl" style="text-align:center;margin-top:10px">CATÁLOGO DE PRODUCTOS CON PERN</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:10.5pt;margin-top:8px">Quién expone qué, qué decir, qué mostrar y qué pueden preguntarle a cada quien</p>
+    </div>
+    <div class="blk"><p class="lbl" style="text-align:center">DURACIÓN:</p><p class="val" style="text-align:center">18 A 20 MINUTOS + PREGUNTAS</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">PRESENTACIÓN:</p><p class="val" style="text-align:center">Presentacion_Exposicion_Clase.pptx (18 diapositivas)</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">INTEGRANTES:</p>
+      <p class="val" style="text-align:center;margin-top:10px">OLVERA ÁLVAREZ LEONARDO MANUEL · Diapositivas 1–5</p>
+      <p class="val" style="text-align:center;margin-top:5px">HERRERA OETTINGHAUS ANDRÉS · Diapositivas 6–9</p>
+      <p class="val" style="text-align:center;margin-top:5px">BAUTISTA ROJAS VICTOR BENJAMIN · Diapositivas 10–14</p>
+      <p class="val" style="text-align:center;margin-top:5px">TAMAYO DE LA CRUZ JUAN DIEGO · Diapositivas 15–18</p></div>
+  </div>
+</section>
+<!-- FLUJO -->
+
+<h1>Resumen del reparto</h1>
+<table>
+  <tr><th style="width:24%">Integrante</th><th style="width:12%">Diapositivas</th><th style="width:10%">Tiempo</th><th>Temas</th></tr>
+  <tr><td><b>Leonardo</b></td><td>1–5</td><td>4 min</td><td>Presentación, agenda, problema y requisitos, stack y arquitectura, frontend (React, Zustand)</td></tr>
+  <tr><td><b>Andrés</b></td><td>6–9</td><td>4 min</td><td>Base de datos, backend (rutas, middlewares, controladores), validación con Zod/DTO, CRUD y códigos de estado</td></tr>
+  <tr><td><b>Benjamin</b></td><td>10–14</td><td>7 min</td><td><b>Demo en vivo</b>, investigación del login, flujo de login, roles y permisos, pruebas automatizadas</td></tr>
+  <tr><td><b>Juan Diego</b></td><td>15–18</td><td>3–4 min</td><td>Publicación en Render, proceso ágil (tablero, PR, etiquetas), resultados y mejoras, cierre y preguntas</td></tr>
+</table>
+<div class="tip"><p>Cada quien debe leer completa la <b>Guía completa del proyecto</b> (Guia_Completa_Proyecto.pdf), no solo su parte: el profesor puede preguntarle cualquier cosa a cualquiera. Aquí se indica qué secciones de la guía repasar con más cuidado.</p></div>
+<h2>Antes de exponer (checklist del equipo)</h2>
+<ul class="chk">
+  <li>☐ Abrir <b>catalogo-pern.onrender.com</b> 2 minutos antes (el plan gratuito se duerme y tarda ~50 s en despertar).</li>
+  <li>☐ Benjamin tiene a mano las contraseñas de prueba (<code>backend/.env</code>) y probó el login admin ese día.</li>
+  <li>☐ Una pestaña abierta con el <b>tablero</b> y otra con el <b>repositorio</b> en GitHub.</li>
+  <li>☐ Proyecto abierto en VS Code (para mostrar código si lo piden) y terminal en <code>backend/</code> lista para <code>npm test</code>.</li>
+  <li>☐ Presentación en pantalla completa; un control o alguien que cambie diapositivas.</li>
+  <li>☐ Plan B si no hay internet: correr en local (<code>npm run dev</code> en backend y frontend) o mostrar las capturas de la guía.</li>
+</ul>
+<h2>Transiciones (para que suene ensayado)</h2>
+<table>
+  <tr><th style="width:30%">De → a</th><th>Frase sugerida</th></tr>
+  <tr><td>Leonardo → Andrés</td><td>“Eso es lo que ve el usuario; ahora Andrés les explica qué pasa por dentro, en el servidor y la base de datos.”</td></tr>
+  <tr><td>Andrés → Benjamin</td><td>“Ya vieron cómo se protegen los datos; Benjamin les va a mostrar la app funcionando y cómo protegimos el acceso con login y roles.”</td></tr>
+  <tr><td>Benjamin → Juan Diego</td><td>“Todo esto está publicado y se construyó con un proceso ordenado; Juan Diego les cuenta cómo.”</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>Leonardo Olvera Álvarez · Diapositivas 1–5 (4 min)</h1>
+<p class="who">Abre la exposición, da el panorama y explica el frontend.</p>
+<h2>Diapositiva 1 · Portada (20 s)</h2>
+<p><b>Decir:</b> “Buenos días. Somos Leonardo, Andrés, Benjamin y Juan Diego. Les presentamos nuestro proyecto de la Unidad 4: un catálogo de productos hecho con el stack PERN, publicado en internet y con inicio de sesión por roles.”</p>
+<h2>Diapositiva 2 · Agenda (20 s)</h2>
+<p><b>Decir:</b> “Primero el problema y la arquitectura; luego Andrés explica el backend y la base de datos; Benjamin hace la demostración y explica el login; y Juan Diego cierra con la publicación y nuestro proceso de trabajo.”</p>
+<h2>Diapositiva 3 · Problema y requisitos (1 min)</h2>
+<p><b>Decir:</b> “Un comercio pequeño necesita mostrar sus productos en línea, pero solo el encargado debe poder modificarlos. Cada producto tiene nombre, precio e imagen. La práctica nos pidió hacerlo en 5 jornadas: consultar, dar de alta, editar, eliminar y publicar, más una investigación de login que nosotros también implementamos. Lo entregamos en 3 entregas, cada una revisada y etiquetada.”</p>
+<h2>Diapositiva 4 · Stack y arquitectura (1 min)</h2>
+<p><b>Decir:</b> “PERN significa PostgreSQL, Express, React y Node. El navegador carga React; React llama a la API de Express con Axios; Express consulta PostgreSQL, que está en Neon, en la nube. En desarrollo usamos dos servidores y el proxy de Vite; en producción, en Render, Express sirve la API y React en una sola dirección.”</p>
+<h2>Diapositiva 5 · Frontend (1 min 20 s)</h2>
+<p><b>Decir:</b> “El frontend está hecho con React y Vite. Tenemos tres páginas: el catálogo, la página de producto y el login. El estado global lo maneja Zustand: guarda la lista de productos, el formulario y la sesión. Un detalle que pidió la práctica: si una edición falla, la pantalla conserva el último dato que confirmó el servidor; lo logramos guardando dos copias: lo confirmado y lo que el usuario está escribiendo. Los estilos son Tailwind con DaisyUI.”</p>
+<h2>Preguntas que te pueden hacer</h2>
+<div class="q"><b class="p">¿Qué es PERN?</b><span>PostgreSQL, Express, React y Node.js.</span></div>
+<div class="q"><b class="p">¿Qué es Zustand y por qué no solo useState?</b><span>Un almacén de estado global; varios componentes (catálogo, tarjeta, modal, página de producto) comparten la misma lista y sesión sin pasarlas de uno a otro.</span></div>
+<div class="q"><b class="p">¿Qué hace el proxy de Vite?</b><span>Reenvía <code>/api</code> de :5173 a :3000 en desarrollo; así el navegador lo ve como el mismo origen y la cookie funciona.</span></div>
+<div class="q"><b class="p">¿Cómo se conserva el último dato confirmado?</b><span><code>currentProduct</code> (lo guardado) y <code>editForm</code> (lo escrito); solo un 200 actualiza lo guardado.</span></div>
+<div class="q"><b class="p">¿Qué es una SPA?</b><span>Una aplicación de una sola página: React cambia la vista sin recargar; React Router maneja las rutas.</span></div>
+<p><b>Repasa en la guía:</b> secciones 1, 2, 3.1, 3.6, 4 y 10.</p>
+
+<div class="salto"></div>
+<h1>Andrés Herrera Oettinghaus · Diapositivas 6–9 (4 min)</h1>
+<p class="who">Explica lo que pasa dentro del servidor y la base de datos.</p>
+<h2>Diapositiva 6 · Base de datos (1 min)</h2>
+<p><b>Decir:</b> “Usamos PostgreSQL en Neon. La tabla <i>products</i> tiene id autoincrementable, nombre, precio, imagen y fecha. El precio es NUMERIC con dos decimales y no FLOAT, porque el dinero debe ser exacto. Agregamos reglas CHECK: el precio debe ser mayor que cero y el nombre no puede estar vacío. Así, aunque algo saltara la API, la base rechaza datos malos. La tabla <i>users</i> guarda correo, el hash de la contraseña y el rol.”</p>
+<h2>Diapositiva 7 · Backend: ruta, middlewares y controlador (1 min 20 s)</h2>
+<p><b>Decir:</b> “En Express separamos responsabilidades. Las rutas solo encadenan filtros. Cada petición de escritura pasa por tres middlewares en orden: <i>requireAuth</i>, que revisa quién eres y responde 401; <i>requireRole</i>, que revisa si eres admin y responde 403; y <i>validate</i>, que revisa los datos con Zod y responde 400. Solo si pasa los tres llega al controlador, que hace la consulta. Además usamos cors, helmet para encabezados de seguridad y morgan para la bitácora.”</p>
+<h2>Diapositiva 8 · Validación con Zod y DTO (50 s)</h2>
+<p><b>Decir:</b> “El DTO define exactamente qué campos aceptamos: nombre sin espacios sobrantes, precio mayor que cero e imagen con URL https. Si llega un campo extra, como id o role, se rechaza. Y todas las consultas son parametrizadas: los valores viajan separados del SQL, así evitamos inyección SQL.”</p>
+<h2>Diapositiva 9 · CRUD y códigos de estado (50 s)</h2>
+<p><b>Decir:</b> “GET consulta, POST crea y responde 201, PUT edita con el formulario completo, DELETE elimina. Usamos RETURNING para saber si el producto existía: si no, respondemos 404. Un ID con formato inválido, como ‘abc’, responde 400 sin tocar la base. Y siempre contestamos con la misma forma: success y data.”</p>
+<h2>Preguntas que te pueden hacer</h2>
+<div class="q"><b class="p">¿Qué es un middleware?</b><span>Función <code>(req, res, next)</code> que corre antes del controlador; puede cortar la petición o seguir con <code>next()</code>.</span></div>
+<div class="q"><b class="p">¿Qué es una consulta parametrizada?</b><span>Valores separados del SQL (<code>$1</code>); la plantilla <code>sql`...`</code> de Neon lo hace; las pruebas lo verifican.</span></div>
+<div class="q"><b class="p">¿Usaron ORM?</b><span>No, SQL directo con consultas parametrizadas.</span></div>
+<div class="q"><b class="p">¿Para qué RETURNING?</b><span>Devolver la fila afectada; si no hay fila, 404.</span></div>
+<div class="q"><b class="p">¿Diferencia entre 400 y 404?</b><span>400 datos o ID con formato inválido; 404 formato válido pero no existe.</span></div>
+<div class="q"><b class="p">¿Por qué PUT y no PATCH?</b><span>Se envía el formulario completo y se reemplazan los tres campos.</span></div>
+<div class="q"><b class="p">¿Por qué app.js y server.js separados?</b><span>Para que Supertest pruebe la app sin abrir un puerto.</span></div>
+<div class="q"><b class="p">¿Qué hace helmet?</b><span>Encabezados de seguridad y política de contenido (CSP); la ajustamos para permitir imágenes https.</span></div>
+<p><b>Repasa en la guía:</b> secciones 3.2, 3.3, 3.4, 5, 6, 7 y 8.</p>
+
+<div class="salto"></div>
+<h1>Bautista Rojas Victor Benjamin · Diapositivas 10–14 (7 min)</h1>
+<p class="who">Parte central: demostración en vivo y login, roles y permisos.</p>
+<h2>Diapositiva 10 · Demostración en vivo (3 min)</h2>
+<p><b>Hacer, en este orden, en catalogo-pern.onrender.com:</b></p>
+<ol>
+  <li>Sin sesión: “Como visitante veo el catálogo pero no hay botones para modificar.”</li>
+  <li>Iniciar sesión con contraseña incorrecta: “El mensaje es genérico, no dice si falló el correo o la contraseña.”</li>
+  <li>Entrar como admin: “Aparece la insignia admin y los botones Agregar, Editar y Eliminar.”</li>
+  <li>Agregar con precio −5: “La API valida con Zod y marca el error en el campo.” Corregir y registrar.</li>
+  <li>Editar ese producto y guardar con precio 0: “Si la edición falla se conserva el último dato guardado.” Luego editar bien.</li>
+  <li>Eliminar → Cancelar (“no pasa nada”) → Eliminar (“desaparece, también al recargar”).</li>
+  <li>Opcional: abrir la URL en el celular.</li>
+</ol>
+<div class="warn"><p>Escribe la contraseña sin que se proyecte (o con la pantalla pausada). Si la app tarda, di: “El plan gratuito duerme el servidor; está despertando.”</p></div>
+<h2>Diapositiva 11 · Login: investigación y decisión (1 min)</h2>
+<p><b>Decir:</b> “Investigamos tres formas de mantener la sesión. Guardar el token en localStorage es lo más común, pero si alguien inyecta un script, lo roba. Las sesiones en servidor requieren otra tabla o Redis. Elegimos un JWT dentro de una cookie httpOnly: JavaScript no la puede leer, y con SameSite Strict no se envía desde otros sitios. Seguimos las recomendaciones de OWASP.”</p>
+<h2>Diapositiva 12 · Flujo de login (1 min)</h2>
+<p><b>Decir:</b> “Al iniciar sesión, primero se limita a 10 intentos cada 15 minutos; luego Zod valida el correo; buscamos al usuario y comparamos la contraseña con bcrypt, que guarda solo un hash lento con sal. Si es correcta firmamos un JWT con el id y el rol, válido dos horas, y lo mandamos en la cookie. En cada petición siguiente el navegador manda la cookie solo.”</p>
+<h2>Diapositiva 13 · Roles y permisos (1 min)</h2>
+<p><b>Decir:</b> “Tenemos tres perfiles. El visitante y el usuario solo consultan; el admin crea, edita y elimina. La diferencia clave: 401 es ‘no sé quién eres’ y 403 es ‘sé quién eres pero no tienes permiso’. Ocultar botones en React es solo comodidad: quien decide es la API. Si alguien altera el token para hacerse admin, la firma no coincide y recibe 401.”</p>
+<h2>Diapositiva 14 · Pruebas (1 min)</h2>
+<p><b>Decir:</b> “Tenemos 62 pruebas con Jest y Supertest. Reemplazamos la base por un doble de prueba, así son rápidas y podemos simular fallos. Cubren cada historia y el login, incluidas las tres que pidió la práctica: sin sesión 401, usuario sin permiso 403 y administrador autorizado.” (Opcional: correr <code>npm test</code> en vivo.)</p>
+<h2>Preguntas que te pueden hacer</h2>
+<div class="q"><b class="p">¿Autenticación vs autorización?</b><span>Quién eres (401, requireAuth) vs qué puedes hacer (403, requireRole).</span></div>
+<div class="q"><b class="p">¿El JWT está cifrado?</b><span>No, está firmado: se puede leer pero no modificar sin invalidar la firma.</span></div>
+<div class="q"><b class="p">¿Se puede desencriptar bcrypt?</b><span>No; es un hash de un solo sentido. Se verifica con <code>bcrypt.compare</code>.</span></div>
+<div class="q"><b class="p">¿Cómo protegen contra XSS y CSRF?</b><span>XSS: cookie httpOnly. CSRF: SameSite=Strict y mismo origen.</span></div>
+<div class="q"><b class="p">¿Por qué el mismo mensaje en login fallido?</b><span>Para no revelar qué correos existen; además se compara contra un hash de relleno para que tarde igual.</span></div>
+<div class="q"><b class="p">¿Cómo se crean los usuarios?</b><span><code>node db/seed-users.js</code> con datos del <code>.env</code>; no hay registro público para que nadie se cree admin.</span></div>
+<div class="q"><b class="p">¿Las pruebas usan la base real?</b><span>No, un doble de prueba (mock); también verificamos que el SQL va parametrizado.</span></div>
+<div class="q"><b class="p">¿Dónde se valida identidad y rol?</b><span>En la cadena de middlewares de las rutas de escritura, antes de validar datos.</span></div>
+<div class="q"><b class="p">¿Cómo probaron la API en Postman?</b><span>15 casos contra la app publicada: consulta 200, ID inválido 400, inexistente 404, sin sesión 401, login, usuario 403, admin 201/200/200, datos inválidos 400, borrar dos veces 404, logout y /me 401. Postman guarda la cookie del login y la envía sola.</span></div>
+<div class="q"><b class="p">¿Qué diferencia hay entre Postman y las 62 pruebas?</b><span>Postman prueba la app publicada con la base real; las automatizadas usan una base simulada y se corren en segundos en cada cambio.</span></div>
+<p><b>Repasa en la guía:</b> secciones 3.5, 9, 11, 12 (sobre todo <b>12.4, pruebas en Postman</b>) y el banco de preguntas 15.5 y 15.6.</p>
+
+<div class="salto"></div>
+<h1>Tamayo de la Cruz Juan Diego · Diapositivas 15–18 (3–4 min)</h1>
+<p class="who">Cierra: publicación, proceso de trabajo, resultados y preguntas.</p>
+<h2>Diapositiva 15 · Publicación en Render (1 min)</h2>
+<p><b>Decir:</b> “La app está publicada en Render con un archivo render.yaml. Render instala todo, compila React y arranca Express, que sirve la API y la interfaz en una sola dirección con HTTPS. Los secretos, como la conexión a la base y la clave para firmar las sesiones, están en variables de entorno de Render, nunca en el repositorio.”</p>
+<h2>Diapositiva 16 · Proceso ágil (1 min 20 s)</h2>
+<p><b>Decir:</b> “Organizamos el trabajo en historias de usuario con criterios de aceptación en un tablero de GitHub Projects con cinco columnas. Cada historia tuvo su rama y su pull request; otro integrante lo revisó y aprobó antes de integrarlo a main, y cada jornada quedó marcada con una etiqueta, de u4-j1 a u4-j5. Al integrar, la tarjeta se mueve sola a Liberada.”</p>
+<h2>Diapositiva 17 · Resultados y mejoras (40 s)</h2>
+<p><b>Decir:</b> “Resultado: seis historias liberadas, 62 pruebas pasando y la app en línea con acceso por roles. Como mejoras futuras: búsqueda y paginación, subir imágenes en lugar de URL, registro de usuarios y correr las pruebas automáticamente en cada pull request.”</p>
+<h2>Diapositiva 18 · Gracias y preguntas (20 s)</h2>
+<p><b>Decir:</b> “Gracias por su atención. ¿Tienen preguntas?” (Cada quien responde lo de su parte; si nadie sabe, Benjamin o quien tenga la guía.)</p>
+<h2>Preguntas que te pueden hacer</h2>
+<div class="q"><b class="p">¿Por qué un solo servicio en Render?</b><span>Mismo origen: la cookie SameSite=Strict funciona y no se necesita CORS.</span></div>
+<div class="q"><b class="p">¿Por qué tarda en abrir?</b><span>El plan gratuito duerme el servicio tras 15 minutos sin uso.</span></div>
+<div class="q"><b class="p">¿Dónde están los secretos?</b><span>En <code>.env</code> (ignorado por Git) y en las variables de Render.</span></div>
+<div class="q"><b class="p">¿Qué es un pull request?</b><span>Solicitud para integrar una rama; permite revisar y aprobar antes de llegar a main.</span></div>
+<div class="q"><b class="p">¿Para qué las etiquetas?</b><span>Marcan la versión liberada en cada jornada; se puede volver a cualquiera.</span></div>
+<div class="q"><b class="p">¿Qué significa “Closes #n”?</b><span>Al integrar el PR, GitHub cierra el issue y mueve la tarjeta a Liberada.</span></div>
+<div class="q"><b class="p">¿Quién revisó cada PR?</b><span>#1, #8, #9, #10: Andrés. #11: Juan Diego. #12: Juan Diego y Leonardo.</span></div>
+<p><b>Repasa en la guía:</b> secciones 3.7, 13, 14, 15.7 y 15.8.</p>

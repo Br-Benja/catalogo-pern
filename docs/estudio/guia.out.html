@@ -1,0 +1,1015 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guía completa del proyecto</title>
+<style>
+  @page { size: letter; margin: 0; }
+  :root{
+    --cafe:#843C0C; --verde:#538135; --oro:#E6A800; --azul:#2E74B5; --rojo:#C00000;
+    --tinta:#1a1a1a; --gris:#595959; --borde:#262626;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:#fff; color:var(--tinta);
+    font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size:11pt; }
+  .page{ width:8.5in; height:11in; position:relative; overflow:hidden; page-break-after:always; break-after:page; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  /* Marco doble */
+  .page::before{ content:""; position:absolute; inset:0.38in; border:3px solid var(--borde); }
+  .page::after { content:""; position:absolute; inset:0.43in; border:1px solid var(--borde); }
+  .wm{ position:absolute; left:50%; top:50%; width:5.4in; transform:translate(-50%,-46%); opacity:1; z-index:0; }
+  .logo-l{ position:absolute; top:0.75in; left:0.75in; width:1.55in; z-index:2; }
+  .logo-r{ position:absolute; top:0.62in; right:0.75in; width:0.78in; z-index:2; }
+  .foot{ position:absolute; bottom:0.6in; right:0.85in; font-family:Montserrat, Arial, sans-serif; font-weight:700; font-size:9.5pt; z-index:2; }
+  .pnum{ position:absolute; bottom:0.6in; left:0.85in; font-family:Montserrat, Arial, sans-serif; font-size:9pt; color:var(--gris); z-index:2; }
+  .content{ position:absolute; top:1.75in; left:0.95in; right:0.95in; bottom:1.0in; z-index:1; }
+
+  /* Portada */
+  .cover{ text-align:center; font-family:Montserrat, Arial, sans-serif; }
+  .cover .t1{ color:var(--cafe); font-weight:800; font-size:20.5pt; margin:0; letter-spacing:.2px; }
+  .cover .t2{ color:var(--verde); font-weight:800; font-size:14.5pt; margin:4px 0 0; }
+  .cover .t3{ color:var(--verde); font-weight:700; font-size:10pt; margin:6px 0 0; }
+  .cover .big{ font-weight:800; font-size:17pt; margin:0; }
+  .cover .lbl{ font-weight:800; font-size:12.5pt; margin:0; }
+  .cover .val{ font-weight:800; font-size:12.5pt; margin:12px 0 0; }
+  .cover .blk{ margin-top:20px; }
+
+  /* Separador */
+  .sep{ position:absolute; top:46%; left:0; right:0; text-align:center; z-index:2;
+    font-family:Montserrat, Arial, sans-serif; font-weight:800; font-size:46pt; letter-spacing:3px;
+    color:transparent; -webkit-text-stroke:1.6px var(--oro); transform:translateY(-50%); }
+  .sep small{ display:block; font-size:15pt; letter-spacing:1px; -webkit-text-stroke:0; color:var(--azul); margin-top:10px; }
+
+  /* Cuerpo */
+  h1{ color:var(--oro); font-size:15pt; font-weight:700; margin:0 0 12px; text-transform:uppercase; }
+  h2{ color:var(--azul); font-size:12.5pt; font-weight:700; margin:16px 0 8px; text-transform:uppercase; }
+  h3{ font-size:11pt; font-weight:700; margin:12px 0 6px; }
+  p{ margin:0 0 8px; line-height:1.38; text-align:justify; }
+  .it{ font-style:italic; }
+  ul,ol{ margin:0 0 8px; padding-left:20px; line-height:1.38; }
+  li{ margin-bottom:3px; }
+  .box{ border:1px solid #222; background:#fff; padding:7px 10px; text-align:center; color:var(--rojo); font-family:"Latin Modern Math","Cambria Math",Georgia,serif; margin:4px 0 10px; }
+  table{ width:100%; border-collapse:collapse; font-size:9.6pt; margin:4px 0 10px; background:#fff; }
+  th{ background:var(--azul); color:#fff; text-align:left; padding:5px 7px; font-weight:700; }
+  td{ border:1px solid #bfbfbf; padding:5px 7px; vertical-align:top; line-height:1.3; }
+  tr:nth-child(even) td{ background:#f3f7fb; }
+  .ok{ color:var(--verde); font-weight:700; }
+  pre{ background:#fbfbfb; border:1px solid #222; border-left:4px solid var(--azul); padding:7px 9px; margin:4px 0 10px;
+    font-family:Consolas, "Courier New", monospace; font-size:8.3pt; line-height:1.36; white-space:pre-wrap; }
+  pre .c{ color:#6a8759; font-style:italic; } pre .k{ color:#0033b3; font-weight:700; } pre .s{ color:#a31515; }
+  .file{ font-family:Consolas, monospace; font-size:8.6pt; color:var(--gris); margin:8px 0 0; }
+  .term{ background:#1e1e1e; color:#d4d4d4; border:1px solid #000; border-left:4px solid var(--oro); }
+  .term .g{ color:#4ec9b0; } .term .y{ color:#dcdcaa; }
+  .shot{ border:2px dashed var(--azul); background:rgba(46,116,181,.05); height:2.0in; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:var(--azul); font-size:9.8pt; font-weight:700; padding:10px; margin:4px 0 6px; }
+  .shot span{ display:block; font-weight:400; color:var(--gris); font-size:8.8pt; margin-top:4px; }
+  .fig{ display:block; width:100%; border:1px solid #222; object-fit:cover; object-position:top; margin:4px 0 4px; background:#fff; }
+  .figs{ display:flex; gap:12px; } .figs > div{ flex:1; }
+  .cap{ font-size:9pt; font-style:italic; text-align:center; color:var(--gris); margin:0 0 10px; }
+
+  /* Diagrama de flujo */
+  .flow{ display:grid; grid-template-columns: 1fr 1fr; gap:7px 14px; margin:6px 0 10px; }
+  .step{ border:1px solid #222; background:#fff; padding:6px 8px 6px 34px; position:relative; font-size:9.4pt; line-height:1.3; min-height:52px; }
+  .step b{ color:var(--azul); }
+  .step .n{ position:absolute; left:7px; top:7px; width:20px; height:20px; border-radius:50%; background:var(--oro); color:#fff; font-weight:700; font-size:9pt; text-align:center; line-height:20px; }
+  .lane{ display:flex; gap:6px; margin:4px 0 12px; align-items:stretch; }
+  .lane div{ flex:1; border:1px solid #222; text-align:center; padding:6px 4px; font-size:9pt; font-weight:700; background:#fff; }
+  .lane .a{ flex:0 0 18px; border:0; background:none; color:var(--oro); font-size:14pt; padding:2px 0; }
+  .lane small{ display:block; font-weight:400; color:var(--gris); font-size:8pt; }
+  .card{ border:1px solid #222; background:#fff; margin:4px 0 10px; }
+  .card .hd{ background:var(--verde); color:#fff; padding:6px 10px; font-weight:700; display:flex; justify-content:space-between; }
+  .card .bd{ padding:8px 10px; font-size:9.6pt; }
+  .pill{ display:inline-block; border-radius:10px; padding:1px 8px; font-size:8.6pt; font-weight:700; background:#fff; color:var(--verde); }
+  .chk li{ list-style:none; margin-left:-18px; }
+
+  .content{ overflow:hidden; }
+  .content > *:first-child{ margin-top:0 !important; }
+  h1{ font-size:15pt; } h2{ font-size:12.5pt; } h3{ font-size:11pt; color:var(--cafe); margin:10px 0 5px; }
+  p, li{ font-size:10.5pt; }
+  .fig{ display:block; max-width:100%; border:1px solid #222; margin:4px auto; background:#fff; }
+  .figs{ display:flex; gap:10px; } .figs > div{ flex:1; }
+  .note{ border:1px solid #2E74B5; border-left:5px solid #2E74B5; background:#f2f7fc; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .warn{ border:1px solid #c00000; border-left:5px solid #c00000; background:#fff5f5; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .tip{ border:1px solid #538135; border-left:5px solid #538135; background:#f3f9ee; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .note p,.warn p,.tip p{ margin:0 0 4px; font-size:10pt; }
+  .q{ border:1px solid #bfbfbf; background:#fff; margin:0 0 6px; padding:5px 9px; }
+  .q b.p{ color:var(--azul); display:block; font-size:10.5pt; margin-bottom:2px; }
+  .q span{ font-size:10pt; line-height:1.35; display:block; text-align:justify; }
+  .tree{ font-family:Consolas,"Courier New",monospace; font-size:8.6pt; line-height:1.32; background:#fbfbfb; border:1px solid #222; padding:7px 9px; white-space:pre; margin:4px 0 8px; }
+  pre{ font-size:8.2pt; }
+  table{ font-size:9.4pt; }
+  .tag{ display:inline-block; border-radius:9px; padding:0 7px; font-size:8.6pt; font-weight:700; color:#fff; }
+  .who{ background:#eef4fb; border-left:4px solid var(--azul); padding:4px 10px; margin:0 0 8px; font-size:10.5pt; }
+  .toc li{ font-size:10.5pt; margin-bottom:2px; }
+</style></head><body>
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="">
+  <img class="logo-r" src="assets/logo_itc.png" alt="">
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:40px">
+      <p class="big" style="text-align:center">GUÍA COMPLETA DEL PROYECTO</p>
+      <p class="lbl" style="text-align:center;margin-top:10px">CATÁLOGO DE PRODUCTOS CON PERN</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:10.5pt;margin-top:8px">Todo lo que se hizo, cómo funciona y por qué · Material de estudio para la exposición</p>
+    </div>
+    <div class="blk"><p class="lbl" style="text-align:center">ASIGNATURA:</p><p class="val" style="text-align:center">INGENIERÍA DE SOFTWARE</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">DOCENTE:</p><p class="val" style="text-align:center">JOSÉ GUILLERMO FIERRO MENDOZA</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">INTEGRANTES:</p>
+      <p class="val" style="text-align:center;margin-top:10px">BAUTISTA ROJAS VICTOR BENJAMIN</p>
+      <p class="val" style="text-align:center;margin-top:5px">HERRERA OETTINGHAUS ANDRÉS</p>
+      <p class="val" style="text-align:center;margin-top:5px">OLVERA ÁLVAREZ LEONARDO MANUEL</p>
+      <p class="val" style="text-align:center;margin-top:5px">TAMAYO DE LA CRUZ JUAN DIEGO</p></div>
+  </div>
+</section>
+
+<div id="flujo">
+
+<h1>Cómo usar esta guía</h1>
+<p>Esta guía explica <b>todo</b> lo que se construyó en el proyecto: los conceptos, cada archivo, cada decisión y cada prueba. Está pensada para que cualquier integrante pueda contestar preguntas detalladas en la exposición. Léela en orden la primera vez; después usa el índice y el <b>banco de preguntas</b> (sección 15) para repasar.</p>
+<div class="note"><p><b>Recuadros azules:</b> conceptos clave. <b>Verdes:</b> consejos para la exposición. <b>Rojos:</b> errores comunes o cosas que no se deben decir mal.</p></div>
+<h2>Índice</h2>
+<ol class="toc">
+  <li>El proyecto en una página</li>
+  <li>Lo que pidió la práctica y cómo lo cumplimos</li>
+  <li>Conceptos base (glosario explicado)</li>
+  <li>Arquitectura: cómo se conectan las piezas</li>
+  <li>Estructura de carpetas: qué hace cada archivo</li>
+  <li>Base de datos (PostgreSQL en Neon)</li>
+  <li>Backend (Node.js + Express)</li>
+  <li>Validación con Zod y el DTO</li>
+  <li>Login, roles y permisos</li>
+  <li>Frontend (React + Vite)</li>
+  <li>Recorridos completos paso a paso</li>
+  <li>Pruebas automatizadas (Jest + Supertest) y pruebas de la API en Postman</li>
+  <li>Publicación en Render</li>
+  <li>Proceso ágil: historias, tablero, ramas, PR y etiquetas</li>
+  <li>Banco de preguntas y respuestas para la exposición</li>
+  <li>Problemas que encontramos y cómo se resolvieron</li>
+  <li>Comandos y enlaces de referencia</li>
+</ol>
+
+<div class="salto"></div>
+<h1>1. El proyecto en una página</h1>
+<div class="box" style="color:var(--azul);font-family:Consolas,monospace;font-size:12pt">https://catalogo-pern.onrender.com</div>
+<p><b>Qué es:</b> una aplicación web de <b>catálogo de productos</b>. Cada producto tiene <b>nombre, precio e imagen</b>. Cualquier persona puede ver el catálogo; solo un <b>administrador</b> con sesión iniciada puede <b>dar de alta, editar y eliminar</b> productos.</p>
+<p><b>Con qué se hizo:</b> el stack <b>PERN</b> = <b>P</b>ostgreSQL (base de datos) + <b>E</b>xpress (servidor/API) + <b>R</b>eact (interfaz) + <b>N</b>ode.js (entorno que ejecuta JavaScript en el servidor).</p>
+<table>
+  <tr><th style="width:30%">Dato</th><th>Valor</th></tr>
+  <tr><td>Repositorio</td><td>github.com/Br-Benja/catalogo-pern (público)</td></tr>
+  <tr><td>Tablero</td><td>github.com/users/Br-Benja/projects/1 (público)</td></tr>
+  <tr><td>App publicada</td><td>catalogo-pern.onrender.com (Render, plan gratuito)</td></tr>
+  <tr><td>Base de datos</td><td>PostgreSQL en Neon (en la nube), proyecto <code>catalogo-pern</code></td></tr>
+  <tr><td>Historias</td><td>HU01 Consultar · HU02 Alta · HU03 Editar · HU04 Eliminar · HU05 Publicar · INV01 Login con roles</td></tr>
+  <tr><td>Pruebas automatizadas</td><td>62 (Jest + Supertest), todas pasan</td></tr>
+  <tr><td>Etiquetas de liberación</td><td><code>u4-j1</code> … <code>u4-j5</code></td></tr>
+  <tr><td>Pull requests</td><td>#1, #8, #9, #10, #11, #12, todos revisados por otro integrante</td></tr>
+  <tr><td>Video</td><td>https://youtu.be/kdWLCa7WeaI</td></tr>
+</table>
+<h2>Las 3 entregas</h2>
+<table>
+  <tr><th style="width:16%">Entrega</th><th>Qué se entregó</th><th style="width:22%">Etiquetas</th></tr>
+  <tr><td>1</td><td>Consulta del catálogo: React lee productos de PostgreSQL a través de la API</td><td><code>u4-j1</code></td></tr>
+  <tr><td>2</td><td>CRUD completo y probado: alta, edición y baja con validación y pruebas</td><td><code>u4-j2</code>, <code>u4-j3</code>, <code>u4-j4</code></td></tr>
+  <tr><td>3</td><td>App publicada, instrucciones reproducibles e investigación e implementación de login con roles</td><td><code>u4-j5</code></td></tr>
+</table>
+<figure><figure style="margin:4px 0 8px"><img class="fig" style="width:85%" src="assets/publica_admin.jpg"><p class="cap">La app publicada con sesión de administrador: insignia “admin” y botones Agregar, Editar y Eliminar.</p></figure></figure>
+
+<div class="salto"></div>
+<h1>2. Lo que pidió la práctica y cómo lo cumplimos</h1>
+<table>
+  <tr><th style="width:38%">Requisito de la práctica</th><th>Cómo se cumplió</th></tr>
+  <tr><td>Stack PERN con PostgreSQL en Neon</td><td>Base en Neon; API Express; React con Vite</td></tr>
+  <tr><td>Rutas delegan en controladores</td><td><code>routes/*.js</code> solo encadenan middlewares y llaman funciones de <code>controllers/</code></td></tr>
+  <tr><td><code>.env.example</code> versionado y <code>.env</code> ignorado</td><td><code>.gitignore</code> incluye <code>.env</code>; nunca se subió una contraseña</td></tr>
+  <tr><td>cors, helmet, morgan</td><td>Configurados en <code>backend/src/app.js</code></td></tr>
+  <tr><td>Vite, React Router, Tailwind, DaisyUI, Axios, Zustand</td><td>Todos en <code>frontend/</code></td></tr>
+  <tr><td>Consultas parametrizadas</td><td>Plantilla <code>sql`...`</code> de <code>@neondatabase/serverless</code>; las pruebas lo verifican</td></tr>
+  <tr><td>Formato de respuesta acordado</td><td><code>{ success, data }</code> y <code>{ success:false, message, errors? }</code></td></tr>
+  <tr><td>Validación con Zod y DTO</td><td><code>dto/productDto.js</code> + <code>middleware/validate.js</code></td></tr>
+  <tr><td>Pruebas con Jest y Supertest</td><td>62 pruebas en 6 archivos</td></tr>
+  <tr><td>Estado vacío (HU01)</td><td>200 con <code>data: []</code> y mensaje “No hay productos en el catálogo”</td></tr>
+  <tr><td>404 si el ID no existe (HU03, HU04)</td><td>El controlador revisa si la consulta devolvió fila</td></tr>
+  <tr><td>Conservar el último dato confirmado (HU03)</td><td>Zustand solo actualiza con respuesta 200</td></tr>
+  <tr><td>Confirmación al eliminar (HU04)</td><td>Diálogo con Cancelar / Eliminar</td></tr>
+  <tr><td>Publicar (HU05); si es pública sin login, solo consulta</td><td>Render; escribir exige sesión de admin</td></tr>
+  <tr><td>INV01: flujo de login, matriz de permisos, dónde se valida, pruebas 401/403/admin</td><td>Investigado <b>e implementado</b>; 25 pruebas</td></tr>
+  <tr><td>GitHub Projects, PR con revisión cruzada, etiquetas por jornada</td><td>Tablero de 5 columnas, 6 PR revisados, <code>u4-j1</code> a <code>u4-j5</code></td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>3. Conceptos base (glosario explicado)</h1>
+<p>Si te preguntan “¿qué es…?”, estas son las respuestas cortas y claras.</p>
+<h2>3.1 Web y HTTP</h2>
+<table>
+  <tr><th style="width:24%">Concepto</th><th>Explicación</th></tr>
+  <tr><td><b>Cliente / servidor</b></td><td>El navegador (cliente) pide; el servidor responde. Nuestro cliente es React y nuestro servidor es Express.</td></tr>
+  <tr><td><b>HTTP</b></td><td>Protocolo con el que se comunican. Cada petición tiene <b>método</b>, <b>ruta</b>, <b>encabezados</b> y a veces <b>cuerpo</b>; cada respuesta tiene un <b>código de estado</b> y un cuerpo.</td></tr>
+  <tr><td><b>Métodos</b></td><td><code>GET</code> leer · <code>POST</code> crear · <code>PUT</code> reemplazar/editar · <code>DELETE</code> eliminar.</td></tr>
+  <tr><td><b>API REST</b></td><td>Forma de organizar la API por <b>recursos</b> (<code>/api/products</code>) y usar los métodos HTTP para las acciones. No guarda estado entre peticiones.</td></tr>
+  <tr><td><b>JSON</b></td><td>Formato de texto con el que viajan los datos: <code>{"name":"Reloj","price":1499.5}</code>.</td></tr>
+  <tr><td><b>Endpoint</b></td><td>Combinación método + ruta, p. ej. <code>DELETE /api/products/3</code>.</td></tr>
+  <tr><td><b>SPA</b></td><td><i>Single Page Application</i>: React carga una sola página y cambia la vista sin recargar.</td></tr>
+</table>
+<h2>3.2 Códigos de estado que usamos</h2>
+<table>
+  <tr><th style="width:15%">Código</th><th style="width:25%">Nombre</th><th>Cuándo lo devolvemos</th></tr>
+  <tr><td class="ok">200</td><td>OK</td><td>Consulta, edición o baja exitosa; login correcto</td></tr>
+  <tr><td class="ok">201</td><td>Created</td><td>Alta exitosa (se creó un recurso)</td></tr>
+  <tr><td style="color:var(--rojo)">400</td><td>Bad Request</td><td>Datos inválidos (Zod), JSON mal formado, ID con formato inválido</td></tr>
+  <tr><td style="color:var(--rojo)">401</td><td>Unauthorized</td><td><b>No sabemos quién eres</b>: sin sesión, token alterado o vencido, login incorrecto</td></tr>
+  <tr><td style="color:var(--rojo)">403</td><td>Forbidden</td><td><b>Sabemos quién eres pero no tienes permiso</b>: rol usuario intentando escribir</td></tr>
+  <tr><td style="color:var(--rojo)">404</td><td>Not Found</td><td>El producto con ese ID no existe; ruta inexistente</td></tr>
+  <tr><td style="color:var(--rojo)">429</td><td>Too Many Requests</td><td>Más de 10 intentos de login en 15 minutos</td></tr>
+  <tr><td style="color:var(--rojo)">500</td><td>Internal Server Error</td><td>Falló algo inesperado (por ejemplo, la base no responde)</td></tr>
+</table>
+<div class="warn"><p><b>Pregunta trampa típica:</b> “¿Cuál es la diferencia entre 401 y 403?” → 401 = <b>autenticación</b> (identidad: ¿quién eres?). 403 = <b>autorización</b> (permiso: ¿puedes hacer esto?).</p></div>
+<h2>3.3 Base de datos</h2>
+<table>
+  <tr><th style="width:24%">Concepto</th><th>Explicación</th></tr>
+  <tr><td><b>PostgreSQL</b></td><td>Base de datos relacional: tablas con filas y columnas, consultadas con SQL.</td></tr>
+  <tr><td><b>Neon</b></td><td>Servicio que hospeda PostgreSQL en la nube (“serverless”). Nos da una cadena de conexión <code>DATABASE_URL</code>.</td></tr>
+  <tr><td><b>SQL</b></td><td>Lenguaje para consultar: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>.</td></tr>
+  <tr><td><b>PRIMARY KEY / SERIAL</b></td><td>Identificador único de cada fila; <code>SERIAL</code> lo autoincrementa (1, 2, 3…).</td></tr>
+  <tr><td><b>CHECK</b></td><td>Regla que la base hace cumplir, p. ej. <code>price &gt; 0</code>. Última barrera si algo saltara la API.</td></tr>
+  <tr><td><b>RETURNING</b></td><td>Hace que <code>INSERT/UPDATE/DELETE</code> devuelvan la fila afectada: así sabemos si existía (404) y respondemos con el dato real.</td></tr>
+  <tr><td><b>Consulta parametrizada</b></td><td>Los valores viajan <b>separados</b> del texto SQL (<code>$1, $2</code>). Así un texto malicioso nunca se ejecuta como SQL.</td></tr>
+  <tr><td><b>Inyección SQL</b></td><td>Ataque donde alguien mete SQL dentro de un dato (p. ej. <code>'; DROP TABLE products;--</code>). Las consultas parametrizadas lo evitan.</td></tr>
+</table>
+<h2>3.4 Backend</h2>
+<table>
+  <tr><th style="width:24%">Concepto</th><th>Explicación</th></tr>
+  <tr><td><b>Node.js</b></td><td>Ejecuta JavaScript fuera del navegador; ahí corre nuestro servidor.</td></tr>
+  <tr><td><b>Express</b></td><td>Librería para crear servidores HTTP: define rutas y middlewares.</td></tr>
+  <tr><td><b>Middleware</b></td><td>Función que se ejecuta <b>antes</b> del controlador: <code>(req, res, next)</code>. Puede responder (cortar la cadena) o llamar <code>next()</code> para continuar.</td></tr>
+  <tr><td><b>Ruta</b></td><td>Asocia método + URL con una cadena de middlewares y un controlador.</td></tr>
+  <tr><td><b>Controlador</b></td><td>Función que hace la operación (consultar la base) y arma la respuesta.</td></tr>
+  <tr><td><b>DTO</b></td><td><i>Data Transfer Object</i>: define <b>exactamente</b> qué campos y tipos cruzan la API. Entrada: lo que aceptamos. Salida: lo que devolvemos (nunca el hash de contraseña).</td></tr>
+  <tr><td><b>Zod</b></td><td>Librería que valida datos contra un esquema y da mensajes de error por campo.</td></tr>
+  <tr><td><b>Variables de entorno</b></td><td>Configuración secreta fuera del código (<code>.env</code>): conexión a la base, secreto JWT, contraseñas de prueba.</td></tr>
+</table>
+<h2>3.5 Seguridad</h2>
+<table>
+  <tr><th style="width:24%">Concepto</th><th>Explicación</th></tr>
+  <tr><td><b>Autenticación</b></td><td>Comprobar <b>quién</b> eres (login).</td></tr>
+  <tr><td><b>Autorización</b></td><td>Comprobar <b>qué</b> puedes hacer (rol).</td></tr>
+  <tr><td><b>bcrypt</b></td><td>Función de <i>hash</i> lenta y con sal para guardar contraseñas. Un hash no se puede “desencriptar”; para verificar se vuelve a calcular y se compara.</td></tr>
+  <tr><td><b>Sal (salt)</b></td><td>Valor aleatorio que bcrypt agrega: dos usuarios con la misma contraseña tienen hashes distintos.</td></tr>
+  <tr><td><b>JWT</b></td><td><i>JSON Web Token</i>: texto firmado con tres partes <code>encabezado.datos.firma</code>. Los datos (id, nombre, rol) se leen, pero no se pueden cambiar sin invalidar la firma.</td></tr>
+  <tr><td><b>Cookie httpOnly</b></td><td>Cookie que el navegador envía sola en cada petición y que <b>JavaScript no puede leer</b>. Protege el token contra XSS.</td></tr>
+  <tr><td><b>SameSite=Strict</b></td><td>La cookie no se envía desde otros sitios. Protege contra CSRF.</td></tr>
+  <tr><td><b>Secure</b></td><td>La cookie solo viaja por HTTPS (activo en Render).</td></tr>
+  <tr><td><b>XSS</b></td><td>Ataque que inyecta JavaScript en la página para robar datos (como un token en localStorage).</td></tr>
+  <tr><td><b>CSRF</b></td><td>Ataque donde otro sitio hace que tu navegador envíe una petición usando tu cookie.</td></tr>
+  <tr><td><b>CORS</b></td><td>Regla del navegador que limita qué orígenes pueden llamar a la API. Permitimos solo el de React.</td></tr>
+  <tr><td><b>Helmet / CSP</b></td><td>Encabezados HTTP de seguridad. La CSP (política de contenido) dice de dónde se pueden cargar scripts e imágenes.</td></tr>
+  <tr><td><b>Rate limit</b></td><td>Límite de peticiones por IP: frena ataques de fuerza bruta al login.</td></tr>
+  <tr><td><b>OWASP</b></td><td>Organización que publica buenas prácticas de seguridad; seguimos su <i>Authentication Cheat Sheet</i>.</td></tr>
+</table>
+<h2>3.6 Frontend</h2>
+<table>
+  <tr><th style="width:24%">Concepto</th><th>Explicación</th></tr>
+  <tr><td><b>React</b></td><td>Librería para construir la interfaz con <b>componentes</b> (funciones que devuelven JSX).</td></tr>
+  <tr><td><b>JSX</b></td><td>Sintaxis parecida a HTML dentro de JavaScript.</td></tr>
+  <tr><td><b>Hook</b></td><td>Funciones como <code>useState</code>, <code>useEffect</code> que dan estado y efectos a los componentes.</td></tr>
+  <tr><td><b>Vite</b></td><td>Herramienta que levanta el servidor de desarrollo y compila React para producción (<code>dist/</code>).</td></tr>
+  <tr><td><b>React Router</b></td><td>Maneja las rutas de la interfaz: <code>/</code>, <code>/login</code>, <code>/product/:id</code>.</td></tr>
+  <tr><td><b>Zustand</b></td><td>Almacén de estado global (catálogo, formulario, sesión) compartido entre componentes.</td></tr>
+  <tr><td><b>Axios</b></td><td>Cliente HTTP para llamar a la API.</td></tr>
+  <tr><td><b>Tailwind / DaisyUI</b></td><td>Estilos con clases utilitarias; DaisyUI añade componentes (<code>btn</code>, <code>card</code>, <code>modal</code>).</td></tr>
+  <tr><td><b>Proxy de Vite</b></td><td>En desarrollo, Vite reenvía <code>/api</code> a <code>localhost:3000</code>; así el navegador lo ve como el mismo origen.</td></tr>
+</table>
+<h2>3.7 Proceso y herramientas</h2>
+<table>
+  <tr><th style="width:24%">Concepto</th><th>Explicación</th></tr>
+  <tr><td><b>Historia de usuario</b></td><td>“Como <i>rol</i>, quiero <i>acción</i> para <i>beneficio</i>”. Cada una con <b>criterios de aceptación</b> comprobables.</td></tr>
+  <tr><td><b>Kanban / tablero</b></td><td>Columnas que muestran el estado de cada historia.</td></tr>
+  <tr><td><b>Git</b></td><td>Control de versiones: guarda la historia de cambios en <b>commits</b>.</td></tr>
+  <tr><td><b>Rama</b></td><td>Línea de trabajo separada (<code>feature/HU02-dar-de-alta</code>) para no romper <code>main</code>.</td></tr>
+  <tr><td><b>Pull request (PR)</b></td><td>Solicitud para integrar una rama en <code>main</code>; permite revisión y aprobación.</td></tr>
+  <tr><td><b>Merge</b></td><td>Integrar los cambios de una rama en otra.</td></tr>
+  <tr><td><b>Etiqueta (tag)</b></td><td>Nombre fijo a un commit: <code>u4-j3</code> marca la versión liberada en la jornada 3.</td></tr>
+  <tr><td><b>Render</b></td><td>Plataforma en la nube que ejecuta nuestro servidor y da una URL pública con HTTPS.</td></tr>
+  <tr><td><b>Postman</b></td><td>Programa para enviar peticiones HTTP a mano y ver la respuesta.</td></tr>
+  <tr><td><b>Jest / Supertest</b></td><td>Jest corre pruebas; Supertest hace peticiones HTTP a la app Express dentro de la prueba.</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>4. Arquitectura: cómo se conectan las piezas</h1>
+<div class="lane">
+  <div>Navegador<small>usuario</small></div><div class="a">→</div>
+  <div>React<small>vistas + Zustand</small></div><div class="a">→</div>
+  <div>Axios<small>HTTP /api</small></div><div class="a">→</div>
+  <div>Express<small>middlewares + controladores</small></div><div class="a">→</div>
+  <div>Neon<small>PostgreSQL</small></div>
+</div>
+<h2>En desarrollo (local)</h2>
+<ul>
+  <li>React corre con Vite en <code>http://localhost:5173</code>.</li>
+  <li>Express corre en <code>http://localhost:3000</code>.</li>
+  <li>React pide <code>/api/products</code>; el <b>proxy de Vite</b> lo reenvía a <code>localhost:3000</code>. Para el navegador es el mismo origen, por eso la cookie de sesión funciona.</li>
+  <li>La base siempre es la de Neon (en la nube).</li>
+</ul>
+<h2>En producción (Render)</h2>
+<ul>
+  <li>Un solo servicio: Express sirve la <b>API</b> en <code>/api/*</code> y la <b>compilación de React</b> (<code>frontend/dist</code>) en todas las demás rutas.</li>
+  <li>Una sola URL: <code>https://catalogo-pern.onrender.com</code>. Mismo origen ⇒ cookie <code>SameSite=Strict</code> funciona y no se necesita CORS.</li>
+  <li>HTTPS lo pone Render; la cookie lleva <code>Secure</code>.</li>
+</ul>
+<h2>Formato de respuesta (contrato)</h2>
+<pre>// Éxito
+{ "success": true, "data": { "id": 3, "name": "Teclado", "price": 1499, "image": "https://...", "created_at": "..." } }
+// Lista (vacía = [])
+{ "success": true, "data": [ ... ] }
+// Error de validación
+{ "success": false, "message": "Datos inválidos", "errors": { "price": "El precio debe ser mayor que 0" } }
+// Otros errores
+{ "success": false, "message": "Producto no encontrado" }</pre>
+<div class="tip"><p>Respuesta lista para exposición: “Usamos siempre la misma forma de respuesta, <code>success</code> y <code>data</code>, para que el frontend lea igual cualquier endpoint y sepa si mostrar datos o errores.”</p></div>
+
+<div class="salto"></div>
+<h1>5. Estructura de carpetas: qué hace cada archivo</h1>
+<div class="tree">catalogo-pern/
+├── package.json          ← scripts raíz: build (compila todo) y start (arranca Express) para Render
+├── render.yaml           ← Blueprint de Render: cómo publicar el servicio
+├── README.md             ← instrucciones reproducibles
+├── .gitignore            ← node_modules, .env, dist, .vite
+├── backend/
+│   ├── package.json      ← dependencias y scripts: dev, start, test
+│   ├── .env.example      ← plantilla de variables (sin secretos)
+│   ├── db/
+│   │   ├── schema.sql    ← tabla products
+│   │   ├── users.sql     ← tabla users (roles)
+│   │   ├── seed.sql      ← 2 productos de ejemplo
+│   │   ├── empty.sql     ← vacía products (probar estado vacío)
+│   │   ├── run-sql.js    ← ejecuta un .sql contra Neon desde la terminal
+│   │   └── seed-users.js ← crea cuentas admin y usuario con bcrypt
+│   ├── src/
+│   │   ├── server.js     ← solo arranca: app.listen(PORT)
+│   │   ├── app.js        ← configura Express: middlewares, rutas, errores
+│   │   ├── config/db.js  ← conexión a Neon (sql`...`)
+│   │   ├── config/auth.js← secreto JWT, duración, opciones de la cookie
+│   │   ├── dto/productDto.js ← esquemas Zod de producto e id; DTO de salida
+│   │   ├── dto/authDto.js    ← esquema Zod del login; DTO de usuario
+│   │   ├── middleware/validate.js ← aplica un esquema Zod → 400
+│   │   ├── middleware/auth.js     ← requireAuth (401) y requireRole (403)
+│   │   ├── routes/productRoutes.js← rutas de productos
+│   │   ├── routes/authRoutes.js   ← rutas de login con límite de intentos
+│   │   ├── controllers/productController.js ← CRUD
+│   │   └── controllers/authController.js    ← login, logout, me
+│   └── tests/            ← 6 archivos de prueba + setup.js + helpers.js
+└── frontend/
+    ├── index.html, vite.config.js (proxy /api), .env.example
+    └── src/
+        ├── main.jsx      ← monta React con BrowserRouter
+        ├── App.jsx       ← rutas y verificación inicial de sesión
+        ├── index.css     ← Tailwind + DaisyUI
+        ├── lib/api.js    ← instancia de Axios y lector de errores
+        ├── store/useProductStore.js ← estado del catálogo y acciones CRUD
+        ├── store/useAuthStore.js    ← estado de la sesión
+        ├── pages/HomePage.jsx, ProductPage.jsx, LoginPage.jsx
+        └── components/Navbar, ProductCard, ProductForm,
+                       AddProductModal, ConfirmDeleteModal</div>
+<div class="note"><p><b>¿Por qué separar <code>app.js</code> de <code>server.js</code>?</b> <code>app.js</code> exporta la aplicación sin abrir un puerto; así Supertest la puede probar directamente. <code>server.js</code> solo hace <code>app.listen</code>.</p></div>
+
+<div class="salto"></div>
+<h1>6. Base de datos (PostgreSQL en Neon)</h1>
+<h2>6.1 Tabla products</h2>
+<pre><span class="k">CREATE TABLE IF NOT EXISTS</span> products (
+  id          <span class="k">SERIAL PRIMARY KEY</span>,                                   <span class="c">-- 1, 2, 3... automático</span>
+  name        VARCHAR(255)   <span class="k">NOT NULL CHECK</span> (length(trim(name)) &gt; 0),  <span class="c">-- no vacío ni solo espacios</span>
+  price       NUMERIC(10, 2) <span class="k">NOT NULL CHECK</span> (price &gt; 0),               <span class="c">-- exacto, 2 decimales, positivo</span>
+  image       VARCHAR(500)   <span class="k">NOT NULL</span>,                                 <span class="c">-- URL de la imagen</span>
+  created_at  TIMESTAMP      <span class="k">NOT NULL DEFAULT</span> CURRENT_TIMESTAMP         <span class="c">-- fecha de alta</span>
+);</pre>
+<ul>
+  <li><b>NUMERIC(10,2)</b> y no <code>FLOAT</code>: el dinero debe ser exacto; los flotantes tienen errores de redondeo. Hasta 10 dígitos, 2 decimales.</li>
+  <li><b>IF NOT EXISTS</b>: el script se puede correr varias veces sin error.</li>
+  <li>PostgreSQL devuelve <code>NUMERIC</code> como texto (<code>"899.00"</code>); el DTO de salida lo convierte a número.</li>
+</ul>
+<h2>6.2 Tabla users</h2>
+<pre><span class="k">CREATE TABLE IF NOT EXISTS</span> users (
+  id             <span class="k">SERIAL PRIMARY KEY</span>,
+  name           VARCHAR(100) <span class="k">NOT NULL</span>,
+  email          VARCHAR(255) <span class="k">NOT NULL UNIQUE</span>,                   <span class="c">-- no se repite</span>
+  password_hash  VARCHAR(100) <span class="k">NOT NULL</span>,                          <span class="c">-- bcrypt, nunca texto plano</span>
+  role           VARCHAR(20)  <span class="k">NOT NULL DEFAULT</span> 'usuario'
+                 <span class="k">CHECK</span> (role <span class="k">IN</span> ('admin', 'usuario')),          <span class="c">-- solo dos roles</span>
+  created_at     TIMESTAMP    <span class="k">NOT NULL DEFAULT</span> CURRENT_TIMESTAMP
+);</pre>
+<h2>6.3 Scripts de la carpeta db/</h2>
+<table>
+  <tr><th style="width:22%">Archivo</th><th>Qué hace</th></tr>
+  <tr><td><code>seed.sql</code></td><td>Inserta 2 productos de ejemplo (Audífonos inalámbricos y Reloj inteligente).</td></tr>
+  <tr><td><code>empty.sql</code></td><td><code>TRUNCATE TABLE products RESTART IDENTITY</code>: vacía la tabla y reinicia el contador de IDs. Sirve para demostrar el estado vacío.</td></tr>
+  <tr><td><code>run-sql.js</code></td><td>Lee un archivo .sql, lo separa por <code>;</code> y ejecuta cada sentencia en Neon. Al final imprime los productos. Uso: <code>node db/run-sql.js db/schema.sql</code>.</td></tr>
+  <tr><td><code>seed-users.js</code></td><td>Lee <code>ADMIN_EMAIL/PASSWORD</code> y <code>USER_EMAIL/PASSWORD</code> de <code>.env</code>, exige 12+ caracteres, calcula el hash bcrypt (costo 12) y hace <code>INSERT … ON CONFLICT (email) DO UPDATE</code> (si ya existe, la actualiza).</td></tr>
+</table>
+<h2>6.4 Conexión: config/db.js</h2>
+<pre><span class="k">import</span> { neon } <span class="k">from</span> <span class="s">"@neondatabase/serverless"</span>;
+<span class="k">export const</span> sql = neon(process.env.DATABASE_URL);
+<span class="c">// Uso: await sql`SELECT * FROM products WHERE id = ${id}`  →  "... WHERE id = $1", [id]</span></pre>
+<div class="note"><p><b>¿Cómo es parametrizada si parece concatenación?</b> <code>sql`...`</code> es una <i>tagged template</i>: JavaScript le pasa a la función el texto partido en pedazos y los valores <b>por separado</b>. La librería envía a PostgreSQL <code>WHERE id = $1</code> y el valor aparte. Nunca se pegan como texto. Las pruebas lo comprueban revisando los argumentos que recibe <code>sql</code>.</p></div>
+<div class="warn"><p>No digas que usamos un ORM (como Prisma o Sequelize). Usamos <b>SQL directo</b> con consultas parametrizadas.</p></div>
+
+<div class="salto"></div>
+<h1>7. Backend (Node.js + Express)</h1>
+<h2>7.1 app.js: el orden importa</h2>
+<pre>app.use(express.json());         <span class="c">// 1. convierte el cuerpo JSON en req.body</span>
+app.use(cookieParser());         <span class="c">// 2. convierte las cookies en req.cookies (para el token)</span>
+app.use(cors({ origin: CLIENT_URL, credentials: <span class="k">true</span> }));  <span class="c">// 3. solo React puede llamar, con cookies</span>
+app.use(helmet({ contentSecurityPolicy: { ... <span class="s">"img-src"</span>: [<span class="s">"'self'"</span>, <span class="s">"data:"</span>, <span class="s">"https:"</span>] } }));  <span class="c">// 4. encabezados de seguridad</span>
+app.use(morgan(<span class="s">"dev"</span>));             <span class="c">// 5. bitácora: método, ruta, código, tiempo</span>
+app.use(<span class="s">"/api/auth"</span>, authRoutes);
+app.use(<span class="s">"/api/products"</span>, productRoutes);
+app.use(<span class="s">"/api"</span>, 404);                <span class="c">// API inexistente</span>
+<span class="k">if</span> (isProd) { express.static(dist); app.get(<span class="s">"*"</span>, index.html) }  <span class="c">// producción: sirve React</span>
+app.use(manejadorDeErrores);      <span class="c">// JSON mal formado → 400; otro error → 500</span></pre>
+<ul>
+  <li><b>helmet con CSP:</b> por defecto la CSP bloquearía imágenes de otros dominios; permitimos <code>https:</code> porque las imágenes de los productos son URLs externas (Unsplash).</li>
+  <li><b>trust proxy</b> en producción: Render pone un proxy HTTPS delante; sin esto Express no sabría que la conexión es segura ni la IP real (necesaria para el límite de intentos).</li>
+  <li><b>morgan</b> se desactiva en pruebas para que la salida quede limpia.</li>
+  <li>El <b>manejador de errores</b> tiene 4 parámetros <code>(err, req, res, next)</code>; así Express sabe que es de errores.</li>
+</ul>
+<h2>7.2 Rutas de productos (productRoutes.js)</h2>
+<pre><span class="k">const</span> soloAdmin = [requireAuth, requireRole(<span class="s">"admin"</span>)];
+router.get(<span class="s">"/"</span>, getProducts);                                                    <span class="c">// público</span>
+router.get(<span class="s">"/:id"</span>, validate(idParamSchema, <span class="s">"params"</span>), getProduct);                <span class="c">// público</span>
+router.post(<span class="s">"/"</span>, ...soloAdmin, validate(productInputSchema), createProduct);
+router.put(<span class="s">"/:id"</span>, ...soloAdmin, validate(idParamSchema, <span class="s">"params"</span>), validate(productInputSchema), updateProduct);
+router.delete(<span class="s">"/:id"</span>, ...soloAdmin, validate(idParamSchema, <span class="s">"params"</span>), deleteProduct);</pre>
+<p><b>Orden de los filtros:</b> identidad (401) → permiso (403) → datos (400) → controlador. Si alguien sin sesión manda datos inválidos, recibe 401 y no 400: no le damos información sobre las reglas de validación a quien no tiene acceso.</p>
+<h2>7.3 Controlador de productos</h2>
+<table>
+  <tr><th style="width:18%">Función</th><th style="width:34%">SQL</th><th>Respuestas</th></tr>
+  <tr><td><code>getProducts</code></td><td><code>SELECT … ORDER BY created_at DESC, id DESC</code></td><td>200 con la lista (más nuevos primero); 500</td></tr>
+  <tr><td><code>getProduct</code></td><td><code>SELECT … WHERE id = ${id}</code></td><td>200 · 404 si no hay fila · 500</td></tr>
+  <tr><td><code>createProduct</code></td><td><code>INSERT … VALUES (${name}, ${price}, ${image}) RETURNING …</code></td><td>201 con el producto creado · 500</td></tr>
+  <tr><td><code>updateProduct</code></td><td><code>UPDATE … SET name, price, image WHERE id RETURNING …</code></td><td>200 · 404 · 500</td></tr>
+  <tr><td><code>deleteProduct</code></td><td><code>DELETE FROM products WHERE id RETURNING …</code></td><td>200 con el eliminado · 404 · 500</td></tr>
+</table>
+<pre><span class="k">export const</span> updateProduct = <span class="k">async</span> (req, res) =&gt; {
+  <span class="k">const</span> { id } = req.validated.params;              <span class="c">// ya validado: entero positivo</span>
+  <span class="k">const</span> { name, price, image } = req.validated.body; <span class="c">// ya validado y limpio</span>
+  <span class="k">try</span> {
+    <span class="k">const</span> [product] = <span class="k">await</span> sql`UPDATE products SET name=${name}, price=${price}, image=${image}
+                              WHERE id=${id} RETURNING id, name, price, image, created_at`;
+    <span class="k">if</span> (!product) <span class="k">return</span> notFound(res);           <span class="c">// ninguna fila afectada → 404</span>
+    res.status(<span class="s">200</span>).json({ success: <span class="k">true</span>, data: toProductDTO(product) });
+  } <span class="k">catch</span> (error) { serverError(res, <span class="s">"updateProduct"</span>, error); }  <span class="c">// → 500 genérico</span>
+};</pre>
+<div class="note"><p><b>¿Cómo sabemos que el ID no existe?</b> Por <code>RETURNING</code>: si el <code>UPDATE</code> o <code>DELETE</code> no encontró la fila, devuelve un arreglo vacío; <code>product</code> queda <code>undefined</code> y respondemos 404.</p><p><b>¿Por qué el 500 dice solo “Error interno”?</b> Para no revelar detalles internos (nombres de tablas, errores de la base). El detalle se escribe en la consola del servidor.</p></div>
+<h2>7.4 PUT vs PATCH</h2>
+<p>Usamos <b>PUT</b>: se envía el <b>formulario completo</b> (nombre, precio e imagen) y reemplaza los tres valores. Por eso un PUT con solo el nombre responde 400 (“faltan price e image”). PATCH sería para cambios parciales; la práctica pedía formulario completo.</p>
+
+<div class="salto"></div>
+<h1>8. Validación con Zod y el DTO</h1>
+<h2>8.1 Esquema de entrada de producto</h2>
+<pre><span class="k">export const</span> productInputSchema = z.object({
+  name: z.string().trim().min(1, <span class="s">"El nombre no puede estar vacío"</span>).max(255),
+  price: z.preprocess(toNumber, z.number().finite().positive(<span class="s">"El precio debe ser mayor que 0"</span>).max(99999999.99)),
+  image: z.string().trim().url(<span class="s">"La imagen debe ser una URL válida"</span>).max(500)
+           .refine((u) =&gt; /^https?:\/\//i.test(u), <span class="s">"La URL debe iniciar con http:// o https://"</span>),
+}).strict();</pre>
+<table>
+  <tr><th style="width:22%">Regla</th><th>Para qué</th></tr>
+  <tr><td><code>.trim()</code></td><td>Quita espacios al inicio y al final: <code>"  Teclado  "</code> se guarda como <code>"Teclado"</code>; <code>"   "</code> queda vacío y falla.</td></tr>
+  <tr><td><code>preprocess(toNumber)</code></td><td>Acepta <code>650</code> o <code>"650"</code> (los formularios envían texto), pero <b>no</b> convierte <code>""</code>, <code>null</code> o <code>true</code> en 0/1 por accidente.</td></tr>
+  <tr><td><code>.positive()</code></td><td>Rechaza 0 y negativos.</td></tr>
+  <tr><td><code>.max(99999999.99)</code></td><td>Cabe en <code>NUMERIC(10,2)</code>.</td></tr>
+  <tr><td><code>.url()</code> + <code>refine</code></td><td>Debe ser URL y empezar con http/https (rechaza <code>ftp://</code> o <code>javascript:</code>).</td></tr>
+  <tr><td><code>.strict()</code></td><td>Campos extra (por ejemplo <code>id</code> o <code>role</code>) se rechazan con 400. Evita que alguien intente mandar datos que no deberían entrar.</td></tr>
+</table>
+<h2>8.2 Esquema del parámetro :id</h2>
+<p><code>idParamSchema</code> exige un <b>entero positivo</b> dentro del rango de PostgreSQL. <code>/api/products/abc</code>, <code>/0</code>, <code>/-3</code> o <code>/1.5</code> responden 400 sin tocar la base.</p>
+<h2>8.3 Middleware validate</h2>
+<pre><span class="k">export const</span> validate = (schema, source = <span class="s">"body"</span>) =&gt; (req, res, next) =&gt; {
+  <span class="k">const</span> result = schema.safeParse(req[source] ?? {});
+  <span class="k">if</span> (!result.success) {                         <span class="c">// junta un mensaje por campo</span>
+    <span class="k">return</span> res.status(<span class="s">400</span>).json({ success: <span class="k">false</span>, message: <span class="s">"Datos inválidos"</span>, errors });
+  }
+  req.validated = { ...req.validated, [source]: result.data };  <span class="c">// datos limpios para el controlador</span>
+  next();
+};</pre>
+<p>Es una <b>función que devuelve un middleware</b> (fábrica): se reutiliza para body o params y con cualquier esquema. El controlador lee <code>req.validated</code>, nunca <code>req.body</code> crudo.</p>
+<h2>8.4 DTO de salida</h2>
+<pre><span class="k">export const</span> toProductDTO = (row) =&gt; ({ id: row.id, name: row.name, price: Number(row.price), image: row.image, created_at: row.created_at });
+<span class="k">export const</span> toUserDTO = (u) =&gt; ({ id: u.id, name: u.name, email: u.email, role: u.role });  <span class="c">// nunca password_hash</span></pre>
+<h2>8.5 Dos capas de defensa</h2>
+<p>Zod en la API (mensajes claros por campo) + <code>CHECK</code> en PostgreSQL (si algo saltara la API, la base igual rechaza precios ≤ 0 o nombres vacíos).</p>
+<figure><figure style="margin:4px 0 8px"><img class="fig" style="width:70%" src="assets/hu02_react_errores.jpg"><p class="cap">Datos inválidos en el formulario: la API responde 400 y React muestra el error de cada campo.</p></figure></figure>
+
+<div class="salto"></div>
+<h1>9. Login, roles y permisos (INV01)</h1>
+<h2>9.1 Investigación: ¿cómo guardar la sesión?</h2>
+<table>
+  <tr><th style="width:24%">Opción</th><th>Ventaja</th><th>Riesgo</th><th style="width:12%">Decisión</th></tr>
+  <tr><td>JWT en localStorage</td><td>Muy simple, común en tutoriales</td><td>Un script inyectado (XSS) puede leerlo y robar la sesión</td><td>Descartada</td></tr>
+  <tr><td>Sesión en servidor</td><td>Se puede revocar al instante</td><td>Hay que guardar sesiones en una tabla o Redis</td><td>Descartada</td></tr>
+  <tr><td><b>JWT en cookie httpOnly</b></td><td>JavaScript no la lee; la API no guarda estado</td><td>CSRF, mitigado con SameSite=Strict y mismo origen</td><td class="ok">Elegida</td></tr>
+</table>
+<h2>9.2 Matriz de permisos</h2>
+<table>
+  <tr><th style="width:34%">Acción</th><th>Visitante</th><th>usuario</th><th>admin</th></tr>
+  <tr><td>Ver catálogo / producto (GET)</td><td class="ok">200</td><td class="ok">200</td><td class="ok">200</td></tr>
+  <tr><td>Dar de alta (POST)</td><td style="color:var(--rojo)">401</td><td style="color:var(--rojo)">403</td><td class="ok">201</td></tr>
+  <tr><td>Editar (PUT)</td><td style="color:var(--rojo)">401</td><td style="color:var(--rojo)">403</td><td class="ok">200</td></tr>
+  <tr><td>Eliminar (DELETE)</td><td style="color:var(--rojo)">401</td><td style="color:var(--rojo)">403</td><td class="ok">200</td></tr>
+</table>
+<h2>9.3 Flujo de inicio de sesión, paso a paso</h2>
+<ol>
+  <li>El usuario escribe correo y contraseña en <code>/login</code>. React llama <code>POST /api/auth/login</code>.</li>
+  <li><code>express-rate-limit</code> cuenta el intento (máximo 10 por IP cada 15 min → 429).</li>
+  <li>Zod valida el DTO: correo válido (se pasa a minúsculas y sin espacios) y contraseña de 1 a 128 caracteres → si no, 400.</li>
+  <li>Se busca el usuario: <code>SELECT … FROM users WHERE email = ${email}</code> (parametrizada).</li>
+  <li><code>bcrypt.compare(contraseña, hash)</code>. Si el correo no existe se compara contra un <b>hash de relleno</b> para que la respuesta tarde lo mismo.</li>
+  <li>Si falla: 401 “Correo o contraseña incorrectos” (mismo mensaje en ambos casos, no revela qué correos existen).</li>
+  <li>Si es correcto: se firma un JWT con <code>sub</code> (id), nombre, correo y <b>rol</b>, válido 2 horas, algoritmo HS256 con <code>JWT_SECRET</code>.</li>
+  <li>Se manda en <code>Set-Cookie: token=…; HttpOnly; SameSite=Strict; Secure; Max-Age=7200</code>. El cuerpo solo trae los datos públicos del usuario.</li>
+  <li>React guarda esos datos en <code>useAuthStore</code> y muestra la insignia del rol.</li>
+  <li>En cada petición siguiente el navegador manda la cookie solo; <code>requireAuth</code> verifica firma y expiración, y <code>requireRole</code> revisa el rol.</li>
+</ol>
+<h2>9.4 Middleware de identidad y permiso</h2>
+<pre><span class="k">export const</span> requireAuth = (req, res, next) =&gt; {
+  <span class="k">const</span> token = req.cookies?.token;
+  <span class="k">if</span> (!token) <span class="k">return</span> res.status(<span class="s">401</span>).json({ message: <span class="s">"Inicia sesión para continuar"</span> });
+  <span class="k">try</span> {
+    <span class="k">const</span> p = jwt.verify(token, JWT_SECRET, { algorithms: [<span class="s">"HS256"</span>] }); <span class="c">// firma + expiración</span>
+    req.user = { id: Number(p.sub), name: p.name, email: p.email, role: p.role };
+    next();
+  } <span class="k">catch</span> { <span class="k">return</span> res.status(<span class="s">401</span>).json({ message: <span class="s">"Tu sesión expiró o no es válida"</span> }); }
+};
+<span class="k">export const</span> requireRole = (...roles) =&gt; (req, res, next) =&gt;
+  roles.includes(req.user?.role) ? next() : res.status(<span class="s">403</span>).json({ message: <span class="s">"No tienes permiso para esta acción"</span> });</pre>
+<div class="note"><p><b>¿Por qué fijar <code>algorithms: ["HS256"]</code>?</b> Para que nadie pueda mandar un token con algoritmo <code>none</code> (sin firma) o distinto y que sea aceptado.</p><p><b>¿Qué pasa si alguien edita el token y cambia su rol a admin?</b> La firma deja de coincidir y <code>jwt.verify</code> falla → 401. Hay una prueba de “token alterado”.</p></div>
+<h2>9.5 Endpoints de autenticación</h2>
+<table>
+  <tr><th style="width:30%">Endpoint</th><th>Qué hace</th></tr>
+  <tr><td><code>POST /api/auth/login</code></td><td>Valida, compara contraseña, emite cookie. 200 / 400 / 401 / 429.</td></tr>
+  <tr><td><code>POST /api/auth/logout</code></td><td>Borra la cookie (<code>clearCookie</code>). 200.</td></tr>
+  <tr><td><code>GET /api/auth/me</code></td><td>Devuelve el usuario de la sesión actual. Lo usa React al abrir la app. 200 / 401.</td></tr>
+</table>
+<h2>9.6 Recomendaciones de OWASP aplicadas</h2>
+<ul>
+  <li>Hash lento con sal (bcrypt, costo 12) — nunca texto plano.</li>
+  <li>Mensajes genéricos al fallar y tiempo de respuesta parejo.</li>
+  <li>Límite de intentos contra fuerza bruta.</li>
+  <li>Cookies <code>HttpOnly</code>, <code>SameSite=Strict</code>, <code>Secure</code>, con expiración.</li>
+  <li>Validar la entrada del login con Zod.</li>
+  <li>Secretos fuera del código (<code>.env</code> y panel de Render).</li>
+  <li><b>Autorizar en el servidor</b>: ocultar botones en React es solo comodidad.</li>
+</ul>
+<div class="warn"><p><b>Si preguntan “¿y si quito el <code>hidden</code> del botón con F12?”:</b> el botón aparece, pero la petición llega a la API sin sesión de admin y recibe 401 o 403. Quien decide es el servidor.</p></div>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/login_error.jpg"><p class="cap">Login fallido: mensaje genérico.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/publica_usuario.jpg"><p class="cap">Rol usuario: sin botones de escritura.</p></figure></div>
+</div>
+<h2>9.7 Cuentas de prueba</h2>
+<table>
+  <tr><th style="width:20%">Rol</th><th style="width:36%">Correo</th><th>Contraseña</th></tr>
+  <tr><td>admin</td><td><code>admin@catalogo.test</code></td><td><code>ADMIN_PASSWORD</code> en <code>backend/.env</code></td></tr>
+  <tr><td>usuario</td><td><code>consulta@catalogo.test</code></td><td><code>USER_PASSWORD</code> en <code>backend/.env</code></td></tr>
+</table>
+<p>Las contraseñas no están en el repositorio ni en los reportes: se comparten por un medio privado.</p>
+
+<div class="salto"></div>
+<h1>10. Frontend (React + Vite)</h1>
+<h2>10.1 Arranque</h2>
+<ul>
+  <li><code>index.html</code> tiene un <code>&lt;div id="root"&gt;</code>; <code>main.jsx</code> monta ahí <code>&lt;App/&gt;</code> dentro de <code>&lt;BrowserRouter&gt;</code>.</li>
+  <li><code>App.jsx</code> al montarse llama <code>fetchMe()</code> (¿hay sesión?) y define las rutas: <code>/</code> catálogo, <code>/login</code>, <code>/product/:id</code>. También pone el <code>&lt;Toaster/&gt;</code> de notificaciones.</li>
+  <li><code>vite.config.js</code>: plugins de React y Tailwind, y <code>proxy: { "/api": "http://localhost:3000" }</code>.</li>
+  <li><code>lib/api.js</code>: instancia de Axios con <code>baseURL</code> vacía (mismo origen) y <code>parseApiError</code>, que saca <code>status</code>, <code>message</code> y <code>errors</code> de una respuesta de error.</li>
+</ul>
+<h2>10.2 Estado global con Zustand</h2>
+<table>
+  <tr><th style="width:28%">Store / campo</th><th>Para qué</th></tr>
+  <tr><td><code>products, loading, error</code></td><td>Lista del catálogo y estados de carga/error</td></tr>
+  <tr><td><code>fetchProducts()</code></td><td><code>GET /api/products</code> y guarda <code>res.data.data</code></td></tr>
+  <tr><td><code>formData, formErrors, addProduct()</code></td><td>Formulario de alta. Con 201 agrega el producto al inicio y limpia; con 400 guarda los errores por campo</td></tr>
+  <tr><td><code>currentProduct</code></td><td><b>Último dato confirmado</b> por la API en la pantalla de edición</td></tr>
+  <tr><td><code>editForm, editErrors, updateProduct()</code></td><td>Lo que el usuario escribe. Solo con 200 se actualizan <code>currentProduct</code> y la lista</td></tr>
+  <tr><td><code>toDelete, deleteProduct()</code></td><td>Producto pendiente de confirmar; con 200 (o 404) se quita de la lista</td></tr>
+  <tr><td><code>useAuthStore: user, checking</code></td><td>Datos públicos del usuario (nunca el token) y si se está verificando la sesión</td></tr>
+  <tr><td><code>login(), logout(), fetchMe()</code></td><td>Llaman a <code>/api/auth/*</code></td></tr>
+  <tr><td><code>useIsAdmin()</code></td><td><code>true</code> si el rol es admin; decide qué botones se muestran</td></tr>
+</table>
+<div class="note"><p><b>¿Cómo se conserva el último dato confirmado (HU03)?</b> Hay dos copias: <code>currentProduct</code> (lo guardado) y <code>editForm</code> (lo que se escribe). El <code>catch</code> de <code>updateProduct</code> solo guarda los errores; no toca <code>currentProduct</code> ni <code>products</code>. Si la edición falla, la tarjeta y el catálogo siguen mostrando lo último que confirmó la API.</p></div>
+<h2>10.3 Páginas y componentes</h2>
+<table>
+  <tr><th style="width:26%">Archivo</th><th>Qué hace</th></tr>
+  <tr><td><code>HomePage.jsx</code></td><td>Carga el catálogo al montar. Muestra spinner, error, <b>estado vacío</b> o la cuadrícula de tarjetas. Botón Agregar solo para admin.</td></tr>
+  <tr><td><code>ProductCard.jsx</code></td><td>Imagen, nombre, precio en pesos (<code>Intl.NumberFormat("es-MX")</code>) y, si es admin, Editar y Eliminar.</td></tr>
+  <tr><td><code>ProductForm.jsx</code></td><td>Formulario <b>reutilizado</b> en alta y edición. Muestra el error de la API bajo cada campo. Usa <code>noValidate</code>: la fuente de verdad es la API.</td></tr>
+  <tr><td><code>AddProductModal.jsx</code></td><td>Ventana modal (<code>&lt;dialog&gt;</code> de DaisyUI) para dar de alta.</td></tr>
+  <tr><td><code>ProductPage.jsx</code></td><td><code>/product/:id</code>: a la izquierda el último dato guardado, a la derecha el formulario. Si no es admin, “Solo lectura”. Si el ID no existe, “Producto no encontrado”.</td></tr>
+  <tr><td><code>ConfirmDeleteModal.jsx</code></td><td>“¿Eliminar producto?” con Cancelar (no envía nada) y Eliminar.</td></tr>
+  <tr><td><code>LoginPage.jsx</code></td><td>Correo y contraseña; muestra el mensaje genérico de error; si ya hay sesión redirige a <code>/</code>.</td></tr>
+  <tr><td><code>Navbar.jsx</code></td><td>Nombre del usuario, insignia del rol y Salir; o el botón Iniciar sesión.</td></tr>
+</table>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/fig2_react_vacio.jpg"><p class="cap">Estado vacío (HU01): 200 con <code>data: []</code>.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/hu03_react_error.jpg"><p class="cap">Edición fallida: error visible y se conserva el último dato.</p></figure></div>
+</div>
+
+<div class="salto"></div>
+<h1>11. Recorridos completos paso a paso</h1>
+<h2>11.1 Consultar el catálogo (HU01)</h2>
+<ol>
+  <li><code>HomePage</code> se monta; <code>useEffect</code> llama <code>fetchProducts()</code> y <code>loading = true</code>.</li>
+  <li>Axios: <code>GET /api/products</code> (en local pasa por el proxy de Vite).</li>
+  <li>Express aplica <code>express.json</code>, <code>cookieParser</code>, <code>cors</code>, <code>helmet</code> y <code>morgan</code>. La ruta GET es pública: va directo a <code>getProducts</code>.</li>
+  <li><code>SELECT … ORDER BY created_at DESC</code> en Neon.</li>
+  <li>200 <code>{ success: true, data: [...] }</code>; cada fila pasa por <code>toProductDTO</code>.</li>
+  <li>Zustand guarda la lista; React pinta una tarjeta por producto, o el mensaje de catálogo vacío.</li>
+</ol>
+<h2>11.2 Dar de alta (HU02)</h2>
+<ol>
+  <li>El admin abre el modal, llena el formulario y da Registrar: <code>POST /api/products</code>, con la cookie.</li>
+  <li><code>requireAuth</code> (¿token válido?), <code>requireRole("admin")</code> y <code>validate(productInputSchema)</code>.</li>
+  <li><code>INSERT … RETURNING</code> y 201 con el producto. React lo agrega al inicio y avisa “Producto registrado”.</li>
+  <li>Si el precio es −50, Zod corta en <code>validate</code>: 400 con <code>errors.price</code>. No se ejecuta SQL; no se crea nada.</li>
+</ol>
+<h2>11.3 Editar (HU03)</h2>
+<ol>
+  <li>Editar abre <code>/product/3</code>; <code>GET /api/products/3</code> llena <code>currentProduct</code> y <code>editForm</code>.</li>
+  <li>Guardar envía <code>PUT /api/products/3</code> con el formulario completo; pasa los filtros; <code>UPDATE … RETURNING</code>.</li>
+  <li>Con 200 se actualizan la tarjeta y la lista. Con 400, 404 o 500 se muestra el error y <b>no</b> se toca lo guardado.</li>
+</ol>
+<h2>11.4 Eliminar (HU04)</h2>
+<ol>
+  <li>Eliminar guarda el producto en <code>toDelete</code> y abre la confirmación. <b>Cancelar</b> limpia <code>toDelete</code> sin enviar petición.</li>
+  <li><b>Eliminar</b> envía <code>DELETE /api/products/4</code>; filtros; <code>DELETE … RETURNING</code>; 200; se quita de la lista.</li>
+  <li>Si otro ya lo había borrado: 404; también se quita de la vista para que coincida con la base y se avisa “El producto ya no existía”.</li>
+</ol>
+<h2>11.5 Iniciar sesión (INV01)</h2>
+<p>Ver la sección 9.3. Al cargar la app, <code>fetchMe()</code> llama <code>GET /api/auth/me</code>: si la cookie es válida, el usuario aparece sin volver a escribir la contraseña (hasta que pasen 2 horas o presione Salir).</p>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/hu04_react_confirmar.jpg"><p class="cap">Confirmación antes de eliminar.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/hu04_react_eliminado.jpg"><p class="cap">Producto eliminado y notificación.</p></figure></div>
+</div>
+
+<div class="salto"></div>
+<h1>12. Pruebas</h1>
+<h2>12.1 Cómo funcionan las automatizadas</h2>
+<ul>
+  <li><b>Jest</b> ejecuta los archivos <code>*.test.js</code>; cada <code>test()</code> es un caso con <code>expect(...)</code>.</li>
+  <li><b>Supertest</b> envía peticiones HTTP reales a la app de Express importada de <code>app.js</code>, sin abrir un puerto.</li>
+  <li><b>Doble de prueba (mock):</b> <code>jest.unstable_mockModule("../src/config/db.js", ...)</code> reemplaza la conexión a Neon. Controlamos qué “devuelve la base” (<code>mockResolvedValue</code>) o simulamos que falla (<code>mockRejectedValue</code>). Las pruebas no necesitan internet ni base, y son rápidas y repetibles.</li>
+  <li>También revisamos <b>qué recibió</b> <code>sql</code>: el texto SQL y los valores por separado, lo que prueba que la consulta es parametrizada.</li>
+  <li><code>tests/setup.js</code> pone un <code>JWT_SECRET</code> de pruebas; <code>tests/helpers.js</code> crea cookies de sesión firmadas para admin o usuario.</li>
+  <li>Se corren con <code>cd backend &amp;&amp; npm test</code>. Usan módulos ES, por eso el script lleva <code>--experimental-vm-modules</code> y <code>NODE_ENV=test</code> (con <code>cross-env</code> para que funcione en Windows).</li>
+</ul>
+<h2>12.2 Las 62 pruebas</h2>
+<table>
+  <tr><th style="width:27%">Archivo</th><th style="width:6%">#</th><th>Qué comprueba</th></tr>
+  <tr><td><code>products.get.test.js</code></td><td>3</td><td>200 con datos · 200 con <code>[]</code> · 500 si falla la base</td></tr>
+  <tr><td><code>products.post.test.js</code></td><td>15</td><td>201 · nombre recortado y SQL parametrizado · precio en texto · precio negativo, cero, texto, vacío y nulo dan 400 sin crear · nombre en blanco · URL inválida y ftp · campos faltantes · campo extra · JSON mal formado · 500</td></tr>
+  <tr><td><code>products.put.test.js</code></td><td>13</td><td>GET por id 200/404 · id abc, 0, −3 y 1.5 dan 400 · PUT 200 · UPDATE parametrizado con id · 404 · datos inválidos 400 sin actualizar · formulario incompleto 400 · id inválido · 500</td></tr>
+  <tr><td><code>products.delete.test.js</code></td><td>6</td><td>200 · DELETE parametrizado · 404 · borrar dos veces da 200 y luego 404 · id inválido sin tocar la base · 500</td></tr>
+  <tr><td><code>auth.test.js</code></td><td>12</td><td>login 200 con cookie HttpOnly/SameSite · nunca devuelve el hash · correo en minúsculas y consulta parametrizada · contraseña mala 401 sin cookie · correo inexistente mismo 401 · datos inválidos 400 · /me sin cookie 401 · /me 200 · token alterado 401 · token vencido 401 · logout borra la cookie · 429 tras 10 intentos</td></tr>
+  <tr><td><code>permisos.test.js</code></td><td>13</td><td>GET público para visitante, usuario y admin · POST/PUT/DELETE sin sesión 401 · con rol usuario 403 · con admin 201/200/200 · sin sesión y datos inválidos da 401</td></tr>
+</table>
+<h2>12.3 Cómo correr las pruebas automatizadas y leer el resultado</h2>
+<pre class="term">cd backend
+npm test                       <span class="c"># las 62</span>
+npm test -- --verbose          <span class="c"># muestra el nombre de cada prueba</span>
+npm test -- tests/permisos.test.js   <span class="c"># solo un archivo</span>
+
+<span class="g">PASS</span> tests/permisos.test.js
+  INV01 · matriz de permisos
+    <span class="g">√</span> POST /api/products sin sesión → 401 y no toca la base
+    <span class="g">√</span> POST /api/products con rol usuario → 403 y no toca la base
+    <span class="g">√</span> POST /api/products con rol admin → 201
+<span class="y">Test Suites:</span> 6 passed, 6 total
+<span class="y">Tests:</span>       62 passed, 62 total</pre>
+<ul>
+  <li><b>PASS / FAIL</b> por archivo; <b>√</b> es una prueba que pasó y <b>✕</b> una que falló (Jest muestra qué se esperaba y qué llegó).</li>
+  <li>Cada prueba sigue el patrón <b>preparar → actuar → comprobar</b>: se define qué “devuelve la base” con el mock, se hace la petición con Supertest y se revisa con <code>expect</code> el código, el cuerpo, los encabezados y los argumentos que recibió <code>sql</code>.</li>
+</ul>
+<p class="file">Ejemplo real (tests/permisos.test.js)</p>
+<pre>test.each(escrituras)(<span class="s">"%s %s con rol usuario → 403 y no toca la base"</span>, <span class="k">async</span> (metodo, ruta) =&gt; {
+  <span class="k">const</span> res = <span class="k">await</span> enviar(metodo, ruta, cookieFor(<span class="s">"usuario"</span>));  <span class="c">// actuar con sesión de usuario</span>
+  expect(res.status).toBe(<span class="s">403</span>);                                <span class="c">// comprobar código</span>
+  expect(res.body.message).toBe(<span class="s">"No tienes permiso para esta acción"</span>);
+  expect(sqlMock).not.toHaveBeenCalled();                       <span class="c">// nunca llegó a la base</span>
+});</pre>
+
+<div class="salto"></div>
+<h1>12.4 Pruebas de la API en Postman (app publicada)</h1>
+<p>Estas pruebas se hicieron <b>a mano en Postman contra la API publicada</b> en <code>https://catalogo-pern.onrender.com</code>, con datos reales de Neon. Comprueban de punta a punta lo mismo que las automatizadas: validación, códigos de estado, login y la matriz de permisos.</p>
+<h2>Plan de pruebas y resultados</h2>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Petición</th><th style="width:20%">Sesión</th><th style="width:15%">Esperado</th><th>Resultado obtenido</th></tr>
+  <tr><td>1</td><td><code>GET /api/products</code></td><td>ninguna</td><td>200</td><td class="ok">200 · lista de productos</td></tr>
+  <tr><td>2</td><td><code>GET /api/products/abc</code></td><td>ninguna</td><td>400</td><td class="ok">400 · “El id debe ser un número entero positivo”</td></tr>
+  <tr><td>3</td><td><code>GET /api/products/9999</code></td><td>ninguna</td><td>404</td><td class="ok">404 · “Producto no encontrado”</td></tr>
+  <tr><td>4</td><td><code>POST /api/products</code></td><td>ninguna</td><td>401</td><td class="ok">401 · “Inicia sesión para continuar”</td></tr>
+  <tr><td>5</td><td><code>POST /api/auth/login</code> (contraseña mala)</td><td>—</td><td>401</td><td class="ok">401 · “Correo o contraseña incorrectos”</td></tr>
+  <tr><td>6</td><td><code>POST /api/auth/login</code> (usuario)</td><td>—</td><td>200</td><td class="ok">200 · role “usuario” + cookie</td></tr>
+  <tr><td>7</td><td><code>POST /api/products</code></td><td>usuario</td><td>403</td><td class="ok">403 · “No tienes permiso para esta acción”</td></tr>
+  <tr><td>8</td><td><code>POST /api/auth/login</code> (admin)</td><td>—</td><td>200</td><td class="ok">200 · role “admin” + cookie</td></tr>
+  <tr><td>9</td><td><code>POST /api/products</code></td><td>admin</td><td>201</td><td class="ok">201 · creado id 7, nombre recortado</td></tr>
+  <tr><td>10</td><td><code>PUT /api/products/7</code></td><td>admin</td><td>200</td><td class="ok">200 · nombre y precio actualizados</td></tr>
+  <tr><td>11</td><td><code>PUT /api/products/7</code> (datos inválidos)</td><td>admin</td><td>400</td><td class="ok">400 · 4 errores: name, price, image y role</td></tr>
+  <tr><td>12</td><td><code>DELETE /api/products/7</code></td><td>admin</td><td>200</td><td class="ok">200 · devuelve el eliminado</td></tr>
+  <tr><td>13</td><td><code>DELETE /api/products/7</code> (otra vez)</td><td>admin</td><td>404</td><td class="ok">404 · ya no existe</td></tr>
+  <tr><td>14</td><td><code>POST /api/auth/logout</code></td><td>admin</td><td>200</td><td class="ok">200 · “Sesión cerrada”</td></tr>
+  <tr><td>15</td><td><code>GET /api/auth/me</code></td><td>(cerrada)</td><td>401</td><td class="ok">401 · la cookie ya no existe</td></tr>
+</table>
+<p><b>15 de 15 casos dieron el resultado esperado.</b> El producto de prueba (id 7) se creó y se eliminó, así que el catálogo quedó igual.</p>
+
+<h2>Cómo repetirlas paso a paso</h2>
+<ol>
+  <li>Abrir Postman y crear una petición nueva (<b>+</b>).</li>
+  <li>Elegir el <b>método</b> (GET, POST, PUT, DELETE) y escribir la <b>URL</b>.</li>
+  <li>Para POST y PUT: pestaña <b>Body</b> → <b>raw</b> → <b>JSON</b> y escribir el cuerpo.</li>
+  <li>Dar <b>Send</b> y revisar arriba de la respuesta el <b>código de estado</b> y en <b>Pretty</b> el JSON.</li>
+  <li>Para la sesión: hacer primero el login; Postman <b>guarda la cookie solo</b> (botón <b>Cookies</b>) y la envía en las siguientes peticiones al mismo dominio, igual que el navegador. Al hacer logout, la cookie se borra.</li>
+</ol>
+<table>
+  <tr><th style="width:30%">Cuerpo de ejemplo</th><th>JSON</th></tr>
+  <tr><td>Login</td><td><code>{ "email": "admin@catalogo.test", "password": "…" }</code></td></tr>
+  <tr><td>Alta / edición</td><td><code>{ "name": "Bocina", "price": 650, "image": "https://…" }</code></td></tr>
+</table>
+<div class="warn"><p>En las capturas la contraseña aparece como puntos: se reemplazó en el cuerpo después de enviar para que no quedara en la evidencia. Nunca compartan capturas con la contraseña real.</p></div>
+
+<h2>Sin sesión: consulta pública y errores</h2>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_get_200.jpg"><p class="cap">1 · GET /api/products → 200 con la lista de Neon.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_get_400.jpg"><p class="cap">2 · ID “abc” → 400 sin tocar la base.</p></figure></div>
+</div>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_get_404.jpg"><p class="cap">3 · ID 9999 → 404.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_post_401.jpg"><p class="cap">4 · POST sin sesión → 401 (identidad).</p></figure></div>
+</div>
+<h2>Login y permisos</h2>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_login_401.jpg"><p class="cap">5 · Contraseña incorrecta → 401 con mensaje genérico.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_login_usuario_200.jpg"><p class="cap">6 · Login como usuario → 200; nunca devuelve el hash.</p></figure></div>
+</div>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_post_403.jpg"><p class="cap">7 · Usuario intenta crear → 403 (permiso).</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_login_admin_200.jpg"><p class="cap">8 · Login como admin → 200 con role “admin”.</p></figure></div>
+</div>
+<h2>CRUD como administrador</h2>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_post_201.jpg"><p class="cap">9 · Alta → 201; “  Producto de prueba Postman  ” se guardó sin espacios.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_put_200.jpg"><p class="cap">10 · Edición → 200 con los datos nuevos.</p></figure></div>
+</div>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_put_400.jpg"><p class="cap">11 · Datos inválidos → 400 con el error de cada campo, incluido el campo extra “role”.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_delete_200.jpg"><p class="cap">12 · Eliminación → 200 con el producto eliminado.</p></figure></div>
+</div>
+<h2>Casos finales</h2>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_delete_404.jpg"><p class="cap">13 · Borrar otra vez el mismo → 404.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_logout_200.jpg"><p class="cap">14 · Logout → 200 y se borra la cookie.</p></figure></div>
+</div>
+<div class="figs">
+  <div style="flex:0 0 49%"><figure style="margin:4px 0 8px"><img class="fig" src="assets/api_me_401.jpg"><p class="cap">15 · Después del logout, /me → 401.</p></figure></div>
+  <div><div class="tip"><p><b>Para la exposición:</b> el caso 11 es el mejor ejemplo de validación: un solo PUT con nombre vacío, precio negativo, imagen sin URL y un campo extra “role” recibe los cuatro errores a la vez y no se ejecuta ningún SQL.</p><p>Los casos 4 y 7 muestran la diferencia entre <b>401</b> (sin sesión) y <b>403</b> (con sesión pero sin permiso).</p></div></div>
+</div>
+
+<h2>Postman vs pruebas automatizadas</h2>
+<table>
+  <tr><th style="width:24%">Aspecto</th><th>Postman (manual)</th><th>Jest + Supertest (automatizadas)</th></tr>
+  <tr><td>Contra qué</td><td>La app publicada y la base real de Neon</td><td>La app Express con la base simulada (mock)</td></tr>
+  <tr><td>Cuándo</td><td>Al terminar una historia, como evidencia</td><td>En cada cambio, en segundos</td></tr>
+  <tr><td>Qué demuestra</td><td>Que todo funciona de punta a punta en internet</td><td>Que cada regla se cumple siempre, incluidos fallos de la base (500)</td></tr>
+  <tr><td>Cantidad</td><td>15 casos</td><td>62 pruebas</td></tr>
+</table>
+
+
+<div class="salto"></div>
+<h1>13. Publicación en Render (HU05)</h1>
+<h2>13.1 render.yaml (Blueprint)</h2>
+<pre>services:
+  - type: web
+    name: catalogo-pern
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm run build       <span class="c"># instala backend y frontend y compila React en frontend/dist</span>
+    startCommand: npm start           <span class="c"># arranca Express (backend/src/server.js)</span>
+    healthCheckPath: /api/products    <span class="c"># Render comprueba que responda 200</span>
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: "22" }
+      - { key: DATABASE_URL, sync: false }        <span class="c"># secreta: se escribió a mano en el panel</span>
+      - { key: JWT_SECRET, generateValue: true }  <span class="c"># Render la genera al azar</span></pre>
+<h2>13.2 Qué cambia con NODE_ENV=production</h2>
+<ul>
+  <li>Express sirve <code>frontend/dist</code> y responde <code>index.html</code> en cualquier ruta que no sea de la API (para que <code>/product/3</code> funcione al recargar).</li>
+  <li>La cookie lleva <code>Secure</code> (solo HTTPS).</li>
+  <li><code>trust proxy</code> activado, porque Render pone un proxy delante.</li>
+  <li>Si falta <code>JWT_SECRET</code> el servidor no arranca: falla a propósito para no usar un secreto débil.</li>
+</ul>
+<h2>13.3 Cómo se publicó</h2>
+<ol>
+  <li>Se integraron los PR #11 y #12 en <code>main</code>.</li>
+  <li>Render, New Blueprint Instance, repositorio público <code>github.com/Br-Benja/catalogo-pern</code>, rama main.</li>
+  <li>Render leyó <code>render.yaml</code> y pidió <code>DATABASE_URL</code>: se pegó la cadena de Neon.</li>
+  <li>Deploy: build de unos 40 s; estado <b>Live</b>; URL <code>catalogo-pern.onrender.com</code>.</li>
+  <li>Verificado: <code>GET /api/products</code> 200 con datos de Neon; <code>POST</code> sin sesión 401; login admin y alta real desde la URL pública.</li>
+</ol>
+<div class="warn"><p><b>Plan gratuito:</b> tras 15 minutos sin uso el servicio se duerme; la siguiente visita tarda unos 50 s. Ábrelo un minuto antes de exponer.</p></div>
+<figure style="margin:4px 0 8px"><img class="fig" style="width:70%" src="assets/render_live.jpg"><p class="cap">Panel de Render: servicio catalogo-pern en estado Live.</p></figure>
+<div class="figs">
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/publica_visitante.jpg"><p class="cap">URL pública sin sesión.</p></figure></div>
+  <div><figure style="margin:4px 0 8px"><img class="fig" src="assets/publica_alta.jpg"><p class="cap">Alta real como admin en la URL pública.</p></figure></div>
+</div>
+
+<div class="salto"></div>
+<h1>14. Proceso ágil: historias, tablero, ramas, PR y etiquetas</h1>
+<h2>14.1 Historias de usuario y criterios</h2>
+<table>
+  <tr><th style="width:14%">Historia</th><th>Criterios de aceptación</th><th style="width:18%">PR · Revisor</th></tr>
+  <tr><td><b>HU01</b> Consultar</td><td>Con 2 productos: 200 y React muestra ambos. Tabla vacía: 200 con <code>[]</code> y estado vacío.</td><td>#1 · Andrés</td></tr>
+  <tr><td><b>HU02</b> Alta</td><td>Alta válida 201, aparece y persiste al recargar. Precio inválido 400 y no crea registro.</td><td>#8 · Andrés</td></tr>
+  <tr><td><b>HU03</b> Editar</td><td>Edición válida 200 y persiste. ID inexistente 404. Si falla, muestra el error y conserva el último dato.</td><td>#9 · Andrés</td></tr>
+  <tr><td><b>HU04</b> Eliminar</td><td>Cancelar conserva. Confirmar 200 y desaparece (también al recargar). ID que ya no existe 404.</td><td>#10 · Andrés</td></tr>
+  <tr><td><b>HU05</b> Publicar</td><td>La URL abre en otro equipo con datos de PostgreSQL. Acceso controlado.</td><td>#12 · Juan Diego y Leonardo</td></tr>
+  <tr><td><b>INV01</b> Login</td><td>Flujo, matriz de permisos, dónde se valida, pruebas 401/403/admin.</td><td>#11 · Juan Diego</td></tr>
+</table>
+<h2>14.2 Tablero (GitHub Projects)</h2>
+<p>Columnas: <b>Pendiente, Lista para iniciar, En desarrollo, En revisión y Liberada</b>. Cada tarjeta es un <i>issue</i> (#2 a #7) con responsable, criterios y subtareas. Cada PR incluye “Closes #n”: al integrarlo, GitHub cierra el issue y la tarjeta pasa sola a Liberada.</p>
+<figure style="margin:4px 0 8px"><img class="fig" style="width:60%" src="assets/tablero_final.jpg"><p class="cap">Tablero final: las 6 historias en Liberada.</p></figure>
+<h2>14.3 Flujo de cada historia</h2>
+<ol>
+  <li>Tarjeta a <b>En desarrollo</b>; rama <code>feature/HUxx-…</code>.</li>
+  <li>Commits con prefijo: <code>feat(HU02): …</code>, <code>fix(HU02): …</code>, <code>docs(HU01): …</code>, <code>chore: …</code>.</li>
+  <li>Pull request con cambios, criterios y “Closes #n”; tarjeta a <b>En revisión</b>.</li>
+  <li>Otro integrante revisa <b>Files changed</b> y aprueba (<i>Approve</i>).</li>
+  <li>Merge a <code>main</code>, etiqueta <code>u4-jN</code> y la tarjeta pasa a <b>Liberada</b>.</li>
+</ol>
+<h2>14.4 Ramas apiladas</h2>
+<p>HU03 dependía de HU02 (usa su DTO) y HU04 de HU03. Por eso el PR #9 apuntaba a la rama de HU02 y el #10 a la de HU03: cada PR mostraba solo los cambios de su historia. Al integrar el anterior, el siguiente se cambió a <code>main</code>. Igual con el #12, que dependía del #11. Al terminar, las ramas se borraron: todo vive en <code>main</code> y en las etiquetas.</p>
+<h2>14.5 Línea de tiempo</h2>
+<table>
+  <tr><th style="width:14%">Etiqueta</th><th>Contenido</th></tr>
+  <tr><td><code>u4-j1</code></td><td>HU01 · Consulta del catálogo (PR #1)</td></tr>
+  <tr><td><code>u4-j2</code></td><td>HU02 · Alta con Zod (PR #8)</td></tr>
+  <tr><td><code>u4-j3</code></td><td>HU03 · Edición (PR #9)</td></tr>
+  <tr><td><code>u4-j4</code></td><td>HU04 · Eliminación (PR #10)</td></tr>
+  <tr><td><code>u4-j5</code></td><td>HU05 · Publicación en Render + INV01 · Login con roles (PR #11 y #12)</td></tr>
+</table>
+<figure style="margin:4px 0 8px"><img class="fig" style="width:72%" src="assets/g4_aprobado.jpg"><p class="cap">Ejemplo de aprobación registrada en un PR.</p></figure>
+
+<div class="salto"></div>
+<h1>15. Banco de preguntas y respuestas para la exposición</h1>
+<p>Preguntas que el profesor podría hacer, con una respuesta clara y corta. Repásalas en voz alta.</p>
+<h2>15.1 General y arquitectura</h2>
+<div class="q"><b class="p">¿Qué es PERN y por qué lo usaron?</b><span>PostgreSQL, Express, React y Node.js. Es lo que pedía la práctica y todo usa JavaScript excepto la base, que es SQL. PostgreSQL es relacional y robusto; Express es ligero para una API REST; React permite una interfaz por componentes.</span></div>
+<div class="q"><b class="p">¿Qué es una API REST? ¿Por qué su API es REST?</b><span>Una API organizada por recursos y métodos HTTP. Nuestro recurso es <code>/api/products</code>: GET lee, POST crea, PUT edita y DELETE elimina, y cada petición es independiente (sin estado en el servidor).</span></div>
+<div class="q"><b class="p">¿Por qué separaron rutas y controladores?</b><span>Por responsabilidad única: la ruta solo dice qué filtros pasa la petición y a qué función va; el controlador hace la operación. Es más fácil de leer, probar y cambiar.</span></div>
+<div class="q"><b class="p">¿Qué es un middleware? Den ejemplos del proyecto.</b><span>Una función que se ejecuta antes del controlador y puede cortar la petición o dejarla seguir con <code>next()</code>. Ejemplos: <code>express.json</code>, <code>cookieParser</code>, <code>cors</code>, <code>helmet</code>, <code>morgan</code>, <code>validate</code>, <code>requireAuth</code>, <code>requireRole</code> y el límite de intentos.</span></div>
+<div class="q"><b class="p">¿Por qué app.js y server.js por separado?</b><span>Para que Supertest importe la app sin abrir un puerto. <code>server.js</code> solo hace <code>listen</code>.</span></div>
+<div class="q"><b class="p">¿Cuál es el formato de respuesta y por qué?</b><span><code>{ success, data }</code> en éxito y <code>{ success: false, message, errors }</code> en error. Así el frontend lee igual todos los endpoints.</span></div>
+<div class="q"><b class="p">¿Qué hace el proxy de Vite?</b><span>En desarrollo reenvía las peticiones <code>/api</code> de <code>localhost:5173</code> a <code>localhost:3000</code>. El navegador cree que es el mismo origen, así no hay problemas de CORS y la cookie de sesión se envía.</span></div>
+<h2>15.2 Base de datos</h2>
+<div class="q"><b class="p">¿Por qué NUMERIC(10,2) para el precio y no FLOAT?</b><span>Porque el dinero debe ser exacto. FLOAT tiene errores de redondeo (0.1 + 0.2 ≠ 0.3). NUMERIC guarda exactamente 2 decimales.</span></div>
+<div class="q"><b class="p">¿Qué es una consulta parametrizada y cómo la usan?</b><span>Los valores viajan separados del SQL (<code>$1</code>, <code>$2</code>). Usamos la plantilla <code>sql`... ${valor}`</code> de Neon, que hace esa separación automáticamente. Las pruebas verifican que los valores llegan aparte.</span></div>
+<div class="q"><b class="p">¿Cómo evitan la inyección SQL?</b><span>Con consultas parametrizadas: un texto como <code>'; DROP TABLE products;--</code> se guarda como texto, nunca se ejecuta. Además Zod limita tipos y tamaños.</span></div>
+<div class="q"><b class="p">¿Para qué sirve RETURNING?</b><span>Hace que INSERT, UPDATE y DELETE devuelvan la fila afectada. Así respondemos con el dato real y, si no hubo fila, sabemos que el ID no existe y devolvemos 404.</span></div>
+<div class="q"><b class="p">¿Usaron un ORM?</b><span>No. SQL directo con consultas parametrizadas mediante <code>@neondatabase/serverless</code>.</span></div>
+<div class="q"><b class="p">¿Qué es Neon?</b><span>PostgreSQL en la nube. Nos da una cadena de conexión (<code>DATABASE_URL</code>) que se guarda en <code>.env</code> y en Render.</span></div>
+<div class="q"><b class="p">¿Para qué son los CHECK si ya validan con Zod?</b><span>Defensa en dos capas: si alguien escribiera directo en la base o algo saltara la API, la base igual rechaza precios ≤ 0 o nombres vacíos.</span></div>
+<h2>15.3 Validación</h2>
+<div class="q"><b class="p">¿Qué es un DTO?</b><span>Data Transfer Object: define qué campos y tipos cruzan la API. El de entrada dice qué aceptamos (name, price, image) y el de salida qué devolvemos (por ejemplo, nunca el hash de la contraseña).</span></div>
+<div class="q"><b class="p">¿Qué pasa si mando un campo extra, como id o role?</b><span>Zod con <code>.strict()</code> lo rechaza: 400 con el campo marcado como “Campo no permitido”.</span></div>
+<div class="q"><b class="p">¿Qué pasa si el precio viene como texto "250"?</b><span>Se acepta y se convierte a 250. Pero <code>""</code>, <code>null</code>, <code>"abc"</code>, 0 o negativos dan 400.</span></div>
+<div class="q"><b class="p">¿Y si el nombre son puros espacios?</b><span><code>trim()</code> lo deja vacío y <code>min(1)</code> lo rechaza: 400 “El nombre no puede estar vacío”.</span></div>
+<div class="q"><b class="p">¿Por qué el formulario usa noValidate?</b><span>Porque la fuente de verdad es la API; así los mensajes de error son los mismos en React, en Postman y en las pruebas.</span></div>
+<h2>15.4 CRUD</h2>
+<div class="q"><b class="p">¿Cómo saben que un ID no existe?</b><span>La consulta con RETURNING no devuelve filas; el controlador responde 404 “Producto no encontrado”.</span></div>
+<div class="q"><b class="p">¿Qué diferencia hay entre 400 y 404 con IDs?</b><span>400: el ID tiene formato inválido (abc, 0, −3, 1.5) y ni se consulta la base. 404: el formato es válido pero no existe.</span></div>
+<div class="q"><b class="p">¿Por qué PUT y no PATCH?</b><span>La práctica pedía guardar el formulario completo. PUT reemplaza los tres campos; por eso un PUT incompleto da 400.</span></div>
+<div class="q"><b class="p">¿Cómo cumplen “conservar el último dato confirmado”?</b><span>Zustand guarda dos copias: lo confirmado (<code>currentProduct</code>) y lo que se edita (<code>editForm</code>). Solo un 200 actualiza lo confirmado.</span></div>
+<div class="q"><b class="p">¿Qué pasa al cancelar una eliminación?</b><span>No se envía ninguna petición; solo se cierra el diálogo.</span></div>
+<div class="q"><b class="p">¿Qué pasa si dos personas borran el mismo producto?</b><span>La primera recibe 200; la segunda 404. React lo quita de la vista igual y avisa que ya no existía.</span></div>
+<h2>15.5 Login, roles y permisos</h2>
+<div class="q"><b class="p">¿Cuál es la diferencia entre autenticación y autorización?</b><span>Autenticación: comprobar quién eres (login, <code>requireAuth</code>, 401). Autorización: comprobar qué puedes hacer (rol, <code>requireRole</code>, 403).</span></div>
+<div class="q"><b class="p">¿Dónde se comprueban identidad y rol en Express?</b><span>En la cadena de middlewares de cada ruta de escritura: <code>requireAuth</code>, luego <code>requireRole("admin")</code>, luego <code>validate</code> y al final el controlador.</span></div>
+<div class="q"><b class="p">¿Por qué la identidad se revisa antes que los datos?</b><span>Para que alguien sin permiso no reciba información sobre nuestras reglas de validación y para no gastar trabajo en peticiones no autorizadas. Sin sesión siempre es 401.</span></div>
+<div class="q"><b class="p">¿Qué es un JWT y qué guardan?</b><span>Un token firmado: encabezado, datos y firma. Guardamos <code>sub</code> (id), nombre, correo y rol, con expiración de 2 horas, firmado con HS256 y <code>JWT_SECRET</code>.</span></div>
+<div class="q"><b class="p">¿El JWT está cifrado?</b><span>No: está <b>firmado</b>. Sus datos se pueden leer (por eso no guardamos la contraseña ahí), pero no se pueden modificar sin invalidar la firma.</span></div>
+<div class="q"><b class="p">¿Qué pasa si alguien cambia su rol a admin dentro del token?</b><span>La firma deja de coincidir, <code>jwt.verify</code> falla y responde 401. Lo prueba “token alterado”.</span></div>
+<div class="q"><b class="p">¿Por qué cookie httpOnly y no localStorage?</b><span>JavaScript no puede leer una cookie httpOnly; si alguien inyectara un script (XSS), no podría robar la sesión. En localStorage sí podría.</span></div>
+<div class="q"><b class="p">¿Y CSRF?</b><span>La cookie es <code>SameSite=Strict</code>: el navegador no la envía en peticiones que vienen de otro sitio. Además la app y la API están en el mismo origen.</span></div>
+<div class="q"><b class="p">¿Cómo guardan las contraseñas?</b><span>Con bcrypt, costo 12: un hash lento y con sal. Nunca se guarda ni se devuelve la contraseña. Para verificar se usa <code>bcrypt.compare</code>.</span></div>
+<div class="q"><b class="p">¿Se puede “desencriptar” el hash?</b><span>No. Un hash es de un solo sentido. Solo se puede comparar calculando el hash de lo que escribe el usuario.</span></div>
+<div class="q"><b class="p">¿Por qué el login no dice si falló el correo o la contraseña?</b><span>Para no revelar qué correos están registrados. Además, si el correo no existe se compara contra un hash de relleno para que la respuesta tarde lo mismo.</span></div>
+<div class="q"><b class="p">¿Qué pasa si intento muchas contraseñas?</b><span><code>express-rate-limit</code> permite 10 intentos por IP cada 15 minutos; después responde 429.</span></div>
+<div class="q"><b class="p">¿Cómo sabe React si eres admin?</b><span>Al abrir la app llama <code>GET /api/auth/me</code>; la API lee la cookie y devuelve el usuario con su rol. React solo guarda esos datos públicos, nunca el token.</span></div>
+<div class="q"><b class="p">Si oculto los botones con F12, ¿puedo editar?</b><span>No. La petición llega a la API sin sesión de admin y recibe 401 o 403. Ocultar botones es comodidad; quien decide es el servidor.</span></div>
+<div class="q"><b class="p">¿Cómo se cierra la sesión?</b><span><code>POST /api/auth/logout</code> borra la cookie. También expira sola a las 2 horas.</span></div>
+<div class="q"><b class="p">¿Cómo se crean los usuarios?</b><span>Con <code>node db/seed-users.js</code>, que lee correo y contraseña de <code>.env</code>, calcula el hash y los inserta. No hay registro público porque no lo pedía la práctica y así nadie se crea una cuenta admin.</span></div>
+<h2>15.6 Pruebas</h2>
+<div class="q"><b class="p">¿Cuántas pruebas tienen y qué cubren?</b><span>62 en 6 archivos: consulta, alta, edición, eliminación, login y matriz de permisos. Cubren casos buenos, errores 400/401/403/404/429 y fallas de base (500).</span></div>
+<div class="q"><b class="p">¿Las pruebas usan la base real?</b><span>No: se reemplaza la conexión por un doble de prueba (mock). Así son rápidas, no dependen de internet y podemos simular errores de la base.</span></div>
+<div class="q"><b class="p">¿Qué es Supertest?</b><span>Una librería que hace peticiones HTTP a la app de Express dentro de la prueba y permite revisar código, encabezados y cuerpo.</span></div>
+<div class="q"><b class="p">¿Cuáles son las 3 pruebas que pidió la práctica para el login?</b><span>Sin sesión 401, usuario sin permiso 403 y admin autorizado 201/200. Están en <code>permisos.test.js</code> para POST, PUT y DELETE.</span></div>
+<div class="q"><b class="p">¿Y las pruebas manuales?</b><span>15 casos en Postman contra la app publicada (sección 12.4): 200, 400, 401, 403, 404, 201, login, logout. Todos dieron lo esperado.</span></div>
+<div class="q"><b class="p">¿Cómo mantiene Postman la sesión?</b><span>Al hacer login la API manda Set-Cookie; Postman la guarda y la envía sola en las siguientes peticiones al mismo dominio, igual que el navegador.</span></div>
+<div class="q"><b class="p">¿Por qué probar en Postman si ya hay 62 pruebas?</b><span>Las automatizadas usan una base simulada y prueban reglas; Postman prueba de punta a punta la app publicada con la base real de Neon.</span></div>
+<h2>15.7 Publicación y seguridad general</h2>
+<div class="q"><b class="p">¿Cómo publicaron la app?</b><span>En Render con un Blueprint (<code>render.yaml</code>): build compila React; start arranca Express; Express sirve API y React en una sola URL.</span></div>
+<div class="q"><b class="p">¿Por qué un solo servicio y no dos?</b><span>Mismo origen: la cookie SameSite=Strict funciona, no se necesita CORS en producción y es una sola URL que mantener.</span></div>
+<div class="q"><b class="p">¿Dónde están los secretos en producción?</b><span>En variables de entorno de Render: <code>DATABASE_URL</code> se escribió en el panel y <code>JWT_SECRET</code> lo generó Render. Nunca en el repositorio.</span></div>
+<div class="q"><b class="p">¿Por qué tarda en abrir a veces?</b><span>El plan gratuito duerme el servicio tras 15 minutos sin uso; la primera visita lo despierta en unos 50 segundos.</span></div>
+<div class="q"><b class="p">¿Para qué es helmet?</b><span>Agrega encabezados de seguridad (por ejemplo, contra clickjacking y sniffing de tipos) y una política de contenido (CSP). Ajustamos la CSP para permitir imágenes https.</span></div>
+<div class="q"><b class="p">¿Para qué es cors si en producción es el mismo origen?</b><span>En desarrollo React y la API están en puertos distintos; cors limita quién puede llamar y permite enviar cookies (<code>credentials: true</code>) solo desde el origen de React.</span></div>
+<div class="q"><b class="p">¿Qué hace morgan?</b><span>Escribe en la consola cada petición: método, ruta, código y tiempo. Sirve para depurar.</span></div>
+<div class="q"><b class="p">¿Por qué .env no está en GitHub?</b><span>Tiene la conexión a la base y contraseñas. Está en <code>.gitignore</code>; se versiona <code>.env.example</code> como plantilla sin secretos.</span></div>
+<h2>15.8 Proceso</h2>
+<div class="q"><b class="p">¿Cómo organizaron el trabajo?</b><span>Historias de usuario con criterios de aceptación en un tablero de GitHub Projects. Cada historia: rama, commits, pull request, revisión de otro integrante, merge, etiqueta y Liberada.</span></div>
+<div class="q"><b class="p">¿Qué es un pull request y por qué revisarlo?</b><span>Una solicitud para integrar una rama. La revisión detecta errores y asegura que se cumplen los criterios antes de llegar a <code>main</code>.</span></div>
+<div class="q"><b class="p">¿Para qué sirven las etiquetas u4-j1… u4-j5?</b><span>Marcan la versión exacta liberada en cada jornada; se puede volver a cualquiera con <code>git checkout u4-j3</code>.</span></div>
+<div class="q"><b class="p">¿Qué significa “Closes #n” en el PR?</b><span>Al integrar el PR, GitHub cierra el issue de la historia y el tablero mueve la tarjeta a Liberada.</span></div>
+<div class="q"><b class="p">¿Qué harían después (mejoras)?</b><span>Paginación y búsqueda en el catálogo, subir imágenes en vez de URL, registro de usuarios con confirmación por correo, renovación de sesión, pruebas del frontend (React Testing Library) y CI con GitHub Actions para correr las pruebas en cada PR.</span></div>
+
+<div class="salto"></div>
+<h1>16. Problemas que encontramos y cómo se resolvieron</h1>
+<table>
+  <tr><th style="width:30%">Problema</th><th>Causa y solución</th></tr>
+  <tr><td>Tailwind 4.0.0 no compilaba con DaisyUI</td><td>Incompatibilidad de versión; se actualizó a Tailwind 4.1.4.</td></tr>
+  <tr><td>Tras agregar el login, POST sin sesión daba 400 en vez de 401</td><td>Seguía corriendo un servidor viejo en el puerto 3000 (<code>EADDRINUSE</code>). Se cerró el proceso y se levantó la versión nueva.</td></tr>
+  <tr><td>Un nombre con “á” se guardó mal</td><td>Se envió con curl desde Windows con otra codificación. Se corrigió enviando UTF-8 desde Node.</td></tr>
+  <tr><td>Logs de error ensuciaban la salida de pruebas</td><td>Los casos 500 son intencionales; se silencian los logs cuando <code>NODE_ENV=test</code>.</td></tr>
+  <tr><td>Variables de entorno en Windows</td><td><code>NODE_ENV=test npm test</code> no funciona en Windows; se usó <code>cross-env</code>.</td></tr>
+  <tr><td>Imágenes bloqueadas en producción</td><td>La CSP de helmet solo permitía imágenes propias; se agregó <code>img-src https:</code>.</td></tr>
+  <tr><td>Recargar <code>/product/3</code> en producción</td><td>Express no conocía esa ruta; se responde <code>index.html</code> en cualquier ruta no-API para que React Router la resuelva.</td></tr>
+  <tr><td>PR que dependen de otros PR</td><td>Se apilaron ramas (#9 sobre #8, #10 sobre #9, #12 sobre #11) y se cambiaron a <code>main</code> al integrar el anterior.</td></tr>
+  <tr><td>El autor no puede aprobar su propio PR</td><td>Regla de GitHub; por eso los revisaron Andrés, Juan Diego y Leonardo.</td></tr>
+</table>
+
+<h1 style="margin-top:14px">17. Comandos y enlaces de referencia</h1>
+<pre class="term"><span class="c"># Instalar</span>
+git clone https://github.com/Br-Benja/catalogo-pern.git
+cd catalogo-pern/backend &amp;&amp; npm install
+cd ../frontend &amp;&amp; npm install
+<span class="c"># Base de datos (desde backend/, con .env configurado)</span>
+node db/run-sql.js db/schema.sql
+node db/run-sql.js db/users.sql
+node db/run-sql.js db/seed.sql
+node db/seed-users.js
+<span class="c"># Ejecutar</span>
+cd backend  &amp;&amp; npm run dev     <span class="y"># API en http://localhost:3000</span>
+cd frontend &amp;&amp; npm run dev     <span class="y"># React en http://localhost:5173</span>
+<span class="c"># Pruebas</span>
+cd backend &amp;&amp; npm test          <span class="y"># 62 passed</span></pre>
+<table>
+  <tr><th style="width:26%">Recurso</th><th>Dirección</th></tr>
+  <tr><td>App publicada</td><td>https://catalogo-pern.onrender.com</td></tr>
+  <tr><td>Repositorio</td><td>https://github.com/Br-Benja/catalogo-pern</td></tr>
+  <tr><td>Tablero</td><td>https://github.com/users/Br-Benja/projects/1</td></tr>
+  <tr><td>Video</td><td>https://youtu.be/kdWLCa7WeaI</td></tr>
+  <tr><td>Reportes</td><td>Entregable_J1_HU01.pdf · Entrega2_Alta_Edicion_Baja.pdf · Entrega3_Publicacion_Login.pdf</td></tr>
+</table>
+<div class="tip"><p><b>Antes de exponer:</b> abran la URL un minuto antes (se duerme), tengan a la mano las contraseñas de prueba (en <code>backend/.env</code>) y prueben el login de admin.</p></div>
+</div>
+
+<script>
+window.addEventListener("load", function(){
+  const src = document.getElementById('flujo');
+  const blocks = Array.from(src.children);
+  src.remove();
+  let n = document.querySelectorAll('section.page').length;
+  let page, box;
+  const nueva = () => {
+    n++;
+    page = document.createElement('section'); page.className='page';
+    page.innerHTML = "\n  <img class=\"wm\" src=\"assets/marca_agua.png\" alt=\"\">\n  <img class=\"logo-l\" src=\"assets/logo_tecnm.png\" alt=\"\">\n  <img class=\"logo-r\" src=\"assets/logo_itc.png\" alt=\"\">\n  <div class=\"foot\">AGOSTO-DICIEMBRE 2026.</div>" + '<div class="pnum">'+n+'</div><div class="content"></div>';
+    document.body.appendChild(page);
+    box = page.querySelector('.content');
+  };
+  const desborda = () => box.scrollHeight > box.clientHeight + 1;
+  nueva();
+  for (const b of blocks) {
+    if (b.classList && b.classList.contains('salto')) { if (box.children.length) nueva(); continue; }
+    box.appendChild(b);
+    if (desborda()) {
+      box.removeChild(b);
+      // si la página terminó en un título, el título se va con el bloque
+      const arrastre = [];
+      while (box.lastElementChild && /^H[1-3]$/.test(box.lastElementChild.tagName)) arrastre.unshift(box.removeChild(box.lastElementChild));
+      if (box.children.length || arrastre.length) nueva();
+      arrastre.forEach(a => box.appendChild(a));
+      box.appendChild(b);
+      // tabla demasiado larga: se parte por filas
+      if (desborda() && b.tagName === 'TABLE') {
+        const head = b.querySelector('tr');
+        const rows = Array.from(b.querySelectorAll('tr')).slice(1);
+        rows.forEach(r => r.remove());
+        let t = b;
+        for (const r of rows) {
+          t.appendChild(r);
+          if (desborda()) { t.removeChild(r); nueva(); t = b.cloneNode(false); t.appendChild(head.cloneNode(true)); t.appendChild(r); box.appendChild(t); }
+        }
+      }
+    }
+  }
+  document.body.setAttribute('data-listo','1');
+});
+</script>
+</body></html>

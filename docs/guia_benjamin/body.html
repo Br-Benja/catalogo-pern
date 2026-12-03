@@ -1,0 +1,89 @@
+<section class="page cover-page">
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:70px">
+      <p class="big" style="text-align:center">TUS PASOS PARA PUBLICAR</p>
+      <p class="big" style="text-align:center;margin-top:6px">EL CATÁLOGO</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:11pt;margin-top:14px">Dónde iniciar sesión en cada paso · Entrega 3</p>
+    </div>
+    <div class="blk" style="margin-top:60px"><p class="lbl" style="text-align:center">PARA:</p><p class="val" style="text-align:center">BAUTISTA ROJAS VICTOR BENJAMIN</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">TIEMPO ESTIMADO:</p><p class="val" style="text-align:center">5 MINUTOS (MÁS LA ESPERA DEL DESPLIEGUE)</p></div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="content">
+    <h1>Resumen: ¿dónde inicio sesión?</h1>
+    <table>
+      <tr><th style="width:5%">#</th><th style="width:22%">Sitio</th><th style="width:27%">¿En qué navegador?</th><th>¿Con qué cuenta?</th><th style="width:12%">Estado</th></tr>
+      <tr><td>1</td><td>GitHub</td><td>Navegador de la app de Claude</td><td>Tu cuenta <b>Br-Benja</b></td><td class="ok">Ya está</td></tr>
+      <tr><td>2</td><td><b>Render</b></td><td><b>Navegador de la app de Claude</b></td><td>Botón <b>GitHub</b> (tu cuenta Br-Benja)</td><td style="color:var(--rojo)"><b>Falta</b></td></tr>
+      <tr><td>3</td><td>Render · <code>DATABASE_URL</code></td><td>El mismo, cuando yo te avise</td><td>Pegas la cadena de Neon</td><td>Después</td></tr>
+      <tr><td>4</td><td>App publicada</td><td>El mismo, cuando ya esté en línea</td><td>Cuenta <b>admin</b> de tu <code>backend/.env</code></td><td>Después</td></tr>
+    </table>
+    <div class="warn">
+      <p>¿Por qué tú? Iniciar sesión y escribir contraseñas o la conexión de la base de datos son acciones que <b>no debo hacer por ti</b>: son tus credenciales. Todo lo demás (crear el servicio, configurarlo, revisar que funcione y tomar las capturas) lo hago yo.</p>
+      <p style="margin:0">Nunca compartas por chat, WhatsApp o GitHub tu <code>DATABASE_URL</code> ni las contraseñas del <code>.env</code>.</p>
+    </div>
+
+    <h1 style="margin-top:14px"><span class="paso">1</span> Abrir el navegador de la app de Claude</h1>
+    <p>No es tu Chrome normal: es el panel de navegador <b>dentro de la app de Claude</b>, donde yo puedo trabajar.</p>
+    <ol>
+      <li>En la ventana de Claude presiona <b>Ctrl + Shift + B</b>.</li>
+      <li>Si no aparece, cierra lo que esté abierto en el panel lateral derecho y da clic en el ícono del <b>globo</b> (Browser).</li>
+      <li>Verás una barra de direcciones como la de cualquier navegador.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">2</span> Iniciar sesión en Render</h1>
+    <p>En el navegador de la app escribe <code>dashboard.render.com</code> (o usa la pestaña que ya dejé abierta). Verás esta pantalla:</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:795/500"><img src="assets/render_login.jpg" alt=""></div>
+      <i class="mk" style="left:32.4%;top:76.5%;width:11.3%;height:7%"></i><b class="num" style="left:28.6%;top:77%">2</b>
+    </div>
+    <p class="cap">Pantalla de acceso de Render. Usa el botón <b>GitHub</b>.</p>
+    <ol>
+      <li>Da clic en <b>GitHub</b> (debajo de “Or continue with”).</li>
+      <li>GitHub te pregunta <b>“Authorize Render”</b>: revisa que diga tu cuenta <b>Br-Benja</b> y da clic en <b>Authorize</b>.</li>
+      <li>Si es tu primera vez, Render crea tu cuenta y puede pedirte nombre o para qué la usarás: elige lo que quieras (por ejemplo <i>Personal / Student</i>). <b>Plan gratuito</b>: no pide tarjeta.</li>
+      <li>Sabrás que entraste cuando veas el <b>Dashboard</b> de Render (con el botón <b>+ New</b> arriba).</li>
+      <li><b>Avísame</b> en el chat: “ya entré a Render”.</li>
+    </ol>
+    <p>Si Render te pide <b>dar acceso a tus repositorios</b> (“Configure GitHub App” / “Install Render”): elige <b>Only select repositories</b> → <code>catalogo-pern</code> → <b>Install</b>. Así Render solo ve ese repositorio.</p>
+  </div>
+</section>
+
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">3</span> Pegar la conexión de Neon (cuando te avise)</h1>
+    <p>Cuando yo cree el servicio, Render mostrará un campo llamado <b>DATABASE_URL</b> que debe llenarse a mano porque es secreto. Ahí:</p>
+    <ol>
+      <li>Abre en VS Code el archivo <code>backend/.env</code> de tu proyecto.</li>
+      <li>Copia <b>todo lo que va después de</b> <code>DATABASE_URL=</code> (empieza con <code>postgresql://</code> y termina en <code>channel_binding=require</code>).</li>
+      <li>Pégalo en el campo <b>DATABASE_URL</b> de Render. No agregues espacios ni comillas.</li>
+      <li>Avísame: “ya la pegué”. Yo doy clic en <b>Apply / Deploy</b> y vigilo el despliegue (5 a 10 minutos).</li>
+    </ol>
+    <p>Otra forma de obtenerla: <b>console.neon.tech</b> → proyecto <b>catalogo-pern</b> → botón <b>Connect</b> → copiar.</p>
+
+    <h1 style="margin-top:14px"><span class="paso">4</span> Entrar como admin en la app publicada</h1>
+    <p>Cuando la app esté en línea te pasaré su URL (algo como <code>https://catalogo-pern-xxxx.onrender.com</code>). Ábrela en el navegador de la app de Claude y da clic en <b>Iniciar sesión</b>:</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:795/400"><img src="assets/app_login.jpg" alt=""></div>
+      <i class="mk" style="left:34.2%;top:57.5%;width:31.6%;height:7.4%"></i><b class="num" style="left:66.6%;top:57.8%">a</b>
+      <i class="mk" style="left:34.2%;top:71.5%;width:31.6%;height:7.4%"></i><b class="num" style="left:66.6%;top:71.8%">b</b>
+      <i class="mk" style="left:34.2%;top:81.5%;width:31.6%;height:7.4%"></i><b class="num" style="left:66.6%;top:81.8%">c</b>
+    </div>
+    <p class="cap">Página de login (esta captura muestra el aviso de un intento fallido de prueba).</p>
+    <ol type="a">
+      <li><b>Correo:</b> el valor de <code>ADMIN_EMAIL</code> en tu <code>backend/.env</code> (es <code>admin@catalogo.test</code>).</li>
+      <li><b>Contraseña:</b> el valor de <code>ADMIN_PASSWORD</code> en tu <code>backend/.env</code>. Cópialo y pégalo.</li>
+      <li>Da clic en <b>Entrar</b>. Arriba a la derecha aparecerá la insignia <b>admin</b>.</li>
+    </ol>
+    <p>Avísame y yo tomo las capturas del CRUD en la versión publicada. Para la captura del rol <b>usuario</b> te pediré después que salgas y entres con <code>USER_EMAIL</code> y <code>USER_PASSWORD</code>.</p>
+  </div>
+</section>

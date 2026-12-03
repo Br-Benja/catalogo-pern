@@ -1,0 +1,1259 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guía del backend línea por línea</title>
+<style>
+  @page { size: letter; margin: 0; }
+  :root{
+    --cafe:#843C0C; --verde:#538135; --oro:#E6A800; --azul:#2E74B5; --rojo:#C00000;
+    --tinta:#1a1a1a; --gris:#595959; --borde:#262626;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:#fff; color:var(--tinta);
+    font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size:11pt; }
+  .page{ width:8.5in; height:11in; position:relative; overflow:hidden; page-break-after:always; break-after:page; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  /* Marco doble */
+  .page::before{ content:""; position:absolute; inset:0.38in; border:3px solid var(--borde); }
+  .page::after { content:""; position:absolute; inset:0.43in; border:1px solid var(--borde); }
+  .wm{ position:absolute; left:50%; top:50%; width:5.4in; transform:translate(-50%,-46%); opacity:1; z-index:0; }
+  .logo-l{ position:absolute; top:0.75in; left:0.75in; width:1.55in; z-index:2; }
+  .logo-r{ position:absolute; top:0.62in; right:0.75in; width:0.78in; z-index:2; }
+  .foot{ position:absolute; bottom:0.6in; right:0.85in; font-family:Montserrat, Arial, sans-serif; font-weight:700; font-size:9.5pt; z-index:2; }
+  .pnum{ position:absolute; bottom:0.6in; left:0.85in; font-family:Montserrat, Arial, sans-serif; font-size:9pt; color:var(--gris); z-index:2; }
+  .content{ position:absolute; top:1.75in; left:0.95in; right:0.95in; bottom:1.0in; z-index:1; }
+
+  /* Portada */
+  .cover{ text-align:center; font-family:Montserrat, Arial, sans-serif; }
+  .cover .t1{ color:var(--cafe); font-weight:800; font-size:20.5pt; margin:0; letter-spacing:.2px; }
+  .cover .t2{ color:var(--verde); font-weight:800; font-size:14.5pt; margin:4px 0 0; }
+  .cover .t3{ color:var(--verde); font-weight:700; font-size:10pt; margin:6px 0 0; }
+  .cover .big{ font-weight:800; font-size:17pt; margin:0; }
+  .cover .lbl{ font-weight:800; font-size:12.5pt; margin:0; }
+  .cover .val{ font-weight:800; font-size:12.5pt; margin:12px 0 0; }
+  .cover .blk{ margin-top:20px; }
+
+  /* Separador */
+  .sep{ position:absolute; top:46%; left:0; right:0; text-align:center; z-index:2;
+    font-family:Montserrat, Arial, sans-serif; font-weight:800; font-size:46pt; letter-spacing:3px;
+    color:transparent; -webkit-text-stroke:1.6px var(--oro); transform:translateY(-50%); }
+  .sep small{ display:block; font-size:15pt; letter-spacing:1px; -webkit-text-stroke:0; color:var(--azul); margin-top:10px; }
+
+  /* Cuerpo */
+  h1{ color:var(--oro); font-size:15pt; font-weight:700; margin:0 0 12px; text-transform:uppercase; }
+  h2{ color:var(--azul); font-size:12.5pt; font-weight:700; margin:16px 0 8px; text-transform:uppercase; }
+  h3{ font-size:11pt; font-weight:700; margin:12px 0 6px; }
+  p{ margin:0 0 8px; line-height:1.38; text-align:justify; }
+  .it{ font-style:italic; }
+  ul,ol{ margin:0 0 8px; padding-left:20px; line-height:1.38; }
+  li{ margin-bottom:3px; }
+  .box{ border:1px solid #222; background:#fff; padding:7px 10px; text-align:center; color:var(--rojo); font-family:"Latin Modern Math","Cambria Math",Georgia,serif; margin:4px 0 10px; }
+  table{ width:100%; border-collapse:collapse; font-size:9.6pt; margin:4px 0 10px; background:#fff; }
+  th{ background:var(--azul); color:#fff; text-align:left; padding:5px 7px; font-weight:700; }
+  td{ border:1px solid #bfbfbf; padding:5px 7px; vertical-align:top; line-height:1.3; }
+  tr:nth-child(even) td{ background:#f3f7fb; }
+  .ok{ color:var(--verde); font-weight:700; }
+  pre{ background:#fbfbfb; border:1px solid #222; border-left:4px solid var(--azul); padding:7px 9px; margin:4px 0 10px;
+    font-family:Consolas, "Courier New", monospace; font-size:8.3pt; line-height:1.36; white-space:pre-wrap; }
+  pre .c{ color:#6a8759; font-style:italic; } pre .k{ color:#0033b3; font-weight:700; } pre .s{ color:#a31515; }
+  .file{ font-family:Consolas, monospace; font-size:8.6pt; color:var(--gris); margin:8px 0 0; }
+  .term{ background:#1e1e1e; color:#d4d4d4; border:1px solid #000; border-left:4px solid var(--oro); }
+  .term .g{ color:#4ec9b0; } .term .y{ color:#dcdcaa; }
+  .shot{ border:2px dashed var(--azul); background:rgba(46,116,181,.05); height:2.0in; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color:var(--azul); font-size:9.8pt; font-weight:700; padding:10px; margin:4px 0 6px; }
+  .shot span{ display:block; font-weight:400; color:var(--gris); font-size:8.8pt; margin-top:4px; }
+  .fig{ display:block; width:100%; border:1px solid #222; object-fit:cover; object-position:top; margin:4px 0 4px; background:#fff; }
+  .figs{ display:flex; gap:12px; } .figs > div{ flex:1; }
+  .cap{ font-size:9pt; font-style:italic; text-align:center; color:var(--gris); margin:0 0 10px; }
+
+  /* Diagrama de flujo */
+  .flow{ display:grid; grid-template-columns: 1fr 1fr; gap:7px 14px; margin:6px 0 10px; }
+  .step{ border:1px solid #222; background:#fff; padding:6px 8px 6px 34px; position:relative; font-size:9.4pt; line-height:1.3; min-height:52px; }
+  .step b{ color:var(--azul); }
+  .step .n{ position:absolute; left:7px; top:7px; width:20px; height:20px; border-radius:50%; background:var(--oro); color:#fff; font-weight:700; font-size:9pt; text-align:center; line-height:20px; }
+  .lane{ display:flex; gap:6px; margin:4px 0 12px; align-items:stretch; }
+  .lane div{ flex:1; border:1px solid #222; text-align:center; padding:6px 4px; font-size:9pt; font-weight:700; background:#fff; }
+  .lane .a{ flex:0 0 18px; border:0; background:none; color:var(--oro); font-size:14pt; padding:2px 0; }
+  .lane small{ display:block; font-weight:400; color:var(--gris); font-size:8pt; }
+  .card{ border:1px solid #222; background:#fff; margin:4px 0 10px; }
+  .card .hd{ background:var(--verde); color:#fff; padding:6px 10px; font-weight:700; display:flex; justify-content:space-between; }
+  .card .bd{ padding:8px 10px; font-size:9.6pt; }
+  .pill{ display:inline-block; border-radius:10px; padding:1px 8px; font-size:8.6pt; font-weight:700; background:#fff; color:var(--verde); }
+  .chk li{ list-style:none; margin-left:-18px; }
+
+  .content{ overflow:hidden; }
+  .content > *:first-child{ margin-top:0 !important; }
+  h1{ font-size:15pt; } h2{ font-size:12.5pt; } h3{ font-size:11pt; color:var(--cafe); margin:10px 0 5px; }
+  p, li{ font-size:10.5pt; }
+  .fig{ display:block; max-width:100%; border:1px solid #222; margin:4px auto; background:#fff; }
+  .figs{ display:flex; gap:10px; } .figs > div{ flex:1; }
+  .note{ border:1px solid #2E74B5; border-left:5px solid #2E74B5; background:#f2f7fc; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .warn{ border:1px solid #c00000; border-left:5px solid #c00000; background:#fff5f5; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .tip{ border:1px solid #538135; border-left:5px solid #538135; background:#f3f9ee; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .note p,.warn p,.tip p{ margin:0 0 4px; font-size:10pt; }
+  .q{ border:1px solid #bfbfbf; background:#fff; margin:0 0 6px; padding:5px 9px; }
+  .q b.p{ color:var(--azul); display:block; font-size:10.5pt; margin-bottom:2px; }
+  .q span{ font-size:10pt; line-height:1.35; display:block; text-align:justify; }
+  .tree{ font-family:Consolas,"Courier New",monospace; font-size:8.6pt; line-height:1.32; background:#fbfbfb; border:1px solid #222; padding:7px 9px; white-space:pre; margin:4px 0 8px; }
+  pre{ font-size:8.2pt; }
+  table{ font-size:9.4pt; }
+  .tag{ display:inline-block; border-radius:9px; padding:0 7px; font-size:8.6pt; font-weight:700; color:#fff; }
+  .who{ background:#eef4fb; border-left:4px solid var(--azul); padding:4px 10px; margin:0 0 8px; font-size:10.5pt; }
+  .toc li{ font-size:10.5pt; margin-bottom:2px; }
+</style></head><body>
+<style>
+  table.ln td:first-child{ font-family:Consolas,monospace; width:11%; text-align:center; color:var(--azul); font-weight:700; white-space:nowrap; }
+  table.ln td code, td code{ font-size:8.8pt; }
+  .eg{ border:1px solid #bf9000; border-left:5px solid #bf9000; background:#fffaf0; padding:6px 10px; margin:4px 0 8px; font-size:10pt; }
+  .eg p{ margin:0 0 4px; font-size:10pt; }
+  .paso{ border:1px solid #222; background:#fff; padding:6px 10px; margin:0 0 6px; }
+  .paso b.n{ display:inline-block; width:20px; height:20px; border-radius:50%; background:var(--oro); color:#fff; text-align:center; line-height:20px; font-size:9pt; margin-right:6px; }
+</style>
+<section class="page">
+  <img class="wm" src="assets/marca_agua.png" alt="">
+  <img class="logo-l" src="assets/logo_tecnm.png" alt="">
+  <img class="logo-r" src="assets/logo_itc.png" alt="">
+  <div class="foot">AGOSTO-DICIEMBRE 2026.</div>
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:40px">
+      <p class="big" style="text-align:center">GUÍA DEL BACKEND LÍNEA POR LÍNEA</p>
+      <p class="lbl" style="text-align:center;margin-top:10px">CATÁLOGO DE PRODUCTOS CON PERN</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:10.5pt;margin-top:8px">Qué hace y qué significa cada archivo y cada línea · Cómo agregar, editar y eliminar · Cambios que puede pedir el profesor · Swagger</p>
+    </div>
+    <div class="blk"><p class="lbl" style="text-align:center">ASIGNATURA:</p><p class="val" style="text-align:center">INGENIERÍA DE SOFTWARE</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">DOCENTE:</p><p class="val" style="text-align:center">JOSÉ GUILLERMO FIERRO MENDOZA</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">ELABORÓ (RESPONSABLE DEL BACKEND):</p>
+      <p class="val" style="text-align:center;margin-top:10px">BAUTISTA ROJAS VICTOR BENJAMIN</p></div>
+  </div>
+</section>
+
+<div id="flujo">
+
+<h1>Cómo usar esta guía</h1>
+<p>Esta guía recorre <b>todo el backend</b> de arriba hacia abajo, carpeta por carpeta, en el mismo orden en que lo estudiamos. De cada archivo verás el <b>código completo con número de línea</b> y una tabla que explica qué hace y qué significa cada línea, con ejemplos.</p>
+<div class="note"><p><b>Recuadros azules:</b> conceptos clave. <b>Amarillos:</b> ejemplos con valores reales. <b>Verdes:</b> cómo contestarle al profesor. <b>Rojos:</b> errores comunes.</p></div>
+<h2>Índice</h2>
+<ol class="toc">
+  <li>El mapa: diagrama de arquitectura y recorrido de una petición</li>
+  <li>Lo básico que debes saber antes de leer código</li>
+  <li><code>db/</code> · la base de datos</li>
+  <li><code>src/config/</code> · conexión y configuración de la sesión</li>
+  <li><code>src/dto/</code> · reglas de los datos (Zod)</li>
+  <li><code>src/middleware/</code> · los guardias</li>
+  <li><code>src/routes/</code> · el mapa de URLs</li>
+  <li><code>src/controllers/</code> · el trabajo real con la base de datos</li>
+  <li><code>src/app.js</code>, <code>src/server.js</code> y Swagger · el armado del servidor y la documentación</li>
+  <li><code>tests/</code> · las 68 pruebas automáticas</li>
+  <li><code>package.json</code> y <code>.env.example</code></li>
+  <li>Recorridos completos de principio a fin</li>
+  <li>Práctica: agregar, editar y eliminar productos (app, Swagger, Postman y SQL)</li>
+  <li>Cambios que el profesor puede pedir, paso a paso</li>
+  <li>Banco de preguntas con respuesta</li>
+</ol>
+
+<div class="salto"></div>
+<h1>1. El mapa: diagrama de arquitectura</h1>
+<p style="font-size:9.5pt;color:#555;margin:0 0 4px">Gira la hoja para leerlo. El original está en <code>Diagrama_Arquitectura.pdf</code>.</p>
+<div style="position:relative;height:700px;width:100%"><img src="assets/diagrama_arquitectura.png" alt="Diagrama de arquitectura" style="position:absolute;width:698px;height:auto;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);border:1px solid #222;background:#fff"></div>
+<div class="salto"></div>
+<h1>1. El mapa: cómo se lee</h1>
+<p>El backend es la parte del centro: <b>Express corriendo en Node.js</b>. Recibe peticiones HTTP del navegador (React), decide si la persona puede hacer lo que pide, valida los datos, habla con <b>PostgreSQL en Neon</b> y contesta en JSON.</p>
+
+<h2>La fila por la que pasa cada petición</h2>
+<p>Piensa en el backend como la entrada de un antro con varios guardias en fila. La petición pasa por cada uno en orden; cualquiera la puede regresar.</p>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:28%">Pieza</th><th style="width:30%">Archivo</th><th>Qué hace</th></tr>
+  <tr><td>1</td><td>Preparación general</td><td><code>app.js</code></td><td>Lee el JSON, lee las cookies, pone cabeceras de seguridad, escribe el log.</td></tr>
+  <tr><td>2</td><td>Ruta</td><td><code>routes/*.js</code></td><td>Según el método y la URL, decide qué guardias y qué controlador tocan.</td></tr>
+  <tr><td>3</td><td>Guardia de sesión</td><td><code>middleware/auth.js</code> · <code>requireAuth</code></td><td>¿Quién eres? Sin token válido → <b>401</b>.</td></tr>
+  <tr><td>4</td><td>Guardia de rol</td><td><code>middleware/auth.js</code> · <code>requireRole</code></td><td>¿Tienes permiso? Rol no permitido → <b>403</b>.</td></tr>
+  <tr><td>5</td><td>Guardia de datos</td><td><code>middleware/validate.js</code> + <code>dto/</code></td><td>¿Tus datos cumplen las reglas? No → <b>400</b>.</td></tr>
+  <tr><td>6</td><td>Controlador</td><td><code>controllers/*.js</code></td><td>Hace el SQL y contesta <b>200/201</b>, <b>404</b> o <b>500</b>.</td></tr>
+  <tr><td>7</td><td>Base de datos</td><td><code>config/db.js</code> → Neon</td><td>Guarda y regresa los datos.</td></tr>
+</table>
+
+<h2>Estructura de la carpeta backend</h2>
+<div class="tree">backend/
+├── db/                       ← scripts para crear y llenar la base de datos
+│   ├── schema.sql            tabla products
+│   ├── users.sql             tabla users (roles)
+│   ├── seed.sql              2 productos de ejemplo
+│   ├── empty.sql             vacía la tabla products
+│   ├── run-sql.js            ejecuta un archivo .sql contra Neon
+│   └── seed-users.js         crea las cuentas admin y usuario con bcrypt
+├── src/
+│   ├── config/   db.js (conexión) · auth.js (secreto, cookie)
+│   ├── dto/      productDto.js · authDto.js   (reglas con Zod)
+│   ├── middleware/ auth.js (401/403) · validate.js (400)
+│   ├── routes/   productRoutes.js · authRoutes.js
+│   ├── controllers/ productController.js · authController.js
+│   ├── docs/     openapi.js   (documentación Swagger de la API)
+│   ├── app.js                arma Express (no escucha puerto)
+│   └── server.js             enciende el servidor (listen)
+├── tests/                    68 pruebas con Jest + Supertest
+├── .env                      secretos reales (NO se sube a GitHub)
+├── .env.example              plantilla de .env (sí se sube)
+└── package.json              dependencias y comandos</div>
+
+<div class="salto"></div>
+<h1>2. Lo básico antes de leer código</h1>
+<h2><code>req</code>, <code>res</code> y <code>next</code></h2>
+<table>
+  <tr><th style="width:14%">Nombre</th><th>Qué es</th><th style="width:38%">Ejemplo</th></tr>
+  <tr><td><code>req</code></td><td>La <b>petición</b> que llegó, con todo lo que mandó el cliente.</td><td><code>req.body</code> = JSON enviado<br><code>req.params</code> = <code>{ id: "7" }</code> en <code>/products/7</code><br><code>req.cookies</code> = <code>{ token: "eyJ..." }</code></td></tr>
+  <tr><td><code>res</code></td><td>La <b>respuesta</b>. Con ella se le contesta al cliente.</td><td><code>res.status(404).json({...})</code></td></tr>
+  <tr><td><code>next</code></td><td>Función que significa <b>“todo bien, pasa al siguiente”</b>.</td><td><code>next()</code></td></tr>
+</table>
+<div class="note"><p><b>Regla de oro del middleware:</b> cada guardia hace solo una de dos cosas: <b>contesta</b> (<code>return res.status(...).json(...)</code>, y la petición termina ahí) o <b>deja pasar</b> (<code>next()</code>). El <code>return</code> es para que la función se detenga y no siga bajando hasta el <code>next()</code>.</p></div>
+
+<h2>Sintaxis de JavaScript que aparece en el proyecto</h2>
+<table>
+  <tr><th style="width:30%">Escritura</th><th>Significado</th></tr>
+  <tr><td><code>import x from "lib"</code></td><td>Trae una librería o archivo. <code>export</code> permite que otro archivo lo use.</td></tr>
+  <tr><td><code>const f = (a, b) =&gt; { ... }</code></td><td>Función flecha: recibe <code>a</code> y <code>b</code> y ejecuta lo de las llaves.</td></tr>
+  <tr><td><code>const f = (x) =&gt; (req, res, next) =&gt; {...}</code></td><td><b>Fábrica de funciones</b>: le das <code>x</code> y te regresa un middleware ya configurado.</td></tr>
+  <tr><td><code>async</code> / <code>await</code></td><td>La función hace algo que tarda (base de datos); <code>await</code> espera la respuesta antes de seguir.</td></tr>
+  <tr><td><code>try { } catch (error) { }</code></td><td>Intenta; si algo truena, salta al <code>catch</code> en lugar de tumbar el servidor.</td></tr>
+  <tr><td><code>const { a, b } = obj</code></td><td>Desestructuración: saca <code>obj.a</code> y <code>obj.b</code> en variables.</td></tr>
+  <tr><td><code>const [primero] = lista</code></td><td>Saca el primer elemento de un arreglo (<code>lista[0]</code>).</td></tr>
+  <tr><td><code>{ ...obj, c: 1 }</code></td><td>Operador <i>spread</i>: copia todo lo de <code>obj</code> y agrega <code>c</code>.</td></tr>
+  <tr><td><code>(...roles)</code></td><td>Parámetro <i>rest</i>: junta todos los argumentos en un arreglo.</td></tr>
+  <tr><td><code>a?.b</code></td><td>Si <code>a</code> no existe, da <code>undefined</code> en vez de tronar.</td></tr>
+  <tr><td><code>a ?? b</code> · <code>a || b</code></td><td>Usa <code>b</code> si <code>a</code> es nulo / si <code>a</code> es “falso” (vacío, 0, undefined).</td></tr>
+  <tr><td><code>cond ? x : y</code></td><td>If corto: si la condición es verdadera da <code>x</code>, si no da <code>y</code>.</td></tr>
+  <tr><td><code>`Hola ${nombre}`</code></td><td>Plantilla de texto que mete el valor de una variable.</td></tr>
+  <tr><td><code>sql`... ${v} ...`</code></td><td>Consulta <b>parametrizada</b>: el valor viaja aparte del SQL (evita inyección SQL).</td></tr>
+</table>
+
+<h2>Códigos de estado HTTP del proyecto</h2>
+<table>
+  <tr><th style="width:12%">Código</th><th style="width:22%">Nombre</th><th>Cuándo lo usamos</th><th style="width:26%">Quién lo contesta</th></tr>
+  <tr><td>200</td><td>OK</td><td>Consultar, editar, eliminar, login, logout, me.</td><td>Controlador</td></tr>
+  <tr><td>201</td><td>Created</td><td>Se creó un producto.</td><td><code>createProduct</code></td></tr>
+  <tr><td>400</td><td>Bad Request</td><td>Datos inválidos, id raro, JSON mal escrito.</td><td><code>validate</code> / <code>app.js</code></td></tr>
+  <tr><td>401</td><td>Unauthorized</td><td>Sin sesión, sesión vencida o login incorrecto.</td><td><code>requireAuth</code> / <code>login</code></td></tr>
+  <tr><td>403</td><td>Forbidden</td><td>Hay sesión pero el rol no tiene permiso.</td><td><code>requireRole</code></td></tr>
+  <tr><td>404</td><td>Not Found</td><td>El producto o la ruta no existen.</td><td>Controlador / <code>app.js</code></td></tr>
+  <tr><td>429</td><td>Too Many Requests</td><td>Más de 10 intentos de login fallidos en 15 min.</td><td><code>loginLimiter</code></td></tr>
+  <tr><td>500</td><td>Internal Server Error</td><td>Algo falló adentro (por ejemplo, Neon no responde).</td><td><code>serverError</code> / <code>app.js</code></td></tr>
+</table>
+<div class="warn"><p><b>401 vs 403:</b> 401 = “no sé quién eres” (no hay sesión válida). 403 = “sí sé quién eres, pero no tienes permiso”. Es la pregunta más común.</p></div>
+
+<div class="salto"></div>
+<h1>3. Carpeta <code>db/</code> · la base de datos</h1>
+<p>Aquí están los archivos para <b>crear las tablas</b> y <b>llenarlas</b>. No forman parte del servidor: se ejecutan a mano una vez con <code>node db/run-sql.js archivo.sql</code>.</p>
+
+<h2>3.1 <code>schema.sql</code> · tabla de productos</h2>
+<pre>1  -- Esquema del catálogo (HU01)
+2  CREATE TABLE IF NOT EXISTS products (
+3    id          SERIAL PRIMARY KEY,
+4    name        VARCHAR(255)   NOT NULL CHECK (length(trim(name)) > 0),
+5    price       NUMERIC(10, 2) NOT NULL CHECK (price > 0),
+6    image       VARCHAR(500)   NOT NULL,
+7    created_at  TIMESTAMP      NOT NULL DEFAULT CURRENT_TIMESTAMP
+8  );</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>1</td><td>Comentario. En SQL los comentarios empiezan con <code>--</code>.</td></tr>
+  <tr><td>2</td><td><code>CREATE TABLE</code> crea la tabla <code>products</code>. <code>IF NOT EXISTS</code> = “solo si no existe”, así se puede ejecutar varias veces sin error.</td></tr>
+  <tr><td>3</td><td><code>id</code>: <code>SERIAL</code> = número entero que PostgreSQL <b>pone solo</b> y va subiendo (1, 2, 3…). <code>PRIMARY KEY</code> = identifica cada fila; no se repite ni puede ser nulo.</td></tr>
+  <tr><td>4</td><td><code>name</code>: texto de hasta 255 caracteres. <code>NOT NULL</code> = obligatorio. <code>CHECK (length(trim(name)) &gt; 0)</code> = quitando espacios, debe tener al menos una letra.</td></tr>
+  <tr><td>5</td><td><code>price</code>: <code>NUMERIC(10,2)</code> = número exacto de hasta 10 dígitos, 2 de ellos decimales (máx. 99,999,999.99). Se usa NUMERIC y no FLOAT porque con dinero no queremos errores de redondeo. <code>CHECK (price &gt; 0)</code> = debe ser positivo.</td></tr>
+  <tr><td>6</td><td><code>image</code>: la <b>URL</b> de la imagen (no la imagen en sí), hasta 500 caracteres.</td></tr>
+  <tr><td>7</td><td><code>created_at</code>: fecha y hora de creación. <code>DEFAULT CURRENT_TIMESTAMP</code> = si no la mandamos, se pone la hora actual. Sirve para ordenar “más nuevos primero”.</td></tr>
+</table>
+<div class="tip"><p><b>Defensa en dos capas:</b> las mismas reglas están en Zod (backend) y en los <code>CHECK</code> (base de datos). Si algún día alguien se salta la API, la base igual rechaza datos malos.</p></div>
+
+<h2>3.2 <code>users.sql</code> · tabla de usuarios</h2>
+<pre>4  CREATE TABLE IF NOT EXISTS users (
+5    id             SERIAL PRIMARY KEY,
+6    name           VARCHAR(100) NOT NULL,
+7    email          VARCHAR(255) NOT NULL UNIQUE,
+8    password_hash  VARCHAR(100) NOT NULL,   -- bcrypt, nunca la contraseña en texto plano
+9    role           VARCHAR(20)  NOT NULL DEFAULT 'usuario'
+10                  CHECK (role IN ('admin', 'usuario')),
+11   created_at     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+12 );</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>1–3</td><td>Comentarios: <code>admin</code> puede todo; <code>usuario</code> solo consulta (sirve para demostrar el 403).</td></tr>
+  <tr><td>5–6</td><td>Id automático y nombre visible del usuario.</td></tr>
+  <tr><td>7</td><td><code>UNIQUE</code> = no puede haber dos usuarios con el mismo correo. Esto también permite el <code>ON CONFLICT (email)</code> de <code>seed-users.js</code>.</td></tr>
+  <tr><td>8</td><td><code>password_hash</code>: se guarda el <b>hash de bcrypt</b> (unos 60 caracteres), <b>nunca</b> la contraseña real.</td></tr>
+  <tr><td>9–10</td><td><code>role</code>: por defecto <code>'usuario'</code>. El <code>CHECK ... IN</code> solo deja guardar <code>'admin'</code> o <code>'usuario'</code>.</td></tr>
+  <tr><td>11</td><td>Fecha de creación automática.</td></tr>
+</table>
+
+<h2>3.3 <code>seed.sql</code> y <code>empty.sql</code></h2>
+<pre>-- seed.sql
+2  INSERT INTO products (name, price, image) VALUES
+3    ('Audífonos inalámbricos', 899.00, 'https://images.unsplash.com/...'),
+4    ('Reloj inteligente',     1499.50, 'https://images.unsplash.com/...');
+
+-- empty.sql
+2  TRUNCATE TABLE products RESTART IDENTITY;</pre>
+<table class="ln">
+  <tr><th>Archivo</th><th>Qué hace</th></tr>
+  <tr><td>seed.sql</td><td>“Semilla”: mete <b>2 productos de ejemplo</b> en un solo <code>INSERT</code> con dos filas. No se manda <code>id</code> ni <code>created_at</code> porque se ponen solos.</td></tr>
+  <tr><td>empty.sql</td><td><code>TRUNCATE</code> vacía toda la tabla de golpe. <code>RESTART IDENTITY</code> reinicia el contador del <code>SERIAL</code>, así el siguiente producto vuelve a ser id 1. Sirve para probar el <b>catálogo vacío</b> (criterio de HU01).</td></tr>
+</table>
+
+<h2>3.4 <code>run-sql.js</code> · ejecutar un archivo .sql</h2>
+<pre>3  import { neon } from "@neondatabase/serverless";
+4  import dotenv from "dotenv";
+5  import fs from "fs";
+7  dotenv.config();
+8  const sql = neon(process.env.DATABASE_URL);
+9  const file = process.argv[2];
+10 const statements = fs.readFileSync(file, "utf8")
+11   .split("\n").filter((l) =&gt; !l.trim().startsWith("--")).join("\n")
+12   .split(";").map((s) =&gt; s.trim()).filter(Boolean);
+14 for (const stmt of statements) {
+15   await sql(stmt);
+16 }
+17 console.log(`OK ${file} (${statements.length} sentencia(s))`);
+18 const rows = await sql`SELECT id, name, price FROM products ORDER BY id`;
+19 console.table(rows);</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>3</td><td>Trae <code>neon</code>, el cliente para conectarse a PostgreSQL en Neon por internet.</td></tr>
+  <tr><td>4, 7</td><td><code>dotenv</code> lee el archivo <code>.env</code> y lo pone en <code>process.env</code>.</td></tr>
+  <tr><td>5</td><td><code>fs</code> (<i>file system</i>) sirve para leer archivos del disco.</td></tr>
+  <tr><td>8</td><td>Crea la conexión con la cadena <code>DATABASE_URL</code>.</td></tr>
+  <tr><td>9</td><td><code>process.argv</code> = lo que se escribió en la terminal. En <code>node db/run-sql.js db/schema.sql</code>, la posición 2 es <code>"db/schema.sql"</code>.</td></tr>
+  <tr><td>10</td><td>Lee el archivo completo como texto.</td></tr>
+  <tr><td>11</td><td>Lo parte en líneas, <b>quita las que son comentario</b> (<code>--</code>) y lo vuelve a unir.</td></tr>
+  <tr><td>12</td><td>Lo parte por cada <code>;</code> (cada sentencia SQL), quita espacios y descarta los pedazos vacíos (<code>filter(Boolean)</code>).</td></tr>
+  <tr><td>14–16</td><td>Ejecuta cada sentencia, una por una, esperando a que termine cada una.</td></tr>
+  <tr><td>17–19</td><td>Imprime “OK” y muestra en una tabla los productos que quedaron, para comprobar.</td></tr>
+</table>
+
+<h2>3.5 <code>seed-users.js</code> · crear las cuentas</h2>
+<pre>4  import bcrypt from "bcryptjs";
+...
+11 const cuentas = [
+12   { name: "Administrador", email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD, role: "admin" },
+13   { name: "Usuario de consulta", email: process.env.USER_EMAIL, password: process.env.USER_PASSWORD, role: "usuario" },
+14 ];
+16 for (const c of cuentas) {
+17   if (!c.email || !c.password) { console.error(...); process.exit(1); }
+21   if (c.password.length &lt; 12) { console.error(...); process.exit(1); }
+25   const hash = await bcrypt.hash(c.password, 12);
+26   await sql`
+27     INSERT INTO users (name, email, password_hash, role)
+28     VALUES (${c.name}, ${c.email.toLowerCase()}, ${hash}, ${c.role})
+29     ON CONFLICT (email) DO UPDATE
+30       SET name = EXCLUDED.name, password_hash = EXCLUDED.password_hash, role = EXCLUDED.role
+31   `;
+32   console.log(`OK ${c.role.padEnd(7)} ${c.email.toLowerCase()}`);
+33 }</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>4</td><td><code>bcryptjs</code>: librería para convertir contraseñas en <b>hash</b> (irreversible).</td></tr>
+  <tr><td>11–14</td><td>Lista de las 2 cuentas. Correos y contraseñas salen de <code>.env</code>, <b>no están escritos en el código</b> (así no se suben a GitHub).</td></tr>
+  <tr><td>17–20</td><td>Si falta un correo o contraseña en <code>.env</code>, avisa y termina el programa (<code>process.exit(1)</code> = salir con error).</td></tr>
+  <tr><td>21–24</td><td>Exige contraseñas de 12 caracteres o más.</td></tr>
+  <tr><td>25</td><td><code>bcrypt.hash(contraseña, 12)</code>: genera el hash con <b>costo 12</b> (2<sup>12</sup> = 4096 rondas). Más costo = más lento para un atacante que intente adivinar. Bcrypt además agrega una <b>sal</b> aleatoria: dos contraseñas iguales dan hashes distintos.</td></tr>
+  <tr><td>26–28</td><td>Inserta el usuario. El correo se guarda en minúsculas.</td></tr>
+  <tr><td>29–30</td><td><code>ON CONFLICT (email) DO UPDATE</code>: si el correo ya existe, en vez de dar error lo <b>actualiza</b>. <code>EXCLUDED</code> = los valores que se intentaron insertar. Así el script se puede correr las veces que sea (por ejemplo, para cambiar una contraseña).</td></tr>
+  <tr><td>32</td><td>Imprime “OK admin admin@…”. <code>padEnd(7)</code> rellena con espacios para que se vea alineado.</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>4. Carpeta <code>src/config/</code></h1>
+<h2>4.1 <code>db.js</code> · la conexión a la base</h2>
+<pre>1  import { neon } from "@neondatabase/serverless";
+2  import dotenv from "dotenv";
+4  dotenv.config();
+6  if (!process.env.DATABASE_URL) {
+7    console.warn("[db] DATABASE_URL no está definida. Copia .env.example a .env");
+8  }
+12 export const sql = neon(process.env.DATABASE_URL ?? "postgresql://invalid");</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>1</td><td>El cliente de Neon. Habla con PostgreSQL por HTTPS (ideal para servicios en la nube).</td></tr>
+  <tr><td>2, 4</td><td>Carga las variables del <code>.env</code>.</td></tr>
+  <tr><td>6–8</td><td>Si no hay <code>DATABASE_URL</code>, <b>solo avisa</b> (no truena). Así las pruebas pueden correr sin base de datos.</td></tr>
+  <tr><td>12</td><td>Crea y <b>exporta</b> la función <code>sql</code> que usan los controladores. Si no hay URL usa una falsa (<code>??</code>) para que el archivo cargue.</td></tr>
+</table>
+<div class="note"><p><b>Este es el único archivo que conoce la base de datos.</b> Por eso en las pruebas se “reemplaza” (se hace un <i>mock</i>) solo este archivo y todo lo demás funciona sin internet.</p></div>
+
+<h2>4.2 <code>auth.js</code> · configuración de la sesión</h2>
+<pre>5  const isProd = process.env.NODE_ENV === "production";
+7  if (!process.env.JWT_SECRET &amp;&amp; isProd) {
+8    throw new Error("JWT_SECRET es obligatorio en producción");
+9  }
+11 export const JWT_SECRET = process.env.JWT_SECRET || "solo-para-desarrollo-cambiar";
+12 export const JWT_EXPIRES_IN = "2h";
+13 export const COOKIE_NAME = "token";
+16 export const cookieOptions = {
+17   httpOnly: true,
+18   secure: isProd,
+19   sameSite: "strict",
+20   maxAge: 2 * 60 * 60 * 1000,
+21   path: "/",
+22 };</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>5</td><td><code>isProd</code> = <code>true</code> si estamos en Render (producción).</td></tr>
+  <tr><td>7–9</td><td>En producción, si no hay secreto, <b>el servidor no arranca</b>. Es preferible a arrancar con un secreto conocido.</td></tr>
+  <tr><td>11</td><td><code>JWT_SECRET</code>: la clave con la que se <b>firman</b> los tokens. Quien la conozca podría fabricar tokens, por eso va en <code>.env</code>. El texto de respaldo solo sirve en tu computadora.</td></tr>
+  <tr><td>12</td><td>El token vence a las <b>2 horas</b>.</td></tr>
+  <tr><td>13</td><td>La cookie se llama <code>token</code>.</td></tr>
+  <tr><td>17</td><td><code>httpOnly</code>: el JavaScript del navegador <b>no puede leer</b> la cookie. Si alguien inyecta un script (XSS), no puede robar la sesión.</td></tr>
+  <tr><td>18</td><td><code>secure</code>: en producción la cookie solo viaja por <b>HTTPS</b> (cifrada). En local es <code>false</code> porque usamos http.</td></tr>
+  <tr><td>19</td><td><code>sameSite: "strict"</code>: la cookie <b>no se envía</b> si la petición viene de otro sitio. Protege contra <b>CSRF</b> (que otra página haga acciones con tu sesión).</td></tr>
+  <tr><td>20</td><td><code>maxAge</code>: la cookie dura 2 horas, en milisegundos (2 × 60 × 60 × 1000 = 7,200,000).</td></tr>
+  <tr><td>21</td><td><code>path: "/"</code>: la cookie se manda en todas las rutas del sitio.</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>5. Carpeta <code>src/dto/</code> · reglas de los datos</h1>
+<div class="note"><p><b>DTO</b> (<i>Data Transfer Object</i>) = la forma exacta que deben tener los datos al <b>entrar</b> a la API y al <b>salir</b> de ella. Para revisar la entrada usamos <b>Zod</b>, una librería donde escribes las reglas y ella revisa y limpia los datos.</p></div>
+<h2>5.1 <code>productDto.js</code></h2>
+<pre>4  const toNumber = (value) =&gt;
+5    typeof value === "string" &amp;&amp; value.trim() !== "" ? Number(value) : value;
+
+11 export const productInputSchema = z
+12   .object({
+13     name: z
+14       .string({ required_error: "El nombre es obligatorio", invalid_type_error: "El nombre debe ser texto" })
+15       .trim()
+16       .min(1, "El nombre no puede estar vacío")
+17       .max(255, "El nombre admite máximo 255 caracteres"),
+18     price: z.preprocess(
+19       toNumber,
+20       z
+21         .number({ required_error: "El precio es obligatorio", invalid_type_error: "El precio debe ser numérico" })
+22         .finite("El precio debe ser numérico")
+23         .positive("El precio debe ser mayor que 0")
+24         // NUMERIC(10,2) redondearía 0.001 a 0.00 y el CHECK (price &gt; 0) fallaría con 500
+25         .multipleOf(0.01, "El precio admite máximo 2 decimales")
+26         .max(99999999.99, "El precio es demasiado grande")
+27     ),
+28     image: z
+29       .string({ required_error: "La imagen es obligatoria", invalid_type_error: "La imagen debe ser una URL" })
+30       .trim()
+31       .url("La imagen debe ser una URL válida")
+32       .max(500, "La URL admite máximo 500 caracteres")
+33       // La CSP de helmet solo permite imágenes https: una URL http se guardaría pero no se vería
+34       .refine((url) =&gt; /^https:\/\//i.test(url), "La URL debe iniciar con https://"),
+35   })
+36   .strict();</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>4–5</td><td><code>toNumber</code>: si llega un <b>texto con algo</b> (por ejemplo <code>"350"</code>) lo convierte a número (<code>350</code>). Si llega otra cosa (<code>null</code>, <code>true</code>, <code>""</code>) la deja igual para que Zod la rechace. Así <code>""</code> no se vuelve <code>0</code>.</td></tr>
+  <tr><td>11–12</td><td>El esquema es un <b>objeto</b> con 3 campos.</td></tr>
+  <tr><td>14</td><td><code>name</code> debe ser texto. Si falta: “El nombre es obligatorio”; si no es texto: “debe ser texto”.</td></tr>
+  <tr><td>15</td><td><code>.trim()</code> quita espacios al inicio y al final: <code>"  Mouse  "</code> → <code>"Mouse"</code>. <b>Primero limpia y luego revisa.</b></td></tr>
+  <tr><td>16–17</td><td>Ya limpio, debe tener de 1 a 255 caracteres. Así <code>"   "</code> se vuelve <code>""</code> y se rechaza.</td></tr>
+  <tr><td>18–19</td><td><code>z.preprocess(toNumber, ...)</code>: antes de revisar el precio, lo pasa por <code>toNumber</code>.</td></tr>
+  <tr><td>21</td><td>Debe ser número.</td></tr>
+  <tr><td>22</td><td><code>.finite()</code>: rechaza <code>Infinity</code> y <code>NaN</code> (por ejemplo, <code>"abc"</code> se vuelve <code>NaN</code>).</td></tr>
+  <tr><td>23</td><td><code>.positive()</code>: mayor que 0 (rechaza 0 y negativos).</td></tr>
+  <tr><td>24–25</td><td><b>(Nuevo, PR #13)</b> <code>.multipleOf(0.01)</code>: el precio debe ser múltiplo de 0.01, o sea, <b>máximo 2 decimales</b>. ¿Por qué? La columna es <code>NUMERIC(10,2)</code>: si llegara <code>0.001</code>, PostgreSQL lo redondearía a <code>0.00</code>, el <code>CHECK (price &gt; 0)</code> fallaría y el usuario vería un 500. Con esta regla recibe un 400 claro: “El precio admite máximo 2 decimales”.</td></tr>
+  <tr><td>26</td><td>Máximo que cabe en <code>NUMERIC(10,2)</code>.</td></tr>
+  <tr><td>29–30</td><td><code>image</code> es texto y se le quitan espacios.</td></tr>
+  <tr><td>31</td><td><code>.url()</code>: debe tener forma de URL.</td></tr>
+  <tr><td>32</td><td>Máximo 500 caracteres (igual que la columna).</td></tr>
+  <tr><td>33–34</td><td><b>(Cambió en PR #13)</b> <code>.refine(...)</code> = regla personalizada. La expresión regular <code>/^https:\/\//i</code> exige que empiece con <b><code>https://</code></b> (antes también aceptaba <code>http://</code>). Razón: la CSP de helmet en <code>app.js</code> solo deja cargar imágenes <code>https:</code>; una imagen <code>http</code> se guardaba pero no se veía. También evita URLs peligrosas como <code>javascript:alert(1)</code>, que <code>.url()</code> sí aceptaría.</td></tr>
+  <tr><td>36</td><td><code>.strict()</code>: si llega un campo que <b>no está en la lista</b> (por ejemplo <code>role</code> o <code>id</code>) se rechaza con “Campo no permitido”. Evita que alguien meta campos que no debería controlar.</td></tr>
+</table>
+
+<pre>39 export const idParamSchema = z.object({
+40   id: z.preprocess(
+41     toNumber,
+42     z.number({ invalid_type_error: "El id debe ser un número entero positivo" })
+43       .int(...).positive(...)
+46       .max(2147483647, "El id está fuera de rango")
+47   ),
+48 });
+
+51 export const toProductDTO = (row) =&gt; ({
+52   id: row.id,
+53   name: row.name,
+54   price: Number(row.price),
+55   image: row.image,
+56   created_at: row.created_at,
+57 });</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>39–48</td><td><code>idParamSchema</code>: revisa el <code>:id</code> de la URL. Llega como texto (<code>"7"</code>), se convierte a número y debe ser <b>entero, positivo y no mayor a 2,147,483,647</b> (el máximo de un <code>INTEGER</code> en PostgreSQL). Así <code>/products/abc</code>, <code>/products/-1</code> o <code>/products/1.5</code> dan 400 sin tocar la base.</td></tr>
+  <tr><td>51–57</td><td><code>toProductDTO</code>: DTO de <b>salida</b>. Toma la fila de la base y arma el objeto que se manda. Lo importante es la línea 54: PostgreSQL regresa <code>NUMERIC</code> como texto (<code>"350.00"</code>) y aquí se convierte a número (<code>350</code>).</td></tr>
+</table>
+
+<h2>5.2 <code>authDto.js</code></h2>
+<pre>4  export const loginSchema = z
+5    .object({
+6      email: z.string({ required_error: "El correo es obligatorio" })
+8        .trim()
+9        .toLowerCase()
+10       .email("Escribe un correo válido")
+11       .max(255),
+12     password: z.string({ required_error: "La contraseña es obligatoria" })
+14       .min(1, "La contraseña es obligatoria")
+15       .max(128, "La contraseña es demasiado larga"),
+16   })
+17   .strict();
+
+20 export const toUserDTO = (u) =&gt; ({ id: u.id, name: u.name, email: u.email, role: u.role });</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>8–9</td><td>Quita espacios y pasa a minúsculas: <code>" Admin@Catalogo.TEST "</code> → <code>"admin@catalogo.test"</code>.</td></tr>
+  <tr><td>10–11</td><td>Debe tener forma de correo; máximo 255.</td></tr>
+  <tr><td>12–15</td><td>Contraseña obligatoria, máximo 128 caracteres. Al password <b>no</b> se le hace <code>trim</code>: los espacios son parte de la contraseña. El máximo evita que manden textos gigantes para hacer lento a bcrypt.</td></tr>
+  <tr><td>17</td><td><code>.strict()</code>: no acepta campos extra (por ejemplo, alguien que mande <code>role: "admin"</code> en el login).</td></tr>
+  <tr><td>20</td><td><code>toUserDTO</code>: lo único que se revela del usuario. <b>Nunca</b> se manda el <code>password_hash</code>.</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>6. Carpeta <code>src/middleware/</code> · los guardias</h1>
+<h2>6.1 <code>auth.js</code> · ¿quién eres? y ¿puedes?</h2>
+<pre>1  import jwt from "jsonwebtoken";
+2  import { JWT_SECRET, COOKIE_NAME } from "../config/auth.js";
+
+9  export const requireAuth = (req, res, next) =&gt; {
+10   const token = req.cookies?.[COOKIE_NAME];
+11   if (!token) {
+12     return res.status(401).json({ success: false, message: "Inicia sesión para continuar" });
+13   }
+14   try {
+15     const payload = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] });
+16     req.user = { id: Number(payload.sub), name: payload.name, email: payload.email, role: payload.role };
+17     next();
+18   } catch {
+19     return res.status(401).json({ success: false, message: "Tu sesión expiró o no es válida" });
+20   }
+21 };
+
+27 export const requireRole = (...roles) =&gt; (req, res, next) =&gt; {
+28   if (!roles.includes(req.user?.role)) {
+29     return res.status(403).json({ success: false, message: "No tienes permiso para esta acción" });
+30   }
+31   next();
+32 };</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>1</td><td><code>jsonwebtoken</code>: crea y verifica tokens JWT.</td></tr>
+  <tr><td>2</td><td>Trae la clave secreta y el nombre de la cookie.</td></tr>
+  <tr><td>9</td><td><code>requireAuth</code> es un middleware: recibe <code>req, res, next</code>.</td></tr>
+  <tr><td>10</td><td>Saca el token de la cookie <code>token</code>. <code>?.</code> = si no hay cookies, da <code>undefined</code> en vez de tronar.</td></tr>
+  <tr><td>11–13</td><td>No hay token → <b>401 “Inicia sesión para continuar”</b> y se detiene.</td></tr>
+  <tr><td>14</td><td><code>try</code> porque <code>jwt.verify</code> <b>lanza un error</b> si el token es malo.</td></tr>
+  <tr><td>15</td><td><b>La línea clave.</b> Revisa: (1) que la <b>firma</b> coincida con <code>JWT_SECRET</code> (si alguien editó el token para hacerse admin, la firma ya no coincide); (2) que <b>no haya vencido</b>; (3) que use el algoritmo <code>HS256</code> (rechaza tokens “sin firma”). Si todo está bien, regresa el <b>payload</b> (los datos guardados dentro del token).</td></tr>
+  <tr><td>16</td><td>Apunta en <code>req.user</code> quién es la persona para los siguientes guardias y el controlador. <code>sub</code> (<i>subject</i>) guarda el id como texto; <code>Number()</code> lo convierte.</td></tr>
+  <tr><td>17</td><td>Sesión válida → pasa al siguiente.</td></tr>
+  <tr><td>18–20</td><td>Token falso, editado o vencido → <b>401 “Tu sesión expiró o no es válida”</b>.</td></tr>
+  <tr><td>27</td><td><code>requireRole</code> es una <b>fábrica</b>: <code>requireRole("admin")</code> regresa un middleware que solo deja pasar admins. <code>...roles</code> junta los roles en un arreglo: <code>["admin"]</code>.</td></tr>
+  <tr><td>28</td><td>¿El rol del usuario está en la lista? <code>["admin"].includes("usuario")</code> = <code>false</code> → entra al if.</td></tr>
+  <tr><td>29</td><td>Rol no permitido → <b>403 “No tienes permiso para esta acción”</b>.</td></tr>
+  <tr><td>31</td><td>Rol permitido → pasa al siguiente.</td></tr>
+</table>
+<div class="eg"><p><b>Ejemplo:</b> el usuario de consulta intenta crear un producto. Línea 10: sí trae token. Línea 15: el token es auténtico, <code>payload.role = "usuario"</code>. Línea 16: <code>req.user.role = "usuario"</code>. Línea 17: pasa a <code>requireRole("admin")</code>. Línea 28: <code>["admin"]</code> no incluye <code>"usuario"</code>. Línea 29: <b>403</b>. El controlador nunca se ejecuta.</p></div>
+<div class="tip"><p><b>Sesión sin estado (stateless):</b> el servidor no guarda las sesiones en ningún lado. El token trae los datos y la firma demuestra que son reales. La <b>cookie</b> es solo la bolsa donde el navegador guarda el token y lo manda solo en cada petición.</p></div>
+
+<h2>6.2 <code>validate.js</code> · ¿tus datos están bien?</h2>
+<pre>6  export const validate = (schema, source = "body") =&gt; (req, res, next) =&gt; {
+7    const result = schema.safeParse(req[source] ?? {});
+8    if (!result.success) {
+9      const errors = {};
+10     for (const issue of result.error.issues) {
+11       const field =
+12         issue.code === "unrecognized_keys" ? issue.keys.join(", ") : issue.path.join(".") || "body";
+13       if (!errors[field]) {
+14         errors[field] = issue.code === "unrecognized_keys" ? "Campo no permitido" : issue.message;
+15       }
+16     }
+17     return res.status(400).json({ success: false, message: "Datos inválidos", errors });
+18   }
+19   req.validated = { ...(req.validated || {}), [source]: result.data };
+20   next();
+21 };</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>6</td><td>Otra <b>fábrica</b>. <code>schema</code> = reglas de Zod a usar. <code>source</code> = de dónde salen los datos: <code>"body"</code> (por defecto, el JSON) o <code>"params"</code> (el <code>:id</code> de la URL).</td></tr>
+  <tr><td>7</td><td><code>safeParse</code> revisa los datos <b>sin tronar</b> y regresa <code>{ success: true, data }</code> o <code>{ success: false, error }</code>. <code>?? {}</code> = si no llegó nada, revisa un objeto vacío.</td></tr>
+  <tr><td>8</td><td>Si la revisión falló…</td></tr>
+  <tr><td>9</td><td>Caja vacía para juntar los errores como <code>{ campo: "mensaje" }</code>.</td></tr>
+  <tr><td>10</td><td>Recorre cada problema (<code>issue</code>) que encontró Zod.</td></tr>
+  <tr><td>11–12</td><td>If corto para saber el campo: si es un <b>campo que sobra</b> (<code>unrecognized_keys</code>, lo detecta <code>.strict()</code>), los nombres vienen en la lista <code>issue.keys</code> (ej. <code>["role"]</code> → <code>"role"</code>). Si es un error normal, viene en la lista <code>issue.path</code> (ej. <code>["price"]</code> → <code>"price"</code>). Si <code>path</code> viene vacío (error del cuerpo completo), usa <code>"body"</code>.</td></tr>
+  <tr><td>13–15</td><td>Guarda <b>solo el primer error</b> de cada campo. Si es un campo que sobra pone “Campo no permitido”; si no, el mensaje que escribimos en Zod.</td></tr>
+  <tr><td>17</td><td>Contesta <b>400</b> con todos los errores. El controlador no corre y la base no se toca.</td></tr>
+  <tr><td>19</td><td>Datos válidos: guarda la <b>versión limpia</b> en <code>req.validated.body</code> o <code>req.validated.params</code>. El <code>...</code> conserva lo que ya hubiera; en <b>PUT</b> pasan dos <code>validate</code> y así no se pierde el <code>id</code>.</td></tr>
+  <tr><td>20</td><td>Pasa al controlador.</td></tr>
+</table>
+<div class="eg"><p><b>Ejemplo:</b> el admin manda <code>{ "name": "   ", "price": -5, "image": "Mouse", "role": "admin" }</code>. Respuesta:</p>
+<p><code>400 { success:false, message:"Datos inválidos", errors:{ name:"El nombre no puede estar vacío", price:"El precio debe ser mayor que 0", image:"La imagen debe ser una URL válida", role:"Campo no permitido" } }</code></p></div>
+<div class="warn"><p><b>¿Por qué el controlador no usa <code>req.body</code>?</b> Porque <code>req.body</code> trae los datos <b>crudos</b> (con espacios, precio como texto). <code>req.validated</code> solo existe si los datos pasaron la revisión, así es imposible que el controlador use algo sin validar.</p></div>
+
+<div class="salto"></div>
+<h1>7. Carpeta <code>src/routes/</code> · el mapa de URLs</h1>
+<h2>7.1 <code>productRoutes.js</code></h2>
+<pre>1  import express from "express";
+2  import { getProducts, createProduct, getProduct, updateProduct, deleteProduct } from "../controllers/productController.js";
+3  import { validate } from "../middleware/validate.js";
+4  import { requireAuth, requireRole } from "../middleware/auth.js";
+5  import { productInputSchema, idParamSchema } from "../dto/productDto.js";
+7  const router = express.Router();
+13 const soloAdmin = [requireAuth, requireRole("admin")];
+16 router.get("/", getProducts);
+17 router.get("/:id", validate(idParamSchema, "params"), getProduct);
+20 router.post("/", ...soloAdmin, validate(productInputSchema), createProduct);
+21 router.put("/:id", ...soloAdmin, validate(idParamSchema, "params"), validate(productInputSchema), updateProduct);
+22 router.delete("/:id", ...soloAdmin, validate(idParamSchema, "params"), deleteProduct);
+24 export default router;</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>1–5</td><td>Trae Express, los 5 controladores, el validador, los guardias de sesión y rol, y los esquemas.</td></tr>
+  <tr><td>7</td><td><code>express.Router()</code> = un “mini servidor” con sus propias rutas. En <code>app.js</code> se monta en <code>/api/products</code>, así que aquí <code>"/"</code> significa <code>/api/products</code>.</td></tr>
+  <tr><td>13</td><td><code>soloAdmin</code>: arreglo con los dos guardias, para no repetirlos en cada ruta.</td></tr>
+  <tr><td>16</td><td><code>GET /api/products</code>: <b>público</b>, directo al controlador.</td></tr>
+  <tr><td>17</td><td><code>GET /api/products/:id</code>: público; primero valida que el id sea número. <code>:id</code> = parte variable de la URL.</td></tr>
+  <tr><td>20</td><td><code>POST</code>: <code>...soloAdmin</code> “desempaca” el arreglo, así quedan en fila: <code>requireAuth</code> → <code>requireRole("admin")</code> → <code>validate</code> → <code>createProduct</code>.</td></tr>
+  <tr><td>21</td><td><code>PUT</code>: sesión → rol → valida el <b>id</b> → valida el <b>cuerpo</b> → <code>updateProduct</code>.</td></tr>
+  <tr><td>22</td><td><code>DELETE</code>: sesión → rol → valida id → <code>deleteProduct</code>. No lleva cuerpo.</td></tr>
+  <tr><td>24</td><td>Exporta el router para montarlo en <code>app.js</code>.</td></tr>
+</table>
+<div class="tip"><p><b>¿Por qué el orden es sesión → rol → validación?</b> Para no darle información a quien no tiene permiso. Si un visitante manda datos malos recibe <b>401</b>, no los errores de validación. Así nadie sin permiso puede “explorar” las reglas de la API.</p></div>
+<table>
+  <tr><th>Método y ruta</th><th>Visitante</th><th>usuario</th><th>admin</th></tr>
+  <tr><td>GET /api/products, GET /:id</td><td>✅ 200</td><td>✅ 200</td><td>✅ 200</td></tr>
+  <tr><td>POST /api/products</td><td>❌ 401</td><td>❌ 403</td><td>✅ 201</td></tr>
+  <tr><td>PUT /api/products/:id</td><td>❌ 401</td><td>❌ 403</td><td>✅ 200</td></tr>
+  <tr><td>DELETE /api/products/:id</td><td>❌ 401</td><td>❌ 403</td><td>✅ 200</td></tr>
+</table>
+
+<h2>7.2 <code>authRoutes.js</code></h2>
+<pre>2  import rateLimit from "express-rate-limit";
+10 // OWASP: limitar intentos para frenar ataques de fuerza bruta.
+11 // Solo cuentan los intentos fallidos: en una escuela muchos usuarios comparten la misma IP pública.
+12 const loginLimiter = rateLimit({
+13   windowMs: 15 * 60 * 1000,
+14   limit: Number(process.env.LOGIN_MAX_ATTEMPTS) || 10,
+15   skipSuccessfulRequests: true,
+16   standardHeaders: "draft-7",
+17   legacyHeaders: false,
+18   message: { success: false, message: "Demasiados intentos. Espera 15 minutos e intenta de nuevo." },
+19 });
+21 router.post("/login", loginLimiter, validate(loginSchema), login);
+22 router.post("/logout", logout);
+23 router.get("/me", requireAuth, me);</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>2</td><td><code>express-rate-limit</code>: cuenta peticiones por IP y bloquea si son demasiadas.</td></tr>
+  <tr><td>13</td><td>Ventana de tiempo: 15 minutos en milisegundos.</td></tr>
+  <tr><td>14</td><td>Máximo de intentos: el de <code>.env</code> o 10 si no hay.</td></tr>
+  <tr><td>15</td><td><b>(Nuevo, PR #13)</b> <code>skipSuccessfulRequests: true</code>: <b>solo cuentan los intentos fallidos</b> (respuestas 4xx o 5xx). Un login correcto no gasta intentos. Razón: en la escuela muchos compartimos la misma IP pública; sin esto, 10 compañeros que entran bien bloquearían a todo el salón.</td></tr>
+  <tr><td>16–17</td><td>Manda cabeceras estándar <code>RateLimit</code> (cuántos intentos quedan) y no las viejas <code>X-RateLimit</code>.</td></tr>
+  <tr><td>18</td><td>Respuesta cuando se pasa del límite: <b>429</b> con ese mensaje. Frena ataques de <b>fuerza bruta</b> (probar miles de contraseñas).</td></tr>
+  <tr><td>21</td><td><code>POST /api/auth/login</code>: contador → valida correo y contraseña → <code>login</code>.</td></tr>
+  <tr><td>22</td><td><code>POST /api/auth/logout</code>: público (borrar una cookie no necesita permiso).</td></tr>
+  <tr><td>23</td><td><code>GET /api/auth/me</code>: requiere sesión; regresa quién eres. React lo llama al cargar la página para saber si sigues con sesión.</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>8. Carpeta <code>src/controllers/</code></h1>
+<p>El controlador es <b>el último de la fila</b>: solo llega una petición que ya pasó todos los guardias. Su trabajo es <b>hablar con la base de datos y contestar</b>. Por eso no recibe <code>next</code>.</p>
+<h2>8.1 <code>productController.js</code></h2>
+<pre>1  import { sql } from "../config/db.js";
+2  import { toProductDTO } from "../dto/productDto.js";
+4  const notFound = (res) =&gt; res.status(404).json({ success: false, message: "Producto no encontrado" });
+6  const serverError = (res, where, error) =&gt; {
+7    if (process.env.NODE_ENV !== "test") console.error(`Error en ${where}:`, error.message);
+8    res.status(500).json({ success: false, message: "Error interno del servidor" });
+9  };</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>1–2</td><td>La conexión <code>sql</code> y el DTO de salida.</td></tr>
+  <tr><td>4</td><td>Ayudita para contestar <b>404</b> sin repetir el código en 3 funciones.</td></tr>
+  <tr><td>6–9</td><td>Ayudita para errores inesperados: imprime el detalle en la <b>consola del servidor</b> (menos en pruebas) y al cliente le da un <b>500 genérico</b>. No se manda el error real porque podría revelar detalles internos (tablas, SQL).</td></tr>
+</table>
+
+<h3><code>getProducts</code> · GET /api/products (HU01)</h3>
+<pre>13 export const getProducts = async (req, res) =&gt; {
+14   try {
+15     const products = await sql`
+16       SELECT id, name, price, image, created_at
+17       FROM products
+18       ORDER BY created_at DESC, id DESC
+19     `;
+20     res.status(200).json({ success: true, data: products.map(toProductDTO) });
+21   } catch (error) {
+22     serverError(res, "getProducts", error);
+23   }
+24 };</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>13</td><td><code>async</code> porque va a esperar a la base de datos.</td></tr>
+  <tr><td>15</td><td><code>await sql`...`</code>: ejecuta el SQL y espera el resultado, que es un <b>arreglo de filas</b>.</td></tr>
+  <tr><td>16–17</td><td>Pide esas 5 columnas de la tabla <code>products</code> (se listan en vez de <code>*</code> para traer solo lo necesario).</td></tr>
+  <tr><td>18</td><td>Más nuevos primero (<code>DESC</code> = descendente). <code>id DESC</code> desempata si dos tienen la misma hora.</td></tr>
+  <tr><td>20</td><td><code>.map(toProductDTO)</code> aplica el DTO a cada fila (precio a número) y contesta <b>200</b>. Si la tabla está vacía, <code>data: []</code>: no es error, es catálogo vacío.</td></tr>
+  <tr><td>21–23</td><td>Si Neon falla → 500.</td></tr>
+</table>
+
+<h3><code>createProduct</code> · POST /api/products (HU02)</h3>
+<pre>28 export const createProduct = async (req, res) =&gt; {
+29   const { name, price, image } = req.validated.body;
+30   try {
+31     const [product] = await sql`
+32       INSERT INTO products (name, price, image)
+33       VALUES (${name}, ${price}, ${image})
+34       RETURNING id, name, price, image, created_at
+35     `;
+36     res.status(201).json({ success: true, data: toProductDTO(product) });</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>29</td><td>Saca los 3 datos <b>ya validados y limpios</b>.</td></tr>
+  <tr><td>31</td><td><code>[product]</code>: <code>sql</code> siempre regresa un arreglo; los corchetes toman el primer elemento.</td></tr>
+  <tr><td>32</td><td>Inserta en esas 3 columnas. <code>id</code> y <code>created_at</code> los pone PostgreSQL.</td></tr>
+  <tr><td>33</td><td><code>${name}</code> etc.: <b>consulta parametrizada</b>. El valor no se pega dentro del texto SQL; viaja aparte como <code>$1, $2, $3</code>. Si alguien escribe de nombre <code>'; DROP TABLE products; --</code>, se guarda tal cual como texto. <b>Imposible la inyección SQL.</b></td></tr>
+  <tr><td>34</td><td><code>RETURNING</code>: regresa la fila recién creada (con su id nuevo) sin hacer otra consulta.</td></tr>
+  <tr><td>36</td><td><b>201 Created</b>: el código correcto cuando se crea algo.</td></tr>
+</table>
+
+<h3><code>getProduct</code> · GET /api/products/:id</h3>
+<pre>44   const { id } = req.validated.params;
+46     const [product] = await sql`
+47       SELECT id, name, price, image, created_at FROM products
+49       WHERE id = ${id}
+50     `;
+51     if (!product) return notFound(res);
+52     res.status(200).json({ success: true, data: toProductDTO(product) });</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>44</td><td>El id de la URL, ya convertido a número por <code>idParamSchema</code>.</td></tr>
+  <tr><td>49</td><td><code>WHERE</code>: solo la fila con ese id.</td></tr>
+  <tr><td>51</td><td>Si no existe, el arreglo viene vacío, <code>product</code> es <code>undefined</code> → <b>404</b>.</td></tr>
+  <tr><td>52</td><td>Si existe → <b>200</b>. React lo usa para llenar la pantalla de edición.</td></tr>
+</table>
+
+<h3><code>updateProduct</code> · PUT /api/products/:id (HU03)</h3>
+<pre>60   const { id } = req.validated.params;
+61   const { name, price, image } = req.validated.body;
+63     const [product] = await sql`
+64       UPDATE products
+65       SET name = ${name}, price = ${price}, image = ${image}
+66       WHERE id = ${id}
+67       RETURNING id, name, price, image, created_at
+68     `;
+69     if (!product) return notFound(res);
+70     res.status(200).json({ success: true, data: toProductDTO(product) });</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>60–61</td><td>Usa las <b>dos</b> cosas validadas: el id y el cuerpo.</td></tr>
+  <tr><td>64–65</td><td>Modifica los 3 campos. Se mandan completos porque el formulario de edición manda el producto completo (por eso es PUT y no PATCH).</td></tr>
+  <tr><td>66</td><td><b>Solo</b> la fila con ese id. ⚠️ Sin <code>WHERE</code> se cambiarían <b>todos</b> los productos.</td></tr>
+  <tr><td>67</td><td>Regresa la fila ya editada.</td></tr>
+  <tr><td>69</td><td>Si no había fila con ese id, <code>RETURNING</code> viene vacío → 404. <b>No hace falta un SELECT antes.</b></td></tr>
+</table>
+
+<h3><code>deleteProduct</code> · DELETE /api/products/:id (HU04)</h3>
+<pre>78   const { id } = req.validated.params;
+80     const [product] = await sql`
+81       DELETE FROM products
+82       WHERE id = ${id}
+83       RETURNING id, name, price, image, created_at
+84     `;
+85     if (!product) return notFound(res);
+86     res.status(200).json({ success: true, data: toProductDTO(product) });</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>81–82</td><td>Borra solo la fila con ese id. ⚠️ Sin <code>WHERE</code> se borraría <b>toda la tabla</b>.</td></tr>
+  <tr><td>83</td><td>Regresa la fila que se acaba de borrar (para que React diga “Se eliminó X”).</td></tr>
+  <tr><td>85–86</td><td>No existía → 404. Sí existía → 200 con el producto borrado.</td></tr>
+</table>
+
+<h2>8.2 <code>authController.js</code> · login, logout y me</h2>
+<pre>9  const DUMMY_HASH = bcrypt.hashSync("contraseña-de-relleno", 12);
+10 const INVALID = "Correo o contraseña incorrectos";
+
+13 export const login = async (req, res) =&gt; {
+14   const { email, password } = req.validated.body;
+15   try {
+16     const [user] = await sql`
+17       SELECT id, name, email, password_hash, role FROM users WHERE email = ${email}
+18     `;
+19     const ok = await bcrypt.compare(password, user?.password_hash ?? DUMMY_HASH);
+20     if (!user || !ok) {
+21       return res.status(401).json({ success: false, message: INVALID });
+22     }
+23     const token = jwt.sign(
+24       { sub: String(user.id), name: user.name, email: user.email, role: user.role },
+25       JWT_SECRET,
+26       { expiresIn: JWT_EXPIRES_IN, algorithm: "HS256" }
+27     );
+28     res.cookie(COOKIE_NAME, token, cookieOptions);
+29     res.status(200).json({ success: true, data: toUserDTO(user) });
+30   } catch (error) { ... 500 ... }
+34 };</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>9</td><td><b>Hash de relleno</b>, se calcula una sola vez al arrancar. Se usa cuando el correo no existe (ver línea 19).</td></tr>
+  <tr><td>10</td><td>El <b>mismo mensaje</b> para “correo no existe” y “contraseña mala”. Así un atacante no puede saber qué correos están registrados.</td></tr>
+  <tr><td>14</td><td>Correo (ya en minúsculas) y contraseña validados.</td></tr>
+  <tr><td>16–18</td><td>Busca al usuario por correo. Si no existe, <code>user</code> = <code>undefined</code>.</td></tr>
+  <tr><td>19</td><td><code>bcrypt.compare</code> aplica el hash a la contraseña escrita y lo compara con el guardado. Si el usuario no existe, compara contra <code>DUMMY_HASH</code>: así <b>tarda lo mismo</b> exista o no el correo (no se puede adivinar por el tiempo de respuesta).</td></tr>
+  <tr><td>20–22</td><td>Usuario no existe o contraseña incorrecta → <b>401</b> con el mensaje genérico.</td></tr>
+  <tr><td>23–27</td><td><code>jwt.sign</code> <b>fabrica el token</b>: (1) el <i>payload</i> con id, nombre, correo y rol; (2) se firma con <code>JWT_SECRET</code>; (3) vence en 2 h y usa HS256. <b>No se mete la contraseña ni el hash</b> en el token (el payload se puede leer, solo está firmado, no cifrado).</td></tr>
+  <tr><td>28</td><td>Guarda el token en la cookie <code>token</code> con las opciones seguras (httpOnly, sameSite, secure).</td></tr>
+  <tr><td>29</td><td>Contesta 200 con los datos públicos del usuario. <b>El token no va en el JSON</b>, solo en la cookie: React nunca lo ve.</td></tr>
+</table>
+<pre>37 export const logout = (req, res) =&gt; {
+38   const { maxAge, ...opts } = cookieOptions;
+39   res.clearCookie(COOKIE_NAME, opts);
+40   res.status(200).json({ success: true, message: "Sesión cerrada" });
+41 };
+
+44 export const me = (req, res) =&gt; {
+45   res.status(200).json({ success: true, data: req.user });
+46 };</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>38</td><td>Copia las opciones de la cookie <b>sin</b> <code>maxAge</code> (para borrar una cookie hay que usar las mismas opciones, y Express avisa si se le pasa <code>maxAge</code> a <code>clearCookie</code>).</td></tr>
+  <tr><td>39</td><td>Le dice al navegador que borre la cookie <code>token</code>.</td></tr>
+  <tr><td>40</td><td>200 “Sesión cerrada”.</td></tr>
+  <tr><td>44–46</td><td><code>me</code>: como antes pasó <code>requireAuth</code>, <code>req.user</code> ya existe; solo lo regresa.</td></tr>
+</table>
+<div class="note"><p><b>Hash ≠ cifrado.</b> Un hash no se puede “descifrar”. Para revisar una contraseña no se descifra nada: se vuelve a hacer el hash de lo que escribió la persona y se compara.</p></div>
+
+<div class="salto"></div>
+<h1>9. <code>app.js</code>, <code>server.js</code> y Swagger</h1>
+<h2>9.1 <code>app.js</code> · el armado del servidor</h2>
+<pre>1  import express from "express";
+2  import helmet from "helmet";
+3  import morgan from "morgan";
+4  import cors from "cors";
+5  import cookieParser from "cookie-parser";
+...
+9  import swaggerUi from "swagger-ui-express";
+10 import productRoutes from "./routes/productRoutes.js";
+11 import authRoutes from "./routes/authRoutes.js";
+12 import { openapi } from "./docs/openapi.js";
+...
+16 const isProd = process.env.NODE_ENV === "production";
+17 const app = express();
+20 if (isProd) app.set("trust proxy", 1);
+22 app.use(express.json());
+23 app.use(cookieParser());
+24 app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173", credentials: true }));
+25 app.use(helmet({ contentSecurityPolicy: { directives: {
+29     ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+30     "img-src": ["'self'", "data:", "https:"],
+31 } } }));
+35 if (process.env.NODE_ENV !== "test") app.use(morgan(isProd ? "tiny" : "dev"));
+37 app.use("/api/auth", authRoutes);
+38 app.use("/api/products", productRoutes);</pre>
+<pre>41 app.get("/api/docs.json", (req, res) =&gt; res.json(openapi));
+42 app.use(
+43   "/api/docs",
+44   swaggerUi.serve,
+45   swaggerUi.setup(openapi, {
+46     customSiteTitle: "Catálogo PERN · API",
+47     swaggerOptions: { validatorUrl: null, withCredentials: true, persistAuthorization: true },
+48   })
+49 );
+52 app.use("/api", (req, res) =&gt; { res.status(404).json({ ... "Ruta no encontrada" }); });
+57 if (isProd) {
+58   const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../frontend/dist");
+59   app.use(express.static(dist));
+60   app.get("*", (req, res) =&gt; res.sendFile(path.join(dist, "index.html")));
+61 }
+64 app.use((req, res) =&gt; { res.status(404).json({ ... "Ruta no encontrada" }); });
+70 app.use((err, req, res, next) =&gt; {
+71   if (err.type === "entity.parse.failed") {
+72     return res.status(400).json({ success: false, message: "El cuerpo no es JSON válido" });
+73   }
+74   console.error("Error no controlado:", err.message);
+75   res.status(500).json({ success: false, message: "Error interno del servidor" });
+76 });
+79 export default app;</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>1–12</td><td>Trae Express, las herramientas de seguridad y registro, los dos routers, <code>swagger-ui-express</code> (la página de documentación) y <code>openapi</code> (la descripción de la API).</td></tr>
+  <tr><td>17</td><td>Crea la aplicación de Express.</td></tr>
+  <tr><td>20</td><td>En Render hay un <b>proxy</b> (intermediario) que recibe el HTTPS. <code>trust proxy</code> le dice a Express que confíe en él para saber la IP real del cliente (para el límite de intentos) y que la conexión es HTTPS (para la cookie <code>secure</code>).</td></tr>
+  <tr><td>22</td><td><code>express.json()</code>: convierte el cuerpo JSON en el objeto <code>req.body</code>. Sin esto <code>req.body</code> sería <code>undefined</code>.</td></tr>
+  <tr><td>23</td><td><code>cookieParser()</code>: lee las cookies y las pone en <code>req.cookies</code>. Sin esto <code>requireAuth</code> nunca encontraría el token.</td></tr>
+  <tr><td>24</td><td><code>cors</code>: en desarrollo React (puerto 5173) y la API (3000) son orígenes distintos; esto permite que React llame a la API. <code>credentials: true</code> permite que viaje la cookie.</td></tr>
+  <tr><td>25–34</td><td><code>helmet</code>: agrega <b>cabeceras de seguridad</b> (por ejemplo, prohíbe meter la página en un iframe). La <b>CSP</b> decide de dónde se pueden cargar cosas; agregamos <code>img-src https:</code> para que se vean las imágenes de productos que están en otros sitios.</td></tr>
+  <tr><td>35</td><td><code>morgan</code>: escribe en consola cada petición (<code>GET /api/products 200 12ms</code>). No se usa en pruebas.</td></tr>
+  <tr><td>37–38</td><td><b>Monta los routers</b>: todo lo que empiece con <code>/api/auth</code> va a <code>authRoutes</code> y lo de <code>/api/products</code> a <code>productRoutes</code>.</td></tr>
+  <tr><td>41</td><td><b>(Nuevo, PR #14)</b> <code>GET /api/docs.json</code> regresa la especificación OpenAPI completa en JSON (la “descripción oficial” de la API, que otras herramientas como Postman pueden importar).</td></tr>
+  <tr><td>42–49</td><td><b>(Nuevo, PR #14)</b> En <code>/api/docs</code> monta <b>Swagger UI</b>: <code>swaggerUi.serve</code> entrega los archivos de la página y <code>swaggerUi.setup(openapi, …)</code> la arma con nuestra especificación. Opciones: <code>customSiteTitle</code> = título de la pestaña; <code>validatorUrl: null</code> = no mandar la especificación a un validador externo; <code>withCredentials: true</code> = que las peticiones hechas desde Swagger lleven la cookie de sesión; <code>persistAuthorization</code> = recordar la autorización al recargar. Va <b>antes</b> del 404 de <code>/api</code>, si no nunca se alcanzaría.</td></tr>
+  <tr><td>52–54</td><td>Cualquier otra ruta que empiece con <code>/api</code> → 404 en JSON.</td></tr>
+  <tr><td>57–61</td><td><b>Solo en producción:</b> Express también entrega la versión compilada de React (<code>frontend/dist</code>). <code>express.static</code> sirve los archivos (JS, CSS). La línea 60 manda <code>index.html</code> para cualquier otra ruta, así React Router funciona al recargar <code>/product/3</code>. Por eso en Render es <b>un solo servicio con una sola URL</b>.</td></tr>
+  <tr><td>64–66</td><td>Cualquier ruta que no coincidió → 404.</td></tr>
+  <tr><td>70</td><td><b>Manejador de errores</b>: Express lo reconoce porque tiene <b>4 parámetros</b> (<code>err</code> primero).</td></tr>
+  <tr><td>71–73</td><td>Si el JSON viene mal escrito (por ejemplo, falta una comilla), <code>express.json()</code> falla con ese tipo → 400.</td></tr>
+  <tr><td>74–75</td><td>Cualquier otro error inesperado → 500.</td></tr>
+  <tr><td>79</td><td>Exporta <code>app</code> <b>sin</b> encenderla. Así las pruebas la usan directo sin abrir un puerto.</td></tr>
+</table>
+<div class="warn"><p><b>El orden de <code>app.use</code> importa.</b> Express revisa de arriba hacia abajo. <code>express.json()</code> y <code>cookieParser()</code> van antes de las rutas porque las rutas necesitan <code>req.body</code> y <code>req.cookies</code>. Los 404 y el manejador de errores van al final porque son “lo que sobra”.</p></div>
+
+<h2>9.2 <code>server.js</code> · encender el servidor</h2>
+<pre>1  import app from "./app.js";
+3  const PORT = process.env.PORT || 3000;
+5  app.listen(PORT, () =&gt; {
+6    console.log(`API escuchando en http://localhost:${PORT}`);
+7  });</pre>
+<table class="ln">
+  <tr><th>Línea</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>1</td><td>Trae la app ya armada.</td></tr>
+  <tr><td>3</td><td>Puerto: el que diga el entorno (Render pone el suyo) o 3000.</td></tr>
+  <tr><td>5–7</td><td><code>listen</code> abre el puerto y espera peticiones. Cuando está listo, imprime el mensaje.</td></tr>
+</table>
+<div class="tip"><p><b>¿Por qué separar app.js y server.js?</b> Para poder probar la app con Supertest sin encender un servidor real ni ocupar un puerto.</p></div>
+
+<h2>9.3 Swagger · <code>src/docs/openapi.js</code> (DOC01, PR #14)</h2>
+<div class="note"><p><b>Qué es:</b> <b>OpenAPI</b> es un estándar para <b>describir una API</b> (qué rutas tiene, qué recibe cada una, qué responde y qué seguridad pide) en un objeto JSON. <b>Swagger UI</b> lee esa descripción y arma una <b>página web interactiva</b> donde se ve cada endpoint y se puede probar con el botón <b>Try it out</b>.</p></div>
+<div class="box" style="color:var(--azul);font-family:Consolas,monospace;font-size:11pt">https://catalogo-pern.onrender.com/api/docs/ · en local: http://localhost:3000/api/docs/</div>
+<pre>7  const json = (schema, example) =&gt; ({ "application/json": { schema, ...(example ? { example } : {}) } });
+10 const R = {
+11   400: { $ref: "#/components/responses/DatosInvalidos" },
+12   401: { $ref: "#/components/responses/SinSesion" },
+13   403: { $ref: "#/components/responses/SinPermiso" },
+14   404: { $ref: "#/components/responses/NoEncontrado" },
+15   500: { $ref: "#/components/responses/ErrorServidor" },
+16 };
+17 const soloAdmin = [{ cookieAuth: [] }];
+19 export const openapi = {
+20   openapi: "3.0.3",
+21   info: { title: "Catálogo PERN · API REST", version: "1.0.0", description: "..." },
+31   servers: [{ url: "/", description: "Mismo origen que la aplicación (local o Render)" }],
+32   tags: [ { name: "Productos", ... }, { name: "Autenticación", ... } ],
+36   paths: {
+37     "/api/products": {
+38       get:  { tags: ["Productos"], summary: "Listar el catálogo", responses: { 200: ..., 500: R[500] } },
+47       post: { summary: "Dar de alta un producto", security: soloAdmin,
+54               requestBody: { required: true, content: json({ $ref: "#/components/schemas/ProductInput" }) },
+55               responses: { 201: ..., 400: R[400], 401: R[401], 403: R[403], 500: R[500] } },
+         },
+61     "/api/products/{id}": { get, put, delete ... },
+97     "/api/auth/login": { post ... },  "/api/auth/logout": { post ... },  "/api/auth/me": { get ... },
+     },
+145  components: {
+146    securitySchemes: { cookieAuth: { type: "apiKey", in: "cookie", name: "token" } },
+154    parameters: { ProductId: { name: "id", in: "path", schema: { type: "integer", minimum: 1 } } },
+         schemas: { Product, ProductInput, ProductList, LoginInput, User, Error, ValidationError ... },
+         responses: { DatosInvalidos, SinSesion, SinPermiso, NoEncontrado, ErrorServidor },
+     },
+   };</pre>
+<table class="ln">
+  <tr><th>Parte</th><th>Qué hace y qué significa</th></tr>
+  <tr><td>7</td><td><code>json(...)</code>: ayudita para no repetir <code>{"application/json": {schema, example}}</code> en cada respuesta.</td></tr>
+  <tr><td>10–16</td><td><code>R</code>: atajos a las respuestas de error comunes. <code>$ref</code> = “la definición está en otra parte del documento” (en <code>components</code>), así se escribe una sola vez.</td></tr>
+  <tr><td>17</td><td><code>soloAdmin</code>: marca que un endpoint pide la cookie de sesión. En Swagger aparece un <b>candado</b> junto a POST, PUT y DELETE.</td></tr>
+  <tr><td>20</td><td>Versión del estándar OpenAPI usada.</td></tr>
+  <tr><td>21</td><td><code>info</code>: título, versión y la descripción que sale arriba de la página (incluye el orden 401 → 403 → 400).</td></tr>
+  <tr><td>31</td><td><code>servers: "/"</code>: las pruebas se mandan al <b>mismo sitio</b> donde se abrió Swagger, sirve igual en local y en Render.</td></tr>
+  <tr><td>32</td><td><code>tags</code>: agrupa los endpoints en dos secciones: Productos y Autenticación.</td></tr>
+  <tr><td>36–144</td><td><code>paths</code>: <b>los 8 endpoints</b>. Cada uno dice método, resumen, si pide sesión (<code>security</code>), qué cuerpo recibe (<code>requestBody</code>) y qué puede responder (<code>responses</code>, con todos los códigos que ya conoces).</td></tr>
+  <tr><td>146</td><td><code>cookieAuth</code>: explica que la autenticación es una cookie llamada <code>token</code> (nuestro JWT).</td></tr>
+  <tr><td>154</td><td><code>ProductId</code>: el <code>{id}</code> de la ruta, entero de 1 a 2,147,483,647 (igual que <code>idParamSchema</code>).</td></tr>
+  <tr><td>schemas</td><td>La forma de cada dato: <code>ProductInput</code> refleja las reglas de Zod (name 1–255, price &gt; 0 con 2 decimales, image https ≤ 500).</td></tr>
+</table>
+<div class="warn"><p><b>Ojo:</b> <code>openapi.js</code> <b>describe</b> la API, no la controla. Las reglas reales siguen en Zod y en los middleware. Si cambias una regla en el DTO o agregas una ruta, también hay que actualizar <code>openapi.js</code>. Para que nadie lo olvide existe <code>tests/docs.test.js</code>: falla si hay una ruta de Express sin documentar o una documentada que no existe.</p></div>
+<div class="tip"><p><b>Respuesta para el profe:</b> “Documentamos la API con OpenAPI 3 y la mostramos con Swagger UI en <code>/api/docs</code>. Ahí se ven los 8 endpoints, qué reciben, qué responden y cuáles piden rol admin, y se pueden probar desde el navegador. Una prueba automática verifica que la documentación coincida con las rutas reales.”</p></div>
+
+<div class="salto"></div>
+<h1>10. Carpeta <code>tests/</code> · pruebas automáticas</h1>
+<p>Se usa <b>Jest</b> (el que corre las pruebas y revisa resultados) y <b>Supertest</b> (simula peticiones HTTP a <code>app</code>). Se ejecutan con <code>npm test</code> y <b>no necesitan internet ni base de datos</b>.</p>
+<h2>10.1 <code>setup.js</code> y <code>helpers.js</code></h2>
+<pre>// setup.js  (se ejecuta antes de todas las pruebas)
+process.env.JWT_SECRET = "secreto-de-pruebas";
+process.env.NODE_ENV = "test";
+
+// helpers.js
+const usuarios = {
+  admin:   { sub: "1", name: "Administrador", email: "admin@catalogo.test", role: "admin" },
+  usuario: { sub: "2", name: "Usuario de consulta", email: "usuario@catalogo.test", role: "usuario" },
+};
+export const cookieFor = (role, opts = {}) =&gt;
+  `token=${jwt.sign(usuarios[role], process.env.JWT_SECRET, { expiresIn: "2h", ...opts })}`;</pre>
+<table class="ln">
+  <tr><th>Parte</th><th>Qué hace</th></tr>
+  <tr><td>setup.js</td><td>Pone un secreto de pruebas y <code>NODE_ENV=test</code> (apaga morgan y los <code>console.error</code>).</td></tr>
+  <tr><td>cookieFor</td><td>Fabrica una cookie con un token <b>válido</b> del rol que pidas, firmado con el secreto de pruebas. Así se prueba como admin o usuario sin hacer login. <code>opts</code> permite crear uno vencido (<code>expiresIn: -1</code>).</td></tr>
+</table>
+<h2>10.2 Cómo está hecha una prueba</h2>
+<pre>const sqlMock = jest.fn();
+jest.unstable_mockModule("../src/config/db.js", () =&gt; ({ sql: sqlMock }));
+const { default: request } = await import("supertest");
+const { default: app } = await import("../src/app.js");
+
+const admin = () =&gt; request.agent(app).set("Cookie", cookieFor("admin"));
+
+test("alta válida responde 201 y devuelve el producto creado", async () =&gt; {
+  sqlMock.mockResolvedValue([{ id: 3, name: "Teclado mecánico", price: "1299.90", ... }]);
+  const res = await admin().post("/api/products").send(valido);
+  expect(res.status).toBe(201);
+  expect(res.body.data).toMatchObject({ id: 3, name: "Teclado mecánico", price: 1299.9 });
+});</pre>
+<table class="ln">
+  <tr><th>Parte</th><th>Qué hace</th></tr>
+  <tr><td><code>jest.fn()</code></td><td>Crea una <b>función falsa</b> (<i>mock</i>) que registra cómo la llamaron.</td></tr>
+  <tr><td><code>unstable_mockModule</code></td><td>Reemplaza <code>config/db.js</code> por la función falsa. Toda la app usa la base “falsa”.</td></tr>
+  <tr><td><code>await import(...)</code></td><td>Se importa la app <b>después</b> del mock, para que ya tome la base falsa.</td></tr>
+  <tr><td><code>mockResolvedValue</code></td><td>“Cuando llamen a sql, responde esto”: simula lo que Neon regresaría.</td></tr>
+  <tr><td><code>.post().send()</code></td><td>Supertest hace la petición como si fuera Postman.</td></tr>
+  <tr><td><code>expect(...).toBe(...)</code></td><td>Comprueba el resultado. Si no coincide, la prueba falla.</td></tr>
+  <tr><td><code>expect(sqlMock).not.toHaveBeenCalled()</code></td><td>(en pruebas de 400/401/403) comprueba que <b>no se tocó la base</b>.</td></tr>
+</table>
+<table>
+  <tr><th>Archivo</th><th style="width:12%">Pruebas</th><th>Qué comprueba</th></tr>
+  <tr><td>products.get.test.js</td><td>3</td><td>Lista con datos, lista vacía, error 500.</td></tr>
+  <tr><td>products.post.test.js</td><td>17</td><td>201, consulta parametrizada, precio texto, precios inválidos (incluye 0.001: más de 2 decimales), nombre vacío, URL mala (incluye <code>http://</code>), campo extra.</td></tr>
+  <tr><td>products.put.test.js</td><td>13</td><td>200, 404, ids inválidos, datos inválidos.</td></tr>
+  <tr><td>products.delete.test.js</td><td>6</td><td>200, 404, ids inválidos.</td></tr>
+  <tr><td>auth.test.js</td><td>13</td><td>Login correcto con cookie, 401, 400, logout, me; los logins correctos no cuentan para el límite y 11 fallidos dan 429.</td></tr>
+  <tr><td>permisos.test.js</td><td>13</td><td>Matriz visitante/usuario/admin: 401, 403 y 2xx; token editado o vencido.</td></tr>
+  <tr><td>docs.test.js</td><td>3</td><td>Cada ruta de Express está en Swagger (y viceversa), la especificación es OpenAPI válida y <code>/api/docs</code> responde.</td></tr>
+  <tr><td><b>Total</b></td><td><b>68</b></td><td></td></tr>
+</table>
+
+<h1>11. <code>package.json</code> y <code>.env.example</code></h1>
+<table>
+  <tr><th style="width:30%">Parte</th><th>Qué significa</th></tr>
+  <tr><td><code>"type": "module"</code></td><td>Permite usar <code>import</code>/<code>export</code> (en vez de <code>require</code>).</td></tr>
+  <tr><td><code>npm run dev</code></td><td><code>nodemon src/server.js</code>: arranca y <b>reinicia solo</b> cada vez que guardas un archivo.</td></tr>
+  <tr><td><code>npm start</code></td><td><code>node src/server.js</code>: arranque normal (el que usa Render).</td></tr>
+  <tr><td><code>npm test</code></td><td><code>cross-env NODE_ENV=test</code> pone la variable en cualquier sistema operativo; <code>--experimental-vm-modules</code> permite a Jest usar <code>import</code>.</td></tr>
+  <tr><td><code>dependencies</code></td><td>Lo que necesita el servidor para correr: neon, bcryptjs, cookie-parser, cors, dotenv, express, express-rate-limit, helmet, jsonwebtoken, morgan, <b>swagger-ui-express</b>, zod.</td></tr>
+  <tr><td><code>devDependencies</code></td><td>Solo para desarrollar: jest, supertest, nodemon, cross-env y <b>@apidevtools/swagger-parser</b> (valida la especificación en <code>docs.test.js</code>).</td></tr>
+  <tr><td><code>.env</code></td><td>Variables con <b>secretos reales</b>. Está en <code>.gitignore</code>: nunca se sube.</td></tr>
+  <tr><td><code>.env.example</code></td><td>Plantilla con los <b>nombres</b> de las variables y valores de ejemplo: PORT, DATABASE_URL, CLIENT_URL, JWT_SECRET, ADMIN_EMAIL/PASSWORD, USER_EMAIL/PASSWORD, LOGIN_MAX_ATTEMPTS (opcional).</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>12. Recorridos completos</h1>
+<h2>12.1 El admin inicia sesión</h2>
+<div class="paso"><b class="n">1</b><code>POST /api/auth/login</code> con <code>{ email, password }</code>.</div>
+<div class="paso"><b class="n">2</b><code>app.js</code>: <code>express.json()</code> crea <code>req.body</code>.</div>
+<div class="paso"><b class="n">3</b><code>loginLimiter</code> revisa esa IP: si ya lleva 10 intentos <b>fallidos</b> en 15 min → 429. Si este intento sale bien, no se cuenta.</div>
+<div class="paso"><b class="n">4</b><code>validate(loginSchema)</code>: correo válido y en minúsculas (si no → 400).</div>
+<div class="paso"><b class="n">5</b><code>login</code>: busca el correo, <code>bcrypt.compare</code> (si falla → 401), <code>jwt.sign</code> crea el token, <code>res.cookie</code> lo guarda, contesta 200 con <code>{ id, name, email, role }</code>.</div>
+<div class="paso"><b class="n">6</b>Desde ahora el navegador manda la cookie <code>token</code> solo en cada petición.</div>
+
+<h2>12.2 El admin crea un producto</h2>
+<div class="paso"><b class="n">1</b><code>POST /api/products</code> con la cookie y <code>{ "name": " Mouse ", "price": "350", "image": "https://..." }</code>.</div>
+<div class="paso"><b class="n">2</b><code>requireAuth</code>: token válido → <code>req.user.role = "admin"</code>.</div>
+<div class="paso"><b class="n">3</b><code>requireRole("admin")</code>: es admin → pasa.</div>
+<div class="paso"><b class="n">4</b><code>validate</code>: limpia → <code>{ name: "Mouse", price: 350, image: "https://..." }</code> en <code>req.validated.body</code>.</div>
+<div class="paso"><b class="n">5</b><code>createProduct</code>: <code>INSERT ... RETURNING</code> → 201 con el producto y su id nuevo.</div>
+
+<h2>12.3 Lo que puede salir mal</h2>
+<table>
+  <tr><th>Situación</th><th>Dónde se detiene</th><th>Respuesta</th></tr>
+  <tr><td>Visitante sin cookie intenta POST</td><td><code>requireAuth</code> línea 11</td><td>401 Inicia sesión</td></tr>
+  <tr><td>Token editado o vencido</td><td><code>requireAuth</code> línea 18</td><td>401 Sesión expiró</td></tr>
+  <tr><td>Usuario de consulta intenta POST</td><td><code>requireRole</code> línea 28</td><td>403 Sin permiso</td></tr>
+  <tr><td>Admin con precio −5</td><td><code>validate</code> línea 17</td><td>400 Datos inválidos</td></tr>
+  <tr><td>Admin edita el id 999</td><td><code>updateProduct</code> línea 69</td><td>404 No encontrado</td></tr>
+  <tr><td>Neon no responde</td><td><code>catch</code> del controlador</td><td>500 Error interno</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>13. Práctica: agregar, editar y eliminar productos</h1>
+<p>Hay dos formas de demostrarlo: desde la <b>aplicación</b> (lo que ve el usuario) o desde <b>Postman</b> (directo a la API, lo que demuestra el backend). Practica las dos.</p>
+<h2>13.1 Desde la aplicación</h2>
+<table>
+  <tr><th style="width:18%">Acción</th><th>Pasos</th><th style="width:28%">Qué pasa en el backend</th></tr>
+  <tr><td>Entrar</td><td>Abrir la app → <b>Iniciar sesión</b> → correo y contraseña del admin.</td><td><code>POST /api/auth/login</code> → cookie</td></tr>
+  <tr><td>Agregar</td><td>Botón <b>Agregar producto</b> → nombre, precio, URL https de imagen → <b>Registrar</b>.</td><td><code>POST /api/products</code> → 201</td></tr>
+  <tr><td>Editar</td><td>En la tarjeta, botón <b>Editar</b> → cambiar datos → <b>Guardar cambios</b>.</td><td><code>GET /:id</code> y luego <code>PUT /:id</code> → 200</td></tr>
+  <tr><td>Eliminar</td><td>En la tarjeta, botón <b>Eliminar</b> → confirmar en el modal.</td><td><code>DELETE /:id</code> → 200</td></tr>
+  <tr><td>Error a propósito</td><td>Agregar con precio <code>0</code> o imagen <code>hola</code>.</td><td>400; React muestra el error bajo el campo</td></tr>
+  <tr><td>Sin permiso</td><td>Botón <b>Salir</b> y entrar como usuario de consulta: no aparecen los botones.</td><td>Si se fuerza la petición → 403</td></tr>
+</table>
+
+<h2>13.2 Desde Swagger</h2>
+<table>
+  <tr><th style="width:20%">Paso</th><th>Qué hacer</th><th style="width:14%">Esperado</th></tr>
+  <tr><td>Abrir</td><td><code>https://catalogo-pern.onrender.com/api/docs/</code> (o <code>http://localhost:3000/api/docs/</code>).</td><td>Página Swagger</td></tr>
+  <tr><td>1. Login</td><td><b>Autenticación → POST /api/auth/login → Try it out</b>, escribir correo y contraseña del admin en el JSON → <b>Execute</b>. El navegador guarda la cookie.</td><td>200</td></tr>
+  <tr><td>2. Agregar</td><td><b>Productos → POST /api/products → Try it out</b>, editar el JSON de ejemplo → <b>Execute</b>. Anotar el <code>id</code>.</td><td>201</td></tr>
+  <tr><td>3. Editar</td><td><b>PUT /api/products/{id}</b>: escribir el id, mandar los 3 campos → <b>Execute</b>.</td><td>200</td></tr>
+  <tr><td>4. Eliminar</td><td><b>DELETE /api/products/{id}</b> con el mismo id → <b>Execute</b>.</td><td>200</td></tr>
+  <tr><td>5. Error</td><td>POST con <code>"price": 0.001</code> o <code>"image": "http://..."</code>.</td><td>400</td></tr>
+</table>
+<div class="tip"><p>Abajo de cada <b>Execute</b>, Swagger muestra el <b>código</b>, el <b>cuerpo de la respuesta</b> y el comando <b>curl</b> equivalente. Es la forma más rápida de demostrar el backend frente al profe.</p></div>
+
+<h2>13.3 Desde Postman</h2>
+<table>
+  <tr><th style="width:20%">Petición</th><th>Configuración</th><th style="width:14%">Esperado</th></tr>
+  <tr><td>1. Login</td><td><code>POST {{url}}/api/auth/login</code> · Body → raw → JSON: <code>{ "email": "...", "password": "..." }</code>. Postman guarda la cookie sola.</td><td>200</td></tr>
+  <tr><td>2. Agregar</td><td><code>POST {{url}}/api/products</code> · Body JSON: <code>{ "name": "Mouse gamer", "price": 450, "image": "https://picsum.photos/600" }</code></td><td>201 (anota el id)</td></tr>
+  <tr><td>3. Ver uno</td><td><code>GET {{url}}/api/products/ID</code></td><td>200</td></tr>
+  <tr><td>4. Editar</td><td><code>PUT {{url}}/api/products/ID</code> · Body con los <b>3 campos</b> (aunque solo cambies uno).</td><td>200</td></tr>
+  <tr><td>5. Eliminar</td><td><code>DELETE {{url}}/api/products/ID</code> (sin body).</td><td>200</td></tr>
+  <tr><td>6. Eliminar otra vez</td><td>Mismo DELETE.</td><td>404</td></tr>
+  <tr><td>7. Logout</td><td><code>POST {{url}}/api/auth/logout</code> y repetir el POST de agregar.</td><td>401</td></tr>
+</table>
+<div class="note"><p><code>{{url}}</code> = <code>http://localhost:3000</code> en local o <code>https://catalogo-pern.onrender.com</code> publicado. En producción, la primera petición puede tardar unos 50 s si el servicio estaba dormido.</p></div>
+
+<h2>13.4 Desde SQL (directo en Neon)</h2>
+<p>En Neon → <b>SQL Editor</b>. Esto se salta la API (no pasa por login ni Zod, pero sí por los <code>CHECK</code>):</p>
+<pre>INSERT INTO products (name, price, image) VALUES ('Mouse', 350, 'https://picsum.photos/600');
+UPDATE products SET price = 399 WHERE id = 5;
+DELETE FROM products WHERE id = 5;
+SELECT * FROM products ORDER BY id;</pre>
+
+<div class="salto"></div>
+<h1>14. Cambios que el profesor puede pedir</h1>
+<p>Antes de cualquier cambio: <code>cd backend</code> y <code>npm run dev</code> (nodemon reinicia solo al guardar). Después del cambio: <code>npm test</code> para ver que no rompiste nada.</p>
+
+<h2>14.1 Agregar un campo nuevo: <code>stock</code> (existencias)</h2>
+<p>Un campo nuevo toca <b>4 lugares</b>, en este orden: base de datos → DTO → controlador → (frontend).</p>
+<div class="paso"><b class="n">1</b><b>Base de datos</b> (Neon SQL Editor, y también en <code>schema.sql</code> para que quede documentado):
+<pre>ALTER TABLE products ADD COLUMN stock INTEGER NOT NULL DEFAULT 0 CHECK (stock &gt;= 0);</pre>
+<code>DEFAULT 0</code> hace que los productos que ya existían queden con 0.</div>
+<div class="paso"><b class="n">2</b><b>DTO de entrada</b> (<code>productDto.js</code>, dentro de <code>.object({ ... })</code>, después de <code>image</code>):
+<pre>stock: z.preprocess(
+  toNumber,
+  z.number({ required_error: "El stock es obligatorio", invalid_type_error: "El stock debe ser numérico" })
+    .int("El stock debe ser entero")
+    .min(0, "El stock no puede ser negativo")
+),</pre>
+Y en el DTO de salida <code>toProductDTO</code>: <code>stock: row.stock,</code></div>
+<div class="paso"><b class="n">3</b><b>Controlador</b> (<code>productController.js</code>): agregar <code>stock</code> en <b>todos</b> los <code>SELECT</code> y <code>RETURNING</code>, y además:
+<pre>// createProduct
+const { name, price, image, stock } = req.validated.body;
+INSERT INTO products (name, price, image, stock)
+VALUES (${name}, ${price}, ${image}, ${stock})
+// updateProduct
+const { name, price, image, stock } = req.validated.body;
+SET name = ${name}, price = ${price}, image = ${image}, stock = ${stock}</pre></div>
+<div class="paso"><b class="n">4</b><b>Swagger</b> (<code>src/docs/openapi.js</code>): en el esquema <code>ProductInput</code> (y en <code>Product</code>) agregar <code>stock: { type: "integer", minimum: 0, example: 10 }</code> y ponerlo en <code>required</code>.</div>
+<div class="paso"><b class="n">5</b><b>Probar</b> en Swagger o Postman: POST con <code>"stock": 10</code> → 201 con stock; con <code>"stock": -1</code> → 400. Correr <code>npm test</code>: algunas pruebas fallarán porque ahora <code>stock</code> es obligatorio; se arreglan agregando <code>stock</code> al objeto <code>valido</code> de las pruebas.</div>
+<div class="warn"><p>Si solo lo agregas en Zod y no en la base, el INSERT truena (500: la columna no existe). Si solo lo agregas en la base y no en Zod, <code>.strict()</code> lo rechaza (400 “Campo no permitido”).</p></div>
+
+<h2>14.2 Cambiar una regla de validación</h2>
+<table>
+  <tr><th style="width:38%">Pedido</th><th>Cambio en <code>productDto.js</code></th></tr>
+  <tr><td>Nombre de al menos 3 letras</td><td><code>.min(3, "El nombre debe tener al menos 3 caracteres")</code></td></tr>
+  <tr><td>Precio máximo de 50,000</td><td><code>.max(50000, "El precio máximo es 50,000")</code></td></tr>
+  <tr><td>Volver a aceptar imágenes http</td><td>En el <code>refine</code>: <code>/^https?:\/\//i</code> (la <code>?</code> hace opcional la <code>s</code>) y en <code>app.js</code> agregar <code>"http:"</code> a <code>img-src</code>, si no la imagen no se verá.</td></tr>
+  <tr><td>Permitir 3 decimales en el precio</td><td>No basta con <code>.multipleOf(0.001)</code>: también hay que cambiar la columna a <code>NUMERIC(10,3)</code> con <code>ALTER TABLE products ALTER COLUMN price TYPE NUMERIC(10,3);</code></td></tr>
+  <tr><td>Nombre máximo 100</td><td><code>.max(100, ...)</code> (la base acepta 255, así que no hay que tocarla).</td></tr>
+</table>
+
+<h2>14.3 Cambiar el orden del catálogo</h2>
+<p>En <code>getProducts</code>, línea 18: <code>ORDER BY price ASC</code> (más baratos primero), <code>ORDER BY name ASC</code> (alfabético) o <code>ORDER BY created_at ASC</code> (más viejos primero).</p>
+
+<h2>14.4 Dejar que el rol <code>usuario</code> también pueda crear</h2>
+<p>En <code>productRoutes.js</code>, solo para el POST:</p>
+<pre>router.post("/", requireAuth, requireRole("admin", "usuario"), validate(productInputSchema), createProduct);</pre>
+<p>Gracias a que <code>requireRole</code> recibe <code>...roles</code>, basta con agregar el rol a la lista. Después hay que actualizar <code>permisos.test.js</code> (la prueba que esperaba 403 ahora recibe 201) y la descripción del endpoint en <code>openapi.js</code>.</p>
+
+<h2>14.5 Agregar un rol nuevo (<code>editor</code>: puede editar pero no eliminar)</h2>
+<pre>-- 1. Base de datos: ampliar el CHECK
+ALTER TABLE users DROP CONSTRAINT users_role_check;
+ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin', 'usuario', 'editor'));
+// 2. productRoutes.js
+router.put("/:id", requireAuth, requireRole("admin", "editor"), validate(idParamSchema, "params"), validate(productInputSchema), updateProduct);</pre>
+
+<h2>14.6 Nuevo endpoint: buscar por nombre</h2>
+<p>Ejemplo: <code>GET /api/products/search?q=mouse</code>.</p>
+<pre>// productController.js
+export const searchProducts = async (req, res) =&gt; {
+  const q = String(req.query.q ?? "").trim();
+  try {
+    const products = await sql`
+      SELECT id, name, price, image, created_at FROM products
+      WHERE name ILIKE ${"%" + q + "%"}
+      ORDER BY name
+    `;
+    res.status(200).json({ success: true, data: products.map(toProductDTO) });
+  } catch (error) {
+    serverError(res, "searchProducts", error);
+  }
+};
+
+// productRoutes.js  (ANTES de router.get("/:id"...), si no "search" se toma como id)
+router.get("/search", searchProducts);</pre>
+<p>Como es una ruta nueva, también hay que documentarla en <code>openapi.js</code> (<code>"/api/products/search": { get: {...} }</code>); si no, <code>docs.test.js</code> falla. <code>req.query</code> = lo que va después de <code>?</code> en la URL. <code>ILIKE</code> = busca sin importar mayúsculas; <code>%</code> = “cualquier cosa antes o después”. Sigue siendo parametrizado.</p>
+
+<h2>14.7 Otros cambios rápidos</h2>
+<table>
+  <tr><th style="width:38%">Pedido</th><th>Dónde y qué</th></tr>
+  <tr><td>Que la sesión dure 8 horas</td><td><code>config/auth.js</code>: <code>JWT_EXPIRES_IN = "8h"</code> y <code>maxAge: 8 * 60 * 60 * 1000</code> (los dos).</td></tr>
+  <tr><td>Permitir 5 intentos de login</td><td><code>.env</code>: <code>LOGIN_MAX_ATTEMPTS=5</code> (o cambiar el <code>10</code> en <code>authRoutes.js</code>).</td></tr>
+  <tr><td>Cambiar un mensaje de error</td><td>En el DTO (validación), en <code>auth.js</code> (401/403) o en el controlador (404).</td></tr>
+  <tr><td>Que el GET de la lista requiera sesión</td><td><code>router.get("/", requireAuth, getProducts);</code></td></tr>
+  <tr><td>Contar productos</td><td><code>SELECT COUNT(*)::int AS total FROM products</code> en un controlador nuevo.</td></tr>
+  <tr><td>Cambiar el puerto</td><td><code>.env</code>: <code>PORT=4000</code> (y el proxy de Vite en el frontend).</td></tr>
+</table>
+
+<div class="salto"></div>
+<h1>15. Banco de preguntas con respuesta</h1>
+<div class="q"><b class="p">¿Qué es un middleware?</b><span>Una función que se ejecuta entre que llega la petición y el controlador. Recibe req, res y next; o contesta y corta, o llama next() para dejar pasar.</span></div>
+<div class="q"><b class="p">¿Diferencia entre 401 y 403?</b><span>401: no hay sesión válida (no sé quién eres). 403: hay sesión pero el rol no tiene permiso.</span></div>
+<div class="q"><b class="p">¿Dónde se guarda la sesión?</b><span>En ningún lado del servidor. El JWT trae id, nombre, correo y rol, firmado con JWT_SECRET; viaja en una cookie httpOnly. El servidor solo verifica la firma.</span></div>
+<div class="q"><b class="p">¿Qué pasa si alguien edita su token para ponerse admin?</b><span>La firma deja de coincidir; jwt.verify lanza error y requireAuth responde 401.</span></div>
+<div class="q"><b class="p">¿Por qué httpOnly, sameSite y secure?</b><span>httpOnly: el JavaScript no puede leer la cookie (protege contra XSS). sameSite strict: no se manda desde otros sitios (CSRF). secure: solo por HTTPS.</span></div>
+<div class="q"><b class="p">¿Cómo se guardan las contraseñas?</b><span>Como hash bcrypt con costo 12 y sal aleatoria. Nunca en texto plano; para revisar se compara con bcrypt.compare.</span></div>
+<div class="q"><b class="p">¿Para qué es el DUMMY_HASH?</b><span>Para que el login tarde lo mismo exista o no el correo; así no se puede adivinar qué correos están registrados.</span></div>
+<div class="q"><b class="p">¿Cómo evitan la inyección SQL?</b><span>Con consultas parametrizadas: en sql`...${valor}` el valor se manda aparte del SQL, nunca se concatena.</span></div>
+<div class="q"><b class="p">¿Qué es un DTO y para qué usan Zod?</b><span>El DTO define qué datos entran y salen. Zod revisa tipos y reglas, limpia (trim, texto a número) y con .strict() rechaza campos extra.</span></div>
+<div class="q"><b class="p">¿Por qué validar en el backend si React ya valida?</b><span>Porque cualquiera puede llamar a la API sin React (Postman, curl). El backend es la última palabra.</span></div>
+<div class="q"><b class="p">¿Para qué sirve RETURNING?</b><span>Para que INSERT, UPDATE o DELETE regresen la fila afectada sin otra consulta; si viene vacío sabemos que el id no existía (404).</span></div>
+<div class="q"><b class="p">¿Por qué el precio se convierte con Number()?</b><span>PostgreSQL regresa NUMERIC como texto para no perder precisión; toProductDTO lo convierte a número para el frontend.</span></div>
+<div class="q"><b class="p">¿Por qué separar app.js de server.js?</b><span>app.js arma la aplicación; server.js abre el puerto. Así Supertest prueba app sin encender un servidor.</span></div>
+<div class="q"><b class="p">¿Cómo prueban sin base de datos?</b><span>Con jest.unstable_mockModule reemplazamos config/db.js por una función falsa que regresa lo que queremos.</span></div>
+<div class="q"><b class="p">¿Qué hace el rate limit?</b><span>Permite 10 intentos de login <b>fallidos</b> por IP cada 15 minutos; después responde 429. Los logins correctos no cuentan (skipSuccessfulRequests), porque en la escuela muchos comparten la misma IP. Frena la fuerza bruta.</span></div>
+<div class="q"><b class="p">¿Qué es Swagger y dónde está?</b><span>Swagger UI es una página que muestra la documentación OpenAPI de la API y permite probar cada endpoint. Está en /api/docs; la especificación se escribió en src/docs/openapi.js y el JSON está en /api/docs.json.</span></div>
+<div class="q"><b class="p">¿Cómo saben que la documentación no está desactualizada?</b><span>tests/docs.test.js compara las rutas reales de Express con las documentadas y valida que la especificación sea OpenAPI correcta. Si alguien agrega una ruta sin documentarla, la prueba falla.</span></div>
+<div class="q"><b class="p">¿Por qué el precio solo admite 2 decimales?</b><span>Porque la columna es NUMERIC(10,2): 0.001 se redondearía a 0.00, violaría el CHECK price &gt; 0 y daría 500. Zod lo detecta antes con multipleOf(0.01) y responde 400.</span></div>
+<div class="q"><b class="p">¿Por qué la imagen debe ser https?</b><span>Porque la Content-Security-Policy de helmet solo permite cargar imágenes https; una URL http se guardaría pero el navegador no la mostraría.</span></div>
+<div class="q"><b class="p">¿Qué hace helmet?</b><span>Pone cabeceras HTTP de seguridad, incluida la Content-Security-Policy, que dice de dónde se pueden cargar scripts e imágenes.</span></div>
+<div class="q"><b class="p">¿Por qué en Render es un solo servicio?</b><span>Porque en producción Express también sirve la compilación de React (frontend/dist). Mismo origen: la cookie sameSite funciona y no hace falta CORS.</span></div>
+<div class="q"><b class="p">¿Qué pasa si falta JWT_SECRET en producción?</b><span>config/auth.js lanza un error y el servidor no arranca, para no firmar tokens con un secreto conocido.</span></div>
+<div class="q"><b class="p">¿Qué hace express.json() y qué pasa si el JSON viene mal?</b><span>Convierte el cuerpo en req.body. Si el JSON está mal escrito, el manejador de errores de app.js responde 400 “El cuerpo no es JSON válido”.</span></div>
+<div class="q"><b class="p">¿Por qué el orden sesión → rol → validación?</b><span>Para que alguien sin permiso no reciba detalles de las reglas de validación: primero se le dice 401 o 403.</span></div>
+</div>
+
+<script>
+window.addEventListener("load", function(){
+  const src = document.getElementById('flujo');
+  const blocks = Array.from(src.children);
+  src.remove();
+  let n = document.querySelectorAll('section.page').length;
+  let page, box;
+  const nueva = () => {
+    n++;
+    page = document.createElement('section'); page.className='page';
+    page.innerHTML = "\n  <img class=\"wm\" src=\"assets/marca_agua.png\" alt=\"\">\n  <img class=\"logo-l\" src=\"assets/logo_tecnm.png\" alt=\"\">\n  <img class=\"logo-r\" src=\"assets/logo_itc.png\" alt=\"\">\n  <div class=\"foot\">AGOSTO-DICIEMBRE 2026.</div>" + '<div class="pnum">'+n+'</div><div class="content"></div>';
+    document.body.appendChild(page);
+    box = page.querySelector('.content');
+  };
+  const desborda = () => box.scrollHeight > box.clientHeight + 1;
+  nueva();
+  for (const b of blocks) {
+    if (b.classList && b.classList.contains('salto')) { if (box.children.length) nueva(); continue; }
+    box.appendChild(b);
+    if (desborda()) {
+      box.removeChild(b);
+      // si la página terminó en un título, el título se va con el bloque
+      const arrastre = [];
+      while (box.lastElementChild && /^H[1-3]$/.test(box.lastElementChild.tagName)) arrastre.unshift(box.removeChild(box.lastElementChild));
+      if (box.children.length || arrastre.length) nueva();
+      arrastre.forEach(a => box.appendChild(a));
+      box.appendChild(b);
+      // tabla demasiado larga: se parte por filas
+      if (desborda() && b.tagName === 'TABLE') {
+        const head = b.querySelector('tr');
+        const rows = Array.from(b.querySelectorAll('tr')).slice(1);
+        rows.forEach(r => r.remove());
+        let t = b;
+        for (const r of rows) {
+          t.appendChild(r);
+          if (desborda()) { t.removeChild(r); nueva(); t = b.cloneNode(false); t.appendChild(head.cloneNode(true)); t.appendChild(r); box.appendChild(t); }
+        }
+      }
+    }
+  }
+  document.body.setAttribute('data-listo','1');
+});
+</script>
+</body></html>

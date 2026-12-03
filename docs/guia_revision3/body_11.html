@@ -1,0 +1,159 @@
+
+<section class="page cover-page">
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:70px">
+      <p class="big" style="text-align:center">GUÍA PARA REVISAR Y APROBAR</p>
+      <p class="big" style="text-align:center;margin-top:6px">EL PULL REQUEST #11</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:11pt;margin-top:14px">Catálogo PERN · Entrega 3 · INV01 · Login con roles y permisos</p>
+    </div>
+    <div class="blk" style="margin-top:60px"><p class="lbl" style="text-align:center">PARA:</p><p class="val" style="text-align:center">TAMAYO DE LA CRUZ JUAN DIEGO</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">ROL:</p><p class="val" style="text-align:center">REVISOR DE INV01 (LOGIN)</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">TIEMPO ESTIMADO:</p><p class="val" style="text-align:center">10 MINUTOS</p></div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="content">
+    <h1>Antes de empezar</h1>
+    <p>La práctica pide que <b>otra persona revise</b> cada historia antes de liberarla. En GitHub eso queda registrado cuando apruebas el <i>pull request</i> (PR) con tu cuenta. A ti te toca <b>un solo PR</b>:</p>
+    <table>
+      <tr><th style="width:12%">PR</th><th>Historia</th><th style="width:46%">Enlace</th></tr>
+      <tr><td><b>#11</b></td><td>INV01 · Login con roles y permisos</td><td><code>github.com/Br-Benja/catalogo-pern/pull/11</code></td></tr>
+    </table>
+    <p><b>Qué trae:</b> Login con correo y contraseña. Roles <code>admin</code> y <code>usuario</code>. El visitante solo consulta; sin sesión la API responde 401, con rol usuario 403 y el admin puede crear, editar y eliminar. 25 pruebas nuevas.</p>
+    <p style="font-size:10pt;color:var(--gris)">Leonardo revisa el PR #12 (publicación en Render).</p>
+
+    <h2>Lo que <span style="color:var(--rojo)">NO</span> debes hacer</h2>
+    <div class="warn">
+      <p>✖ <b>No</b> des clic en <b>“Merge pull request”</b>. Benjamin integra los PR para poner la etiqueta <code>u4-j5</code> y publicar en Render.</p>
+      <p>✖ <b>No</b> des clic en <b>“Close pull request”</b> ni borres ramas.</p>
+      <p style="margin:0">✖ <b>No</b> edites archivos desde GitHub. Si ves un error, escríbelo como comentario (<i>Request changes</i>).</p>
+    </div>
+
+    <h2>Resumen de los pasos</h2>
+    <ol>
+      
+      <li><b>Iniciar sesión en GitHub</b> con tu cuenta.</li>
+      <li>Abrir la lista de pull requests y entrar al <b>#11</b>.</li>
+      <li>Revisar los cambios en <b>Files changed</b>.</li>
+      <li>(Opcional) Correr las pruebas en tu computadora.</li>
+      <li>Enviar tu revisión con <b>Approve</b>.</li>
+      <li>Confirmar que quedó aprobado y avisar a Benjamin.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <div class="content">
+    
+    <h1 ><span class="paso">0</span> ¿Dónde inicio sesión?</h1>
+    <p>Entra a <b>github.com</b> en tu navegador (Chrome, Edge, etc.). Si arriba a la derecha ves <b>Sign in</b>, no has iniciado sesión: dale clic.</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/250"><img src="assets/g_signin.jpg" alt=""></div>
+      <i class="mk" style="left:87.4%;top:2%;width:6.4%;height:10.5%"></i><b class="num" style="left:83%;top:2.5%">0</b>
+    </div>
+    <p class="cap">Sin sesión iniciada aparece <b>Sign in</b> arriba a la derecha.</p>
+    <ol>
+      <li>Da clic en <b>Sign in</b> y escribe tu usuario <b>Juan-Diego-Tamayo-de-la-Cruz</b> (o tu correo) y tu contraseña.</li>
+      <li>Si GitHub te pide un código, revisa tu correo o tu app de autenticación.</li>
+      <li>Ya entraste cuando arriba a la derecha aparece tu <b>foto de perfil</b> en lugar de <i>Sign in</i>.</li>
+    </ol>
+    
+    <h1 style="margin-top:12px"><span class="paso">1</span> Abrir la lista y entrar al #11</h1>
+    <p>Entra a <code>github.com/Br-Benja/catalogo-pern</code> → pestaña <b>Pull requests</b> → <b>INV01 · Login con roles y permisos (#11)</b>.</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/280"><img src="assets/g0_lista.jpg" alt=""></div>
+      <i class="mk" style="left:22%;top:76%;width:76%;height:12.5%"></i><b class="num" style="left:92.5%;top:77.5%">1</b>
+    </div>
+    <p class="cap">Tu PR es el marcado en rojo.</p>
+  </div>
+</section>
+
+
+
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">2</span> Revisar los cambios</h1>
+    <p>Dentro del PR lee la descripción (qué cambió y los criterios de aceptación) y luego da clic en <b>Files changed</b>.</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/230"><img  src="assets/g1_pr.jpg" alt=""></div>
+      <i class="mk" style="left:35.5%;top:80%;width:13.5%;height:11%"></i><b class="num" style="left:48.6%;top:70%">2</b>
+    </div>
+    <p class="cap">PR #11: pestaña <b>Files changed</b> (26 archivos).</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/290"><img  src="assets/g2_files.jpg" alt=""></div>
+      <i class="mk" style="left:83.6%;top:87.5%;width:7%;height:8%"></i><b class="num" style="left:90.5%;top:80%">a</b>
+      <i class="mk" style="left:73.4%;top:73%;width:9.8%;height:8.5%"></i><b class="num" style="left:69.8%;top:73.5%">b</b>
+    </div>
+    <p class="cap">(a) <b>Viewed</b> marca un archivo como revisado. (b) <b>Submit review</b> es el botón del paso 4.</p>
+    <h2>Qué revisar en el #11</h2>
+    <table>
+      <tr><th style="width:5%">✓</th><th>Pregunta</th><th style="width:33%">Dónde verlo</th></tr>
+      <tr><td>☐</td><td>¿Las contraseñas se guardan con bcrypt y nunca en texto plano?</td><td><code>db/users.sql</code>, <code>seed-users.js</code></td></tr>
+      <tr><td>☐</td><td>¿POST, PUT y DELETE pasan por <code>requireAuth</code> y <code>requireRole("admin")</code>?</td><td><code>routes/productRoutes.js</code></td></tr>
+      <tr><td>☐</td><td>¿La cookie es <code>httpOnly</code> y <code>sameSite</code> strict?</td><td><code>config/auth.js</code></td></tr>
+      <tr><td>☐</td><td>¿Hay pruebas para 401, 403 y admin autorizado?</td><td><code>tests/permisos.test.js</code></td></tr>
+      <tr><td>☐</td><td>¿No se subió ningún <code>.env</code> ni contraseña real?</td><td>Lista de archivos</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">3</span> (Opcional) Correr las pruebas</h1>
+<pre class="term"><span class="c"># Descargar el repositorio (solo la primera vez)</span>
+git clone https://github.com/Br-Benja/catalogo-pern.git
+cd catalogo-pern
+git checkout feature/INV01-login      <span class="y"># rama del PR #11</span>
+cd backend
+npm install
+npm test</pre>
+    <p>Debe decir <b>Tests: 62 passed, 62 total</b> (6 suites). Necesitas Node.js 20 o superior; las pruebas no usan internet ni la base de datos.</p>
+
+    <h1 style="margin-top:12px"><span class="paso">4</span> Enviar tu revisión con “Approve”</h1>
+    <p>En <b>Files changed</b> da clic en el botón verde <b>Submit review</b> (o <b>Review changes</b>), arriba a la derecha:</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/360"><img style="top:-63.9%" src="assets/g3_review.jpg" alt=""></div>
+      <i class="mk" style="left:34%;top:20.6%;width:47.2%;height:22.2%"></i><b class="num" style="left:30.5%;top:21%">A</b>
+      <i class="mk" style="left:33%;top:65%;width:33.2%;height:8.6%"></i><b class="num" style="left:29.5%;top:65.5%">B</b>
+      <i class="mk" style="left:69.4%;top:85.3%;width:12.4%;height:7.6%"></i><b class="num" style="left:82.6%;top:85.6%">C</b>
+    </div>
+    <p class="cap">Captura tomada con la cuenta del autor; por eso <b>Approve</b> sale en gris. <b>En tu cuenta sí estará activo.</b></p>
+    <ol type="A">
+      <li><b>Escribe un comentario corto</b>. Sugerencia: <i>“Revisado. Cumple INV01: sin sesión 401, usuario sin permiso 403 y admin autorizado. Contraseñas con bcrypt y cookie httpOnly. Pruebas pasan.”</i></li>
+      <li><b>Selecciona “Approve”.</b> Si algo está mal, elige <b>Request changes</b> y explica qué.</li>
+      <li><b>Da clic en “Submit review”.</b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">5</span> Confirmar que quedó aprobado</h1>
+    <p>En la pestaña <b>Conversation</b> debe aparecer tu nombre con palomita verde y <b>“approved these changes”</b>. Así se ve (ejemplo de una aprobación anterior de Andrés):</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/140"><img style="top:-239%" src="assets/g4_aprobado.jpg" alt=""></div>
+      <i class="mk" style="left:1.5%;top:5%;width:69%;height:85%"></i>
+    </div>
+    <p class="cap">Aprobación registrada. En la tuya aparecerá tu usuario.</p>
+    
+    <h2>¿Qué pasa después?</h2>
+    <table>
+      <tr><th style="width:28%">Quién</th><th>Qué hace</th></tr>
+      <tr><td>Tú (Juan Diego)</td><td>Avisas a Benjamin que ya aprobaste el PR #11.</td></tr>
+      <tr><td>Benjamin</td><td>Cuando estén aprobados el #11 y el #12, los integra en <code>main</code>, etiqueta <code>u4-j5</code> y publica la app en Render.</td></tr>
+      <tr><td>GitHub</td><td>Mueve la tarjeta de tu historia a <b>Liberada</b> en el tablero.</td></tr>
+    </table>
+    <h2>Para el video</h2>
+    <p>A ti te toca la parte <b>5. Proceso de trabajo y cierre (5:00–5:45)</b>: tablero, pull requests revisados y etiquetas; al final se despiden los cuatro. Benjamin te pasará el guion (<i>Guion_Video_Entrega3.pdf</i>).</p>
+    <h2>Si algo sale mal</h2>
+    <ul>
+      <li><b>No ves Approve o Submit review:</b> revisa que la foto de arriba a la derecha sea la tuya (paso 0).</li>
+      <li><b>Te sale 404:</b> no has iniciado sesión.</li>
+      <li><b>Aprobaste algo con un error:</b> deja un comentario; Benjamin no lo integrará hasta corregirlo.</li>
+    </ul>
+  </div>
+</section>

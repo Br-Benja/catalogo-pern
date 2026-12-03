@@ -1,0 +1,196 @@
+<!-- ============ PORTADA ============ -->
+<section class="page cover-page">
+  <div class="content cover" style="top:1.95in">
+    <p class="t1" style="text-align:center">TECNOLÓGICO NACIONAL DE MÉXICO</p>
+    <p class="t2" style="text-align:center">INSTITUTO TECNOLÓGICO DE CELAYA</p>
+    <p class="t3" style="text-align:center">Departamento de Ingeniería en Sistemas y Computación</p>
+    <div style="margin-top:70px">
+      <p class="big" style="text-align:center">GUÍA PARA REVISAR Y APROBAR</p>
+      <p class="big" style="text-align:center;margin-top:6px">PULL REQUESTS EN GITHUB</p>
+      <p class="val" style="text-align:center;font-weight:600;font-size:11pt;margin-top:14px">Catálogo PERN · Entrega 2 · PR #8, #9 y #10</p>
+    </div>
+    <div class="blk" style="margin-top:60px"><p class="lbl" style="text-align:center">PARA:</p><p class="val" style="text-align:center">HERRERA OETTINGHAUS ANDRÉS</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">ROL:</p><p class="val" style="text-align:center">REVISOR DE HU02, HU03 Y HU04</p></div>
+    <div class="blk"><p class="lbl" style="text-align:center">TIEMPO ESTIMADO:</p><p class="val" style="text-align:center">10 A 15 MINUTOS</p></div>
+  </div>
+</section>
+
+<!-- ============ ANTES DE EMPEZAR ============ -->
+<section class="page">
+  <div class="content">
+    <h1>Antes de empezar</h1>
+    <p>La práctica pide que <b>otra persona revise</b> cada historia antes de liberarla. En GitHub eso queda registrado cuando apruebas el <i>pull request</i> (PR) con tu cuenta. Tu trabajo es revisar 3 PR y aprobarlos <b>en este orden</b>:</p>
+    <table>
+      <tr><th style="width:9%">Orden</th><th style="width:13%">PR</th><th>Historia</th><th style="width:47%">Enlace</th></tr>
+      <tr><td style="text-align:center"><b>1</b></td><td>#8</td><td>HU02 · Dar de alta</td><td><code>github.com/Br-Benja/catalogo-pern/pull/8</code></td></tr>
+      <tr><td style="text-align:center"><b>2</b></td><td>#9</td><td>HU03 · Editar</td><td><code>github.com/Br-Benja/catalogo-pern/pull/9</code></td></tr>
+      <tr><td style="text-align:center"><b>3</b></td><td>#10</td><td>HU04 · Eliminar</td><td><code>github.com/Br-Benja/catalogo-pern/pull/10</code></td></tr>
+    </table>
+
+    <h2>Qué necesitas</h2>
+    <ul>
+      <li>Haber iniciado sesión en github.com con tu cuenta <b>AndresHerreraOettinghaus</b>.</li>
+      <li>Ser colaborador del repositorio. <span class="ok">Ya lo eres</span>: aprobaste el PR #1 de la jornada 1.</li>
+      <li>Opcional: tener Node.js si quieres correr las pruebas en tu computadora (paso 4).</li>
+    </ul>
+
+    <h2>Lo que <span style="color:var(--rojo)">NO</span> debes hacer</h2>
+    <div class="warn">
+      <p>✖ <b>No</b> des clic en <b>“Merge pull request”</b>. Benjamin integra los PR después de tu aprobación para poner las etiquetas <code>u4-j2</code>, <code>u4-j3</code> y <code>u4-j4</code> en orden.</p>
+      <p>✖ <b>No</b> des clic en <b>“Close pull request”</b> ni borres ramas.</p>
+      <p style="margin:0">✖ <b>No</b> edites archivos desde GitHub. Si ves un error, escríbelo como comentario (paso 5, opción <i>Request changes</i>).</p>
+    </div>
+
+    <h2>Resumen de los pasos</h2>
+    <ol>
+      <li>Abrir la lista de pull requests.</li>
+      <li>Entrar al PR que toca (empieza por el #8).</li>
+      <li>Revisar los cambios en la pestaña <b>Files changed</b>.</li>
+      <li>(Opcional) Probar el código en tu computadora.</li>
+      <li>Enviar tu revisión con <b>Approve</b>.</li>
+      <li>Confirmar que quedó aprobado y repetir con #9 y #10.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PASO 1 y 2 ============ -->
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">1</span> Abrir la lista de pull requests</h1>
+    <p>Entra a <code>github.com/Br-Benja/catalogo-pern</code> y da clic en la pestaña <b>Pull requests</b>. Verás los 3 PR abiertos. Empieza por el de abajo, <b>HU02 (#8)</b>.</p>
+    <div class="ann" style="max-height:3.1in">
+      <div class="clip" style="aspect-ratio:800/310"><img src="assets/g0_lista.jpg" alt=""></div>
+      <i class="mk" style="left:21.5%;top:80.6%;width:75.6%;height:11.2%"></i><b class="num" style="left:91.5%;top:82%">1</b>
+      <i class="mk" style="left:21.5%;top:67%;width:75.6%;height:11.2%"></i><b class="num" style="left:91.5%;top:68.4%">2</b>
+      <i class="mk" style="left:21.5%;top:53.6%;width:75.6%;height:11.2%"></i><b class="num" style="left:91.5%;top:55%">3</b>
+    </div>
+    <p class="cap">Orden de revisión: ① HU02 (#8), ② HU03 (#9), ③ HU04 (#10).</p>
+
+    <h1 style="margin-top:14px"><span class="paso">2</span> Entrar al PR y abrir “Files changed”</h1>
+    <p>En la pestaña <b>Conversation</b> está la descripción: qué cambió y los <b>criterios de aceptación</b>. Léelos y después da clic en <b>Files changed</b> para ver el código.</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/400"><img src="assets/g1_pr.jpg" alt=""></div>
+      <i class="mk" style="left:34.8%;top:51.2%;width:13.2%;height:7.4%"></i><b class="num" style="left:47.5%;top:45%">2</b>
+    </div>
+    <p class="cap">PR #8. El recuadro rojo es la pestaña <b>Files changed</b> (16 archivos).</p>
+  </div>
+</section>
+
+<!-- ============ PASO 3 ============ -->
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">3</span> Revisar los cambios</h1>
+    <p>A la izquierda está la lista de archivos. En verde (<code>+</code>) lo que se agregó y en rojo (<code>−</code>) lo que se quitó. Cuando termines de leer un archivo puedes marcar <b>Viewed</b> para llevar la cuenta.</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/510"><img src="assets/g2_files.jpg" alt=""></div>
+      <i class="mk" style="left:83.3%;top:49.6%;width:7%;height:4.6%"></i><b class="num" style="left:89.5%;top:45.5%">a</b>
+      <i class="mk" style="left:73.2%;top:41.6%;width:9.8%;height:4.8%"></i><b class="num" style="left:69.8%;top:41.8%">b</b>
+    </div>
+    <p class="cap">(a) <b>Viewed</b> marca un archivo como revisado. (b) <b>Submit review</b> es el botón del paso 5.</p>
+
+    <h2>Qué revisar (lista corta)</h2>
+    <table>
+      <tr><th style="width:5%">✓</th><th>Pregunta</th><th style="width:32%">Dónde verlo</th></tr>
+      <tr><td>☐</td><td>¿El código hace lo que dicen los criterios de aceptación?</td><td>Conversation + controlador</td></tr>
+      <tr><td>☐</td><td>¿Se valida la entrada con Zod antes de llegar a la base?</td><td><code>dto/productDto.js</code>, <code>routes</code></td></tr>
+      <tr><td>☐</td><td>¿Las consultas SQL usan <code>${valor}</code> dentro de <code>sql`...`</code> (nunca texto concatenado)?</td><td><code>productController.js</code></td></tr>
+      <tr><td>☐</td><td>¿Hay pruebas para el caso bueno y los casos de error (400 / 404)?</td><td><code>backend/tests/</code></td></tr>
+      <tr><td>☐</td><td>¿No se subió ninguna contraseña ni archivo <code>.env</code>?</td><td>Lista de archivos</td></tr>
+    </table>
+    <p>Si algo no te queda claro, puedes dejar un comentario en una línea: pasa el mouse sobre el número de línea y da clic en el <b>+</b> azul.</p>
+  </div>
+</section>
+
+<!-- ============ PASO 4 ============ -->
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">4</span> (Opcional) Probarlo en tu computadora</h1>
+    <p>No es obligatorio, pero da más valor a tu revisión. Las pruebas no necesitan internet ni base de datos. En una terminal (PowerShell o Git Bash):</p>
+<pre class="term"><span class="c"># 1. Descargar el repositorio (solo la primera vez)</span>
+git clone https://github.com/Br-Benja/catalogo-pern.git
+cd catalogo-pern
+
+<span class="c"># 2. Traer las ramas nuevas y cambiarte a la del PR que revisas</span>
+git fetch origin
+git checkout feature/HU02-dar-de-alta      <span class="y"># PR #8</span>
+<span class="c">#   git checkout feature/HU03-editar       # PR #9</span>
+<span class="c">#   git checkout feature/HU04-eliminar     # PR #10</span>
+
+<span class="c"># 3. Instalar y correr las pruebas</span>
+cd backend
+npm install
+npm test</pre>
+    <p>Al final debe decir algo como:</p>
+<pre class="term"><span class="y">Test Suites:</span> <span class="g">2 passed</span>, 2 total      <span class="c"># en la rama de HU02</span>
+<span class="y">Tests:</span>       <span class="g">18 passed</span>, 18 total</pre>
+    <table>
+      <tr><th style="width:34%">Rama</th><th style="width:16%">PR</th><th>Pruebas esperadas</th></tr>
+      <tr><td><code>feature/HU02-dar-de-alta</code></td><td>#8</td><td>18 passed (2 suites)</td></tr>
+      <tr><td><code>feature/HU03-editar</code></td><td>#9</td><td>31 passed (3 suites)</td></tr>
+      <tr><td><code>feature/HU04-eliminar</code></td><td>#10</td><td>37 passed (4 suites)</td></tr>
+    </table>
+    <p>Para ver la app funcionando necesitas el archivo <code>backend/.env</code> con la conexión de Neon; pídeselo a Benjamin por un medio privado (<b>no</b> por un comentario en GitHub). Si solo corres las pruebas, no hace falta.</p>
+  </div>
+</section>
+
+<!-- ============ PASO 5 ============ -->
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">5</span> Enviar tu revisión con “Approve”</h1>
+    <p>En la pestaña <b>Files changed</b>, da clic en el botón verde <b>Submit review</b> (arriba a la derecha). Se abre el panel <b>Finish your review</b>:</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/360;"><img style="top:-63.9%" src="assets/g3_review.jpg" alt=""></div>
+      <i class="mk" style="left:34%;top:20.6%;width:47.2%;height:22.2%"></i><b class="num" style="left:30.5%;top:21%">A</b>
+      <i class="mk" style="left:33%;top:65%;width:33.2%;height:8.6%"></i><b class="num" style="left:29.5%;top:65.5%">B</b>
+      <i class="mk" style="left:69.4%;top:85.3%;width:12.4%;height:7.6%"></i><b class="num" style="left:82.6%;top:85.6%">C</b>
+    </div>
+    <p class="cap">Panel “Finish your review”. Esta captura se tomó con la cuenta del autor del PR; por eso <b>Approve</b> aparece en gris. <b>En tu cuenta sí estará activo.</b></p>
+    <ol type="A">
+      <li><b>Escribe un comentario corto</b> en el cuadro de texto. Ejemplos en la tabla de abajo.</li>
+      <li><b>Selecciona “Approve”</b> (aprobar). Si encontraste un problema, elige <b>Request changes</b> y explica qué falta.</li>
+      <li><b>Da clic en “Submit review”</b>.</li>
+    </ol>
+    <table>
+      <tr><th style="width:12%">PR</th><th>Comentario sugerido</th></tr>
+      <tr><td>#8</td><td>Revisado. Cumple los criterios de HU02: alta válida 201 y precio inválido 400. Pruebas pasan.</td></tr>
+      <tr><td>#9</td><td>Revisado. Cumple los criterios de HU03: edición 200, ID inexistente 404 y conserva el último dato.</td></tr>
+      <tr><td>#10</td><td>Revisado. Cumple los criterios de HU04: cancelar conserva, eliminar 200 y ID inexistente 404.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ PASO 6 ============ -->
+<section class="page">
+  <div class="content">
+    <h1><span class="paso">6</span> Confirmar y repetir con #9 y #10</h1>
+    <p>Regresa a la pestaña <b>Conversation</b>. Al final debe aparecer tu nombre con una palomita verde y el texto <b>“approved these changes”</b>. Así se ve tu aprobación del PR #1 de la jornada 1:</p>
+    <div class="ann">
+      <div class="clip" style="aspect-ratio:800/140"><img style="top:-239%" src="assets/g4_aprobado.jpg" alt=""></div>
+      <i class="mk" style="left:1.5%;top:5%;width:69%;height:85%"></i>
+    </div>
+    <p class="cap">Aprobación registrada: “AndresHerreraOettinghaus approved these changes” y el comentario.</p>
+
+    <h2>Repite los pasos 2 a 5</h2>
+    <ul class="chk">
+      <li>☐ <b>PR #8</b> · HU02 Dar de alta</li>
+      <li>☐ <b>PR #9</b> · HU03 Editar</li>
+      <li>☐ <b>PR #10</b> · HU04 Eliminar</li>
+    </ul>
+    <p>Los PR #9 y #10 dicen “wants to merge into <code>feature/HU02…</code>” o “<code>feature/HU03…</code>” en lugar de <code>main</code>. <b>Es normal</b>: cada historia se apoya en la anterior y GitHub los cambia a <code>main</code> conforme se integran. Apruébalos igual.</p>
+
+    <h2>¿Qué pasa después?</h2>
+    <table>
+      <tr><th style="width:30%">Quién</th><th>Qué hace</th></tr>
+      <tr><td>Tú (Andrés)</td><td>Avisas a Benjamin que ya aprobaste los 3 PR.</td></tr>
+      <tr><td>Benjamin</td><td>Integra #8, #9 y #10 en <code>main</code>, crea las etiquetas <code>u4-j2</code>, <code>u4-j3</code>, <code>u4-j4</code> y actualiza el reporte con tu nombre como revisor.</td></tr>
+      <tr><td>GitHub (automático)</td><td>Cierra las tarjetas HU02, HU03 y HU04 y las mueve a <b>Liberada</b> en el tablero.</td></tr>
+    </table>
+
+    <h2>Si algo sale mal</h2>
+    <ul>
+      <li><b>No ves el botón Submit review o Approve:</b> revisa que entraste con tu cuenta y no con otra.</li>
+      <li><b>Te sale 404 al abrir el enlace:</b> no has iniciado sesión o no aceptaste la invitación al repositorio.</li>
+      <li><b>Aprobaste por error un PR con un problema:</b> deja un comentario explicándolo; Benjamin no lo integrará hasta corregirlo.</li>
+    </ul>
+  </div>
+</section>

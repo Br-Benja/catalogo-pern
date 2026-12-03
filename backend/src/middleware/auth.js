@@ -7,7 +7,7 @@ import { JWT_SECRET, COOKIE_NAME } from "../config/auth.js";
  * Sin sesión válida → 401 Unauthorized.
  */
 export const requireAuth = (req, res, next) => {
-  const token = req.cookies?.[COOKIE_NAME];
+  const token = req.cookies?.[COOKIE_NAME]; //si no existe no truena y da undefined
   if (!token) {
     return res.status(401).json({ success: false, message: "Inicia sesión para continuar" });
   }
