@@ -98,13 +98,24 @@ describe("INV01 · sesión", () => {
 });
 
 describe("INV01 · límite de intentos (OWASP)", () => {
-  test("después de 10 intentos en 15 minutos responde 429", async () => {
+  const intentar = (body) => request(app).post("/api/auth/login").send(body);
+
+  test("los inicios de sesión correctos no cuentan para el límite", async () => {
+    sqlMock.mockResolvedValue([admin]);
+    for (let i = 0; i < 12; i++) {
+      const res = await intentar({ email: admin.email, password: PASSWORD });
+      expect(res.status).toBe(200);
+    }
+  });
+
+  test("después de 10 intentos fallidos en 15 minutos responde 429", async () => {
     sqlMock.mockResolvedValue([]);
-    // Este archivo ya hizo 6 intentos de login; completamos hasta pasar el límite
+    // Sin importar cuántos fallos previos haya en este archivo, 11 intentos superan el límite de 10
     let ultimo;
-    for (let i = 0; i < 6; i++) {
-      ultimo = await request(app).post("/api/auth/login").send({ email: "x@catalogo.test", password: "x" });
+    for (let i = 0; i < 11 && ultimo?.status !== 429; i++) {
+      ultimo = await intentar({ email: "x@catalogo.test", password: "x" });
     }
     expect(ultimo.status).toBe(429);
+    expect((await intentar({ email: admin.email, password: PASSWORD })).status).toBe(429);
   });
 });
