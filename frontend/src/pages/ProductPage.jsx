@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { useProductStore } from "../store/useProductStore.js";
 import ProductForm from "../components/ProductForm.jsx";
 import ConfirmDeleteModal from "../components/ConfirmDeleteModal.jsx";
-import { useIsAdmin } from "../store/useAuthStore.js";
+import { useAuthStore, useIsAdmin } from "../store/useAuthStore.js";
 
 const mxn = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
 
@@ -17,6 +17,8 @@ export default function ProductPage() {
   } = useProductStore();
   const navigate = useNavigate();
   const isAdmin = useIsAdmin();
+  const user = useAuthStore((s) => s.user);
+  const checking = useAuthStore((s) => s.checking);
   const [saveError, setSaveError] = useState(null);
 
   useEffect(() => {
@@ -35,7 +37,8 @@ export default function ProductPage() {
     }
   };
 
-  if (productLoading) {
+  // Mientras se revisa la sesión no se muestra "Solo lectura" a un administrador
+  if (productLoading || checking) {
     return (
       <div className="flex justify-center py-20">
         <span className="loading loading-spinner loading-lg" />
@@ -79,10 +82,16 @@ export default function ProductPage() {
           <section className="card bg-base-100 shadow-md">
             <div className="card-body justify-center">
               <h1 className="card-title text-xl">Solo lectura</h1>
-              <p>Para editar o eliminar este producto inicia sesión con una cuenta de administrador.</p>
-              <div className="card-actions">
-                <Link to="/login" className="btn btn-primary btn-sm">Iniciar sesión</Link>
-              </div>
+              {user ? (
+                <p>Tu cuenta es de solo consulta. Solo un administrador puede editar o eliminar productos.</p>
+              ) : (
+                <>
+                  <p>Para editar o eliminar este producto inicia sesión con una cuenta de administrador.</p>
+                  <div className="card-actions">
+                    <Link to="/login" className="btn btn-primary btn-sm">Iniciar sesión</Link>
+                  </div>
+                </>
+              )}
             </div>
           </section>
         ) : (

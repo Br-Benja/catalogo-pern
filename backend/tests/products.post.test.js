@@ -44,6 +44,7 @@ describe("HU02 · POST /api/products", () => {
     ["texto", "abc"],
     ["vacío", ""],
     ["nulo", null],
+    ["con más de 2 decimales", 0.001],
   ])("precio %s responde 400 y no crea registro", async (_caso, price) => {
     const res = await admin().post("/api/products").send({ ...valido, price });
     expect(res.status).toBe(400);
@@ -58,10 +59,11 @@ describe("HU02 · POST /api/products", () => {
     expect(sqlMock).not.toHaveBeenCalled();
   });
 
-  test.each(["no-es-url", "ftp://example.com/a.jpg"])("imagen %s responde 400", async (image) => {
+  test.each(["no-es-url", "ftp://example.com/a.jpg", "http://example.com/a.jpg"])("imagen %s responde 400", async (image) => {
     const res = await admin().post("/api/products").send({ ...valido, image });
     expect(res.status).toBe(400);
     expect(res.body.errors).toHaveProperty("image");
+    expect(sqlMock).not.toHaveBeenCalled();
   });
 
   test("campos faltantes responden 400 con el detalle de cada uno", async () => {

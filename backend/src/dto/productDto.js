@@ -21,6 +21,8 @@ export const productInputSchema = z
         .number({ required_error: "El precio es obligatorio", invalid_type_error: "El precio debe ser numérico" })
         .finite("El precio debe ser numérico")
         .positive("El precio debe ser mayor que 0")
+        // NUMERIC(10,2) redondearía 0.001 a 0.00 y el CHECK (price > 0) fallaría con 500
+        .multipleOf(0.01, "El precio admite máximo 2 decimales")
         .max(99999999.99, "El precio es demasiado grande")
     ),
     image: z
@@ -28,7 +30,8 @@ export const productInputSchema = z
       .trim()
       .url("La imagen debe ser una URL válida")
       .max(500, "La URL admite máximo 500 caracteres")
-      .refine((url) => /^https?:\/\//i.test(url), "La URL debe iniciar con http:// o https://"),
+      // La CSP de helmet solo permite imágenes https: una URL http se guardaría pero no se vería
+      .refine((url) => /^https:\/\//i.test(url), "La URL debe iniciar con https://"),
   })
   .strict();
 

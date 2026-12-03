@@ -114,6 +114,8 @@ export const useProductStore = create((set, get) => ({
         set((state) => ({ products: state.products.filter((p) => p.id !== product.id), toDelete: null }));
         return { ok: false, message: "El producto ya no existía" };
       }
+      // Sin sesión o sin permiso: se cierra la confirmación para que no reaparezca al volver a entrar
+      if (status === 401 || status === 403) set({ toDelete: null });
       return { ok: false, message };
     } finally {
       set({ deleting: false });

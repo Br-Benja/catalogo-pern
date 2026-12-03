@@ -26,7 +26,7 @@ PostgreSQL (Neon) + Express + React (Vite) + Node.js, con login, roles y permiso
 
 - La sesión es un JWT firmado guardado en una cookie `httpOnly` + `SameSite=Strict` (+ `Secure` en producción). React nunca ve el token.
 - Contraseñas guardadas con bcrypt (costo 12). El login responde lo mismo si el correo no existe o la contraseña es incorrecta.
-- Máximo 10 intentos de login cada 15 minutos por IP.
+- Máximo 10 intentos de login fallidos cada 15 minutos por IP (los inicios de sesión correctos no cuentan).
 - Identidad y rol se comprueban en Express: `requireAuth` (401) y `requireRole("admin")` (403), en `backend/src/middleware/auth.js`.
 
 ## API
@@ -46,8 +46,8 @@ PostgreSQL (Neon) + Express + React (Vite) + Node.js, con login, roles y permiso
 | Campo | Regla |
 |---|---|
 | `name` | texto sin espacios extremos, 1 a 255 caracteres |
-| `price` | número (o texto numérico) mayor que 0 |
-| `image` | URL `http://` o `https://`, máximo 500 caracteres |
+| `price` | número (o texto numérico) mayor que 0, con máximo 2 decimales |
+| `image` | URL `https://`, máximo 500 caracteres (la CSP solo permite imágenes https) |
 
 ---
 
@@ -94,9 +94,10 @@ node db/seed-users.js              # crea las cuentas admin y usuario con bcrypt
 Para probar el catálogo vacío: `node db/run-sql.js db/empty.sql`.
 
 ### 5. Ejecutar en local
+En dos terminales, desde la raíz del repositorio:
 ```bash
-cd backend && npm run dev      # API en http://localhost:3000
-cd frontend && npm run dev     # React en http://localhost:5173
+cd backend && npm run dev      # terminal 1 · API en http://localhost:3000
+cd frontend && npm run dev     # terminal 2 · React en http://localhost:5173
 ```
 Abre http://localhost:5173, da clic en **Iniciar sesión** y entra con la cuenta de `ADMIN_EMAIL`.
 
@@ -104,7 +105,7 @@ Abre http://localhost:5173, da clic en **Iniciar sesión** y entra con la cuenta
 ```bash
 cd backend && npm test
 ```
-62 pruebas con Jest y Supertest en `backend/tests/`: una suite por historia, más `auth.test.js` (login y sesión) y `permisos.test.js` (matriz 401 / 403 / 2xx). No necesitan internet ni base de datos.
+65 pruebas con Jest y Supertest en `backend/tests/`: una suite por historia, más `auth.test.js` (login y sesión) y `permisos.test.js` (matriz 401 / 403 / 2xx). No necesitan internet ni base de datos.
 
 ### 7. Publicar en Render (HU05)
 El repositorio incluye `render.yaml` (Blueprint). En producción Express sirve la API en `/api` y la compilación de React en el resto de rutas, así que es **un solo servicio** con una sola URL.
@@ -125,6 +126,6 @@ La base de datos es la misma de Neon, así que las cuentas creadas en el paso 4 
 | Síntoma | Causa probable |
 |---|---|
 | `JWT_SECRET es obligatorio en producción` | Falta la variable en Render |
-| El login responde 429 | Más de 10 intentos en 15 minutos; espera |
+| El login responde 429 | Más de 10 intentos fallidos en 15 minutos; espera |
 | En local no se mantiene la sesión | Abre la app en http://localhost:5173 (no en :3000) para que el proxy de Vite envíe la cookie |
-| Las imágenes no cargan | La URL de la imagen debe ser `https://` |
+| Una imagen no se ve | La URL debe ser `https://` y apuntar directo al archivo de imagen |
