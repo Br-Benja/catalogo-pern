@@ -6,6 +6,8 @@ PostgreSQL (Neon) + Express + React (Vite) + Node.js, con login, roles y permiso
 
 **Video de la aplicación:** https://youtu.be/kdWLCa7WeaI
 
+**Documentación de la API (Swagger):** https://catalogo-pern.onrender.com/api/docs
+
 ## Estado
 | Jornada | Historia | Estado |
 |---|---|---|
@@ -48,6 +50,20 @@ PostgreSQL (Neon) + Express + React (Vite) + Node.js, con login, roles y permiso
 | `name` | texto sin espacios extremos, 1 a 255 caracteres |
 | `price` | número (o texto numérico) mayor que 0, con máximo 2 decimales |
 | `image` | URL `https://`, máximo 500 caracteres (la CSP solo permite imágenes https) |
+
+### Documentación interactiva (Swagger)
+La API está documentada con OpenAPI 3 en `backend/src/docs/openapi.js` y se muestra con Swagger UI:
+
+| Dónde | URL |
+|---|---|
+| Swagger UI en local | http://localhost:3000/api/docs (o http://localhost:5173/api/docs con el proxy de Vite) |
+| Swagger UI publicado | https://catalogo-pern.onrender.com/api/docs |
+| Especificación en JSON | `/api/docs.json` (se puede importar en Postman) |
+
+Cada endpoint incluye su esquema de entrada y salida, ejemplos y los códigos 200/201/400/401/403/404/429/500.
+Para probar las rutas de administrador con **Try it out**, primero ejecuta `POST /api/auth/login`: el navegador guarda la cookie `token` (httpOnly) y la envía sola en las siguientes peticiones, porque Swagger se sirve desde el mismo origen que la API.
+
+`tests/docs.test.js` comprueba que cada ruta de Express esté documentada y que la especificación sea OpenAPI válida.
 
 ---
 
@@ -105,7 +121,7 @@ Abre http://localhost:5173, da clic en **Iniciar sesión** y entra con la cuenta
 ```bash
 cd backend && npm test
 ```
-65 pruebas con Jest y Supertest en `backend/tests/`: una suite por historia, más `auth.test.js` (login y sesión) y `permisos.test.js` (matriz 401 / 403 / 2xx). No necesitan internet ni base de datos.
+68 pruebas con Jest y Supertest en `backend/tests/`: una suite por historia, más `auth.test.js` (login y sesión), `permisos.test.js` (matriz 401 / 403 / 2xx) y `docs.test.js` (documentación Swagger). No necesitan internet ni base de datos.
 
 ### 7. Publicar en Render (HU05)
 El repositorio incluye `render.yaml` (Blueprint). En producción Express sirve la API en `/api` y la compilación de React en el resto de rutas, así que es **un solo servicio** con una sola URL.

@@ -6,8 +6,10 @@ import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
+import swaggerUi from "swagger-ui-express";
 import productRoutes from "./routes/productRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import { openapi } from "./docs/openapi.js";
 
 dotenv.config();
 
@@ -34,6 +36,17 @@ if (process.env.NODE_ENV !== "test") app.use(morgan(isProd ? "tiny" : "dev"));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
+
+// Documentación de la API: especificación OpenAPI en JSON y Swagger UI
+app.get("/api/docs.json", (req, res) => res.json(openapi));
+app.use(
+  "/api/docs",
+  swaggerUi.serve,
+  swaggerUi.setup(openapi, {
+    customSiteTitle: "Catálogo PERN · API",
+    swaggerOptions: { validatorUrl: null, withCredentials: true, persistAuthorization: true },
+  })
+);
 
 // API inexistente
 app.use("/api", (req, res) => {
